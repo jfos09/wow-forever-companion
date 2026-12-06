@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW Forever Leveling Companion</title>
+<style>
+:root{--bg:#0c0b0a;--bg2:#141210;--panel:#1a1714;--panel2:#221e1a;--line:#3a3127;--line2:#5a4a2e;--ink:#ece4d4;--ink2:#bfb39c;--muted:#857a68;--gold:#f0c75e;--gold2:#b8902f;--steel:#9aa7b4;--steel2:#5e6b78;--ok:#5fd17a;--warn:#f2a44b;--bad:#ff6b6b;--cc:#F48CBA;--ccd:#F48CBA33;
+--serif:"Cinzel","Trajan Pro","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;--mono:ui-monospace,Consolas,monospace;--r:12px;--ease:cubic-bezier(.2,.7,.2,1)}
+body.war{--cc:#C69B6D;--ccd:#C69B6D33} body.dru{--cc:#FF7C0A;--ccd:#FF7C0A33} body.mag{--cc:#3FC7EB;--ccd:#3FC7EB33}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,var(--ccd),transparent 60%),radial-gradient(900px 500px at 110% 10%,#f0c75e14,transparent 60%),linear-gradient(#0c0b0a,#0a0908);background-attachment:fixed;color:var(--ink);font:15px/1.55 var(--sans);min-height:100vh;transition:background .6s var(--ease)}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:linear-gradient(#0d0c0bf2,#0d0c0bd9);border-bottom:1px solid var(--line);box-shadow:0 8px 30px #0008}
+header:after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--cc),var(--gold),var(--cc),transparent);opacity:.8;transition:.5s}
+.hwrap{max-width:1240px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);letter-spacing:.06em}
+.brand b{font-size:18px;color:var(--gold);text-shadow:0 0 18px #f0c75e55}.brand small{display:block;font:11px var(--sans);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.chars{display:flex;gap:6px;flex-wrap:wrap}
+.char{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;font:600 13px var(--sans);transition:.25s var(--ease)}
+.char:hover{border-color:var(--line2);color:var(--ink)}
+.char[aria-pressed=true]{border-color:var(--c);color:var(--ink);box-shadow:0 0 0 1px var(--c) inset,0 0 22px -6px var(--c)}
+.char .em{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--c),#0006);border:1px solid #0008}
+.char .lv{font:700 12px var(--mono);color:var(--c)}
+.lvl{flex:1;min-width:260px;display:flex;align-items:center;gap:10px}
+.lvl input[type=range]{flex:1;accent-color:var(--cc);height:24px;cursor:pointer}
+.lvnum{font:700 26px var(--serif);color:var(--cc);min-width:44px;text-align:center;text-shadow:0 0 16px var(--ccd)}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;width:32px;height:32px;cursor:pointer;font:700 16px var(--sans);transition:.2s}
+.iconbtn:hover{border-color:var(--gold2);color:var(--gold)}
+.saved{font:12px var(--sans);color:var(--ok);opacity:0;transition:opacity .4s}.saved.on{opacity:1}
+.prog{max-width:1240px;margin:auto;padding:0 18px 10px}
+.bar{position:relative;height:10px;border-radius:99px;background:#ffffff10;overflow:hidden;border:1px solid #ffffff10}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gold2),var(--cc));border-radius:99px;transition:width .5s var(--ease);box-shadow:0 0 14px var(--cc)}
+.bar s{position:absolute;top:0;bottom:0;width:1px;background:#0009}
+.plbl{display:flex;justify-content:space-between;font:12px var(--sans);color:var(--muted);margin-top:4px;flex-wrap:wrap;gap:6px}
+nav{max-width:1240px;margin:18px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab{background:transparent;border:1px solid transparent;color:var(--ink2);padding:8px 14px;border-radius:10px;font:600 13px var(--sans);letter-spacing:.04em;cursor:pointer;transition:.2s var(--ease);position:relative}
+.tab:hover{color:var(--ink);background:#ffffff08}
+.tab[aria-selected=true]{color:var(--gold);border-color:var(--line2);background:linear-gradient(#2a2318,#1a1610);box-shadow:0 0 0 1px #0006 inset,0 6px 18px -8px var(--gold2)}
+.tab kbd{font:10px var(--mono);color:var(--muted);margin-left:6px}
+.tab .cnt{font:700 10px var(--mono);background:var(--gold2);color:#120e05;border-radius:99px;padding:1px 6px;margin-left:6px}
+.search{margin-left:auto;position:relative}
+.search input{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px 8px 32px;width:240px;font:14px var(--sans);transition:.2s}
+.search input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px #f0c75e22;width:300px}
+.search:before{content:"⌕";position:absolute;left:10px;top:6px;color:var(--muted);font-size:17px;pointer-events:none;z-index:46}
+main{max-width:1240px;margin:auto;padding:16px 18px 80px}
+.view{display:none;animation:fade .35s var(--ease)}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;position:relative;box-shadow:0 1px 0 #ffffff08 inset,0 10px 30px -18px #000}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#f0c75e10,transparent 30%)}
+.card h2,.card h3{font-family:var(--serif);color:var(--gold);margin:0 0 10px;letter-spacing:.04em;font-weight:700}
+.card h2{font-size:18px}.card h3{font-size:15px;color:var(--ink)}
+.card.hero{border-color:var(--line2);box-shadow:0 0 0 1px #0007 inset,0 0 40px -20px var(--cc)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px}.kv dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}.kv dd{margin:0}
+.nc{color:var(--warn);font-style:italic}
+ul.l{margin:0;padding-left:18px}ul.l li{margin:4px 0}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;margin:8px 0}
+ol.steps li:before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);background:var(--ccd);color:var(--cc);border:1px solid var(--cc)}
+ol.steps b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;border-bottom:1px solid var(--line2);padding:8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}tr.you td{background:var(--ccd)}tr.you td:first-child{box-shadow:3px 0 0 var(--cc) inset}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:700 11px var(--sans);padding:2px 8px;border-radius:99px;border:1px solid}
+.p-Corrected{color:var(--bad);border-color:#ff6b6b66}.p-Added{color:var(--ok);border-color:#5fd17a66}.p-Conflict{color:var(--warn);border-color:#f2a44b66}.p-Other{color:var(--muted);border-color:var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}.seg button{background:var(--panel);border:0;color:var(--ink2);padding:7px 14px;cursor:pointer;font:600 13px var(--sans)}.seg button[aria-pressed=true]{background:var(--ccd);color:var(--ink)}
+.btn{background:linear-gradient(#2b251c,#1d1913);border:1px solid var(--line2);color:var(--ink);padding:8px 14px;border-radius:9px;cursor:pointer;font:600 13px var(--sans);transition:.2s}.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.pri{background:linear-gradient(#e9c25a,#a8812a);color:#1a1206;border-color:#f6dc8f}.btn.pri:hover{filter:brightness(1.1);color:#1a1206}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#ffffff04;margin:6px 0;cursor:pointer;transition:.2s var(--ease);user-select:none}
+.chk:hover{border-color:var(--line2)}.chk .box{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--steel2);display:grid;place-items:center;transition:.2s;margin-top:1px}
+.chk.on{background:var(--ccd);border-color:var(--cc)}.chk.on .box{background:var(--cc);border-color:var(--cc)}.chk.on .box:after{content:"✓";color:#120e05;font-weight:900}
+.chk.on .t{text-decoration:line-through;text-decoration-color:#fff6;color:var(--ink2)}
+.chk .m{font:700 11px var(--mono);color:var(--cc);min-width:44px}.chk small{display:block;color:var(--muted)}
+.reached{font:11px var(--sans);color:var(--gold);margin-left:6px}
+textarea{width:100%;min-height:160px;background:#0b0a09;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:14px/1.5 var(--sans);resize:vertical}textarea:focus{outline:none;border-color:var(--gold2)}
+/* talent tree */
+.tt3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:10px}.mini{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:6px;cursor:pointer;margin-left:6px}.ordlist i{font-style:normal;font-size:10px;padding:0 5px;border-radius:4px;border:1px solid}.ordlist i.tf{color:var(--gold);border-color:#b8902f66}.ordlist i.mine{color:var(--warn);border-color:#f2a44b66}.ordlist{columns:2 260px}.srcl{font-size:12px;color:var(--gold2);margin-left:4px}.ordlist small.why{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px}.seg button small{opacity:.7;font:600 11px var(--mono)}.ordlist div{break-inside:avoid}
+.tree{position:relative;border-radius:14px;padding:18px 14px;border:1px solid var(--line2);background:radial-gradient(400px 300px at 50% 0%,var(--ccd),transparent 70%),repeating-linear-gradient(45deg,#ffffff03 0 2px,transparent 2px 8px),linear-gradient(#17130f,#0d0b09)}
+.tgrid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(7,64px);gap:6px;justify-items:center;align-items:center}
+.tgrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:relative;width:52px;height:52px;border-radius:10px;border:2px solid var(--steel2);background:linear-gradient(145deg,#2a2620,#0f0d0b);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease),border-color .2s,box-shadow .2s,filter .2s;filter:grayscale(1) brightness(.6);font:700 13px var(--serif);color:var(--ink2);z-index:1}
+.node.avail{filter:none;border-color:#4fbf3a;box-shadow:0 0 12px -2px #4fbf3a88}
+.node.some{filter:none;border-color:#4fbf3a}.node.max{filter:none;border-color:var(--gold);box-shadow:0 0 16px -2px var(--gold)}
+.node:hover{transform:translateY(-2px) scale(1.06)}.node:active{transform:scale(.96)}
+.node .ico{font-size:20px;line-height:1}
+.node .rk{position:absolute;right:-8px;bottom:-8px;background:#0c0b0a;border:1px solid var(--line2);border-radius:6px;font:700 11px var(--mono);padding:1px 5px;color:#4fbf3a}
+.node.max .rk{color:var(--gold)}.node .tag{position:absolute;left:-7px;top:-7px;font:800 9px var(--sans);background:#5a4a1e;color:#ffd75e;border-radius:4px;padding:1px 4px}
+.node.pulse{animation:pulse .5s var(--ease)}@keyframes pulse{0%{box-shadow:0 0 0 0 var(--gold)}100%{box-shadow:0 0 0 14px transparent}}
+.treehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--serif)}.treehead b{color:var(--gold);font-size:17px}
+.treehead span{font:600 12px var(--mono);color:var(--ink2)}
+.ordlist{max-height:520px;overflow:auto;font-size:13px}.ordlist div{display:grid;grid-template-columns:42px 1fr;gap:6px;padding:4px 8px;border-radius:6px}
+.ordlist div.done{color:var(--ink2)}.ordlist div.cur{background:var(--ccd);color:var(--ink)}.ordlist div.fut{color:var(--muted)}
+
+/* tooltip */
+#tip{position:fixed;z-index:99;max-width:340px;pointer-events:none;background:#0a0a0c;border:1px solid #5a4a1e;border-radius:8px;padding:10px 12px;box-shadow:0 10px 40px #000c;font-size:13px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}#tip b{display:block;color:#fff;font-size:14px;margin-bottom:2px}#tip .g{color:#1eff00}#tip .y{color:#ffd100}#tip .mu{color:var(--muted);font-size:13px}#tip .nx{margin-top:6px;border-top:1px solid #333;padding-top:6px}
+.ab{color:var(--gold);border-bottom:1px dotted var(--gold2);cursor:help}
+mark{background:#f0c75e55;color:inherit;border-radius:3px;padding:0 1px}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;backdrop-filter:blur(3px)}.modal.on{display:grid}
+.modal .card{width:min(560px,92vw)}
+.kb{display:grid;grid-template-columns:120px 1fr;gap:6px}.kb kbd{font:12px var(--mono);background:#0008;border:1px solid var(--line2);border-radius:5px;padding:1px 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1b1712;border:1px solid var(--gold2);color:var(--ink);padding:10px 16px;border-radius:10px;opacity:0;transition:.3s var(--ease);z-index:60}.toast.on{opacity:1;transform:translateX(-50%)}
+.empty-search{color:var(--muted);padding:20px;text-align:center}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.links a{display:block;text-decoration:none;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:.2s}.links a:hover{border-color:var(--gold2);transform:translateY(-1px)}.links a small{display:block;color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:640px){.search{margin-left:0;width:100%}.search input,.search input:focus{width:100%}.kv{grid-template-columns:1fr}.tab kbd{display:none}.hwrap{padding:8px 12px}main{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.node{overflow:visible;padding:0;background:#000}
+.node img.ico{width:100%;height:100%;border-radius:7px;display:block;box-shadow:inset 0 0 0 1px #000}
+.node:after{content:"";position:absolute;inset:-1px;border-radius:9px;pointer-events:none;box-shadow:inset 0 0 0 2px #0009,inset 0 2px 3px #ffffff30,inset 0 -3px 5px #0008}
+.node.avail{border-color:#1eff00;box-shadow:0 0 10px -1px #1eff0088}
+.node.some{border-color:#1eff00}.node.max{border-color:#ffd100;box-shadow:0 0 14px -1px #ffd100aa}
+.node:not(.avail):not(.some):not(.max){filter:grayscale(1) brightness(.55)}
+.node .rk{z-index:2}.node .tag{z-index:2}
+.tree{background:linear-gradient(#0d0b09cc,#0d0b09ee),var(--tbg) center/cover no-repeat,#0d0b09}
+.ab img.ai{width:16px;height:16px;border-radius:3px;border:1px solid #000;vertical-align:-3px;margin-right:3px;box-shadow:0 0 0 1px #5a4a1e}
+.hi{width:22px;height:22px;border-radius:4px;border:1px solid #000;vertical-align:-5px;margin-right:6px}
+.emi{width:26px;height:26px;border-radius:50%}
+#tip .th{display:flex;gap:8px;align-items:center;margin-bottom:2px}#tip .th img{width:36px;height:36px;border-radius:5px;border:1px solid #000;box-shadow:0 0 0 1px #5a4a1e}#tip .th b{margin:0}
+.tl{margin:12px 0;padding:12px 14px;border:1px solid #8a6a2a;border-radius:12px;background:#1d170d}.tl.urgent{border-color:#e0703a;background:#2a160d}.tl h3{margin:6px 0;font-size:15px}.tl p{font-size:13px;color:var(--ink2);margin:6px 0}.tl.starts{border-color:#3a7bd5;background:#0f1a2a}.expired{color:#ff8a65}.unread{font-size:13px;margin:6px 0}.newpill{background:#3b6b3b;color:#eaffea;border-radius:6px;padding:1px 6px;font:600 10px var(--sans)}.dismiss{margin-left:8px}
+.lgtrees{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}.lgtree h4{margin:4px 0 8px;display:flex;align-items:center;gap:6px}.lgp{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin-bottom:6px;background:#0f0e0c}.lgp.on{border-color:#6b5a2a}.lgp.max{border-color:var(--gold)}.lgp.locked{opacity:.55}.lgp .lgb{flex:1;font-size:13px}.lgp .lgb .mu{font-size:13px}.lgr{font:600 12px var(--mono);color:var(--gold)}.lgbtn{padding:2px 9px;min-width:28px}#lv25 .here{font-size:13px}.stag{display:inline-block;border-radius:6px;padding:1px 6px;font:600 10px var(--sans);margin-left:4px;vertical-align:middle;background:#2c2a26;color:#ddd}.t-Blizzard{background:#1f4f7a;color:#e6f3ff}.t-Export{background:#3b6b3b;color:#eaffea}.t-Guides{background:#5a4a1f;color:#fff3d6}.t-Datamine{background:#4a3a5a;color:#f3e6ff}.t-Inference{background:#5a3b2a;color:#ffe9dc}.t-Unconfirmed{background:#6b2a2a;color:#ffe3e3}.t-Split{background:#6b5a2a;color:#fff6dc}.sbuild{margin:10px 0;border:1px solid var(--line2);border-radius:12px;padding:6px 12px;background:#15120e}.sbuild summary{font-size:15px}.sphase{margin:10px 0;padding:8px 12px;border-left:3px solid var(--line2)}.sphase.cur{border-left-color:var(--gold);background:#211a10}.sphase h4{margin:4px 0 6px;color:var(--gold)}.sphase ol{margin:0;padding-left:22px}.sphase li{margin:6px 0}.sphase .mu,.sdiff{font-size:13px;color:var(--ink2)}.here{background:var(--gold);color:#1a1408;border-radius:6px;padding:1px 6px;font:600 11px var(--sans)}.legend{line-height:2}.warnbox{border-color:#8a4a2a;background:#22140d;margin:12px 0}
+.launchhead{margin-bottom:18px;padding:16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(150deg,#292115,#12100e)}.launchhead h2{margin:0 0 7px}.launchhead>p{font-size:13px;color:var(--muted)}.launchhead details{margin:12px 0}.launchhead summary{cursor:pointer;color:var(--gold);font:600 14px var(--sans);padding:8px 0}.launchhead .grid{margin-top:10px}.evidence p{font-size:13px;line-height:1.55;color:var(--ink2);margin:8px 0}.evmeta{font:11px var(--mono);color:var(--gold2)}.evidence h3{font-size:15px;margin:8px 0}.evidence .srcl{margin-left:0}body{min-height:100vh;background-color:var(--bg)}
+
+/* ===== v13: cleanup layer ===== */
+.lvl input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:24px}
+.lvl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cc) var(--p,0%),#ffffff1f var(--p,0%))}
+.lvl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--cc);margin-top:-6px;border:3px solid #0c0b0a;box-shadow:0 0 0 1px var(--cc)}
+.lvl input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:#ffffff1f}.lvl input[type=range]::-moz-range-progress{height:6px;border-radius:9px;background:var(--cc)}
+:root{--muted:#a09480;--fs:16px}
+body{font:var(--fs)/1.6 var(--sans)}
+header{box-shadow:0 6px 22px #0007}
+header:after{display:none}
+.hwrap{flex-wrap:nowrap;padding:8px 18px;gap:14px}
+.brand b{font-size:17px}.brand small.ver{display:inline;margin-left:6px;color:var(--gold2);font-size:12px;letter-spacing:.08em}
+.lvl{flex:1;min-width:180px;max-width:420px}
+.lvnum{font-size:24px;min-width:38px}
+nav#tabs{max-width:1240px;margin:0 auto;padding:0 18px 6px;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav#tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:7px 14px;font-size:14px;letter-spacing:.01em;flex:none}
+.tab kbd{color:var(--muted)}
+.hbar{height:3px;background:#ffffff10;position:relative}.hbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gold2),var(--cc));transition:width .5s var(--ease)}
+.plbl{display:none}
+.search{margin-left:auto;position:relative;flex:none}
+.search input{width:220px}.search input:focus{width:280px}
+.qres{position:absolute;right:0;top:calc(100% + 6px);width:min(460px,92vw);max-height:70vh;overflow:auto;background:#12100d;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 50px #000c;padding:8px;display:none;z-index:40}
+.qres.on{display:block}.qres .qg{margin:4px 0 8px}.qres .qg>b{display:block;font:700 12px var(--sans);color:var(--gold);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+.qres .qi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 9px;color:var(--ink);cursor:pointer;font:14px var(--sans)}.qres .qi:hover,.qres .qi:focus{background:#ffffff0d;outline:none}
+.qres .qi small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}.qres .qnone{padding:10px;color:var(--ink2)}
+.flash{animation:flash 1.6s var(--ease)}@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+main{padding:18px 18px 80px}
+.card h3{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.card h2{font-size:19px}
+.kv dt{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink2)}
+th{font-size:13px;color:var(--ink2)}
+table{font-size:15px}
+.srcl{font-size:13px}
+.mu{color:var(--ink2)}
+h2.sec{font:700 20px var(--serif);color:var(--gold);letter-spacing:.04em;margin:26px 0 12px}
+.stack>*+*{margin-top:14px}
+/* collapsible cards */
+details.cz{padding:0}details.cz>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;border-radius:var(--r)}
+details.cz>summary::-webkit-details-marker{display:none}
+details.cz>summary:before{content:"▸";color:var(--gold2);font-size:14px;transition:transform .2s;flex:none}details.cz[open]>summary:before{transform:rotate(90deg)}
+details.cz>summary>h2,details.cz>summary>h3{margin:0;flex:1}details.cz>summary .cnt{font:700 11px var(--mono);background:var(--gold2);color:#120e05;border-radius:99px;padding:1px 7px}
+details.cz>summary:hover{background:#ffffff06}
+details.cz>.czb{padding:0 18px 16px}
+/* level brackets */
+details.brk{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#ffffff03}
+details.brk>summary{cursor:pointer;padding:8px 12px;color:var(--ink2);font-size:14px;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+details.brk>summary::-webkit-details-marker{display:none}details.brk>summary:before{content:"▸";color:var(--gold2);transition:transform .2s}details.brk[open]>summary:before{transform:rotate(90deg)}
+details.brk>summary b{color:var(--ink)}details.brk>summary small{color:var(--ink2);font-size:13px;flex-basis:100%;padding-left:18px}details.brk[open]>summary small{display:none}
+details.brk.cur{border-color:var(--line2)}details.brk>.brkb{padding:0 10px 10px}
+details.brk>summary h4{margin:0;display:inline}
+.ordlist{columns:auto!important;max-height:none!important;overflow:visible!important}.og{columns:2 260px}.og>div{break-inside:avoid}
+/* evidence dots */
+.stag.ev{display:inline-block;width:11px;height:11px;min-width:11px;padding:0;margin:0 2px 0 5px;border-radius:50%;vertical-align:1px;cursor:pointer;box-shadow:0 0 0 2px #0008;position:relative;font-size:0;line-height:0}
+.stag.ev:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.t-Blizzard.ev,.evk.t-Blizzard{background:#5aa9ff}.t-Export.ev,.evk.t-Export{background:#5fd17a}.t-Guides.ev,.evk.t-Guides{background:#e0b54a}.t-Datamine.ev,.evk.t-Datamine{background:#b48cff}.t-Inference.ev,.evk.t-Inference{background:#ff9a5c}.t-Unconfirmed.ev,.evk.t-Unconfirmed{background:#ff6b6b}.t-Split.ev,.evk.t-Split{background:#f2d16b}.t-Community.ev,.evk.t-Community{background:#c39bff}
+.sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"↗";font-size:13px;color:var(--gold2)}a.srci:hover:after{color:var(--gold)}
+.evk{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:0}
+.evlegend{margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:2}
+.evpop{position:fixed;z-index:98;max-width:320px;background:#0a0a0c;border:1px solid #5a4a1e;border-radius:10px;padding:10px 12px;box-shadow:0 10px 40px #000c;font-size:14px;display:none}
+.evpop.on{display:block}.evpop b{display:block;color:#fff;margin-bottom:4px}.evpop a{display:inline-block;margin-top:4px}.evpop .mu{font-size:13px}
+.ordlist i{font-size:0!important;display:inline-block;width:9px;height:9px;padding:0!important;border-radius:50%;border:0!important;vertical-align:1px;margin-left:4px}.ordlist i.tf{background:#e0b54a}.ordlist i.mine{background:#ff9a5c}
+.ordlist div.cur small{color:var(--ink2)!important}
+.pill.p-Other{border-color:transparent;color:var(--ink2);padding-left:0}
+/* home */
+.homehero{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;align-items:start}
+.homehero .k,.hcard .k{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.homehero h2{font-size:24px;margin:0 0 6px}.homehero h2 small{font:500 14px var(--sans);color:var(--ink2);letter-spacing:0}
+.nx .big{font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center}.nx .big img{width:34px;height:34px;border-radius:7px;border:1px solid #000;box-shadow:0 0 0 1px #5a4a1e}
+.nx p{margin:6px 0 0;color:var(--ink2);font-size:14px}
+.hgrid{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-top:14px}.hgrid.two{grid-template-columns:2fr 1fr}
+.hcard h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.golink{background:none;border:0;color:var(--gold);cursor:pointer;font:500 14px var(--sans);padding:0;text-transform:none;letter-spacing:0}.golink:hover{text-decoration:underline}
+.hrow{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.hrow img{width:30px;height:30px;border-radius:6px;border:1px solid #000;flex:none}.hrow b{display:block}.hrow small{display:block;color:var(--ink2);font-size:14px}
+.hnews{list-style:none;margin:0;padding:0}.hnews li{margin:8px 0;display:flex;gap:8px;align-items:baseline}.hnews .dt{font:600 12px var(--mono);color:var(--gold2);flex:none;min-width:52px}
+.minibar{height:6px;background:#ffffff12;border-radius:9px;margin-top:8px;overflow:hidden}.minibar i{display:block;height:100%;background:var(--cc)}
+.hbrk{margin-top:14px}
+/* news */
+.newsctl{gap:12px;margin:10px 0 4px}.newsctl .seg{margin:0}
+.nf-hide{display:none!important}.searching .nf-hide{display:revert!important}.searching article.nf-hide{display:block!important}
+.nsec h3{margin:18px 0 8px;font:700 16px var(--sans);color:var(--ink)}
+.archnote{font:600 11px var(--sans);color:var(--warn)}
+.linkcard{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+@media(max-width:900px){.homehero,.hgrid,.hgrid.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .hwrap{padding:6px 10px;gap:8px}.brand b,.brand small{display:none}.brand svg{width:24px;height:24px}
+ .chars{gap:4px;flex-wrap:nowrap}.char{padding:3px 6px 3px 3px;gap:4px;font-size:13px}.char .em{width:24px;height:24px}.char .nm{display:none}
+ .lvl{min-width:0;flex:none;gap:6px}.lvl input[type=range]{display:none}.lvnum{font-size:20px;min-width:28px}.iconbtn{width:30px;height:30px}
+ #help{display:none}.saved{display:none}.brand small.ver{display:none}
+ .search{margin-left:auto;width:auto}.search input{width:34px;padding:6px 6px 6px 26px;color:transparent}.search input::placeholder{color:transparent}
+ .search input:focus,.search.has input{position:fixed;left:8px;right:8px;top:6px;width:auto;z-index:45;color:var(--ink);padding-left:30px}.search input:focus::placeholder{color:var(--muted)}
+ .qres{position:fixed;left:8px;right:8px;top:52px;width:auto}
+ nav#tabs{padding:0 8px 6px}.tab{padding:6px 11px;font-size:13.5px}
+ main{padding:12px 10px 60px}.card{padding:14px}.kv{grid-template-columns:1fr}
+}
+
+/* ===== v17.1: header fits 4 characters; leveling-order rows readable ===== */
+.saved{white-space:nowrap}
+@media(min-width:1200px){
+ .brand{flex:none;white-space:nowrap}
+ .chars{flex-wrap:nowrap;flex:none}
+ .lvl{min-width:120px}
+ .search input{width:180px}.search input:focus{width:240px}
+ .hwrap{gap:12px}
+}
+@media(min-width:641px) and (max-width:1199px){
+ .hwrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"brand chars chars chars chars" "lvl lvl search saved help";gap:8px 12px;align-items:center}
+ .brand{grid-area:brand;white-space:nowrap}
+ .chars{grid-area:chars;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .char{justify-content:center;min-width:0}
+ .lvl{grid-area:lvl;min-width:0;max-width:none}
+ .search{grid-area:search}
+ .saved{grid-area:saved}
+ #help{grid-area:help}
+ .search input{width:200px}
+}
+@media(min-width:641px) and (max-width:860px){
+ .hwrap{grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand brand brand brand" "chars chars chars chars" "lvl search saved help";gap:6px 10px}
+ .brand{justify-self:start}
+}
+@media(min-width:641px) and (max-width:780px){
+ .hwrap{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand brand" "chars chars chars" "lvl search help"}
+ .saved{display:none}
+}
+@media(max-width:640px){
+ .hwrap{gap:6px;padding:6px 8px}
+ .chars{gap:3px}
+ .char{padding:3px 5px 3px 3px;gap:3px}
+ .char .em{width:22px;height:22px}
+ .lvl{gap:4px}
+ .lvl .iconbtn{width:28px;height:28px}
+ .lvnum{min-width:18px;font-size:19px}
+}
+.ordlist details.brk,.ordlist .brkb{display:block}
+.ordlist .og{display:block;columns:2 300px}
+.ordlist .og>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;padding:4px 8px;border-radius:6px;break-inside:avoid}
+</style></head>
+<body class="pal">
+<header><div class="hwrap">
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v18.2</small><small id="subt" class="sr"></small></div></div>
+ <div class="chars" id="chars" data-scope-ui></div>
+ <div class="lvl"><button class="iconbtn" id="dn" title="Level down (←)" aria-label="Level down">−</button><input type="range" min="1" max="60" id="slider" aria-label="Level"><button class="iconbtn" id="up" title="Level up (→)" aria-label="Level up">+</button><div class="lvnum" id="lvnum" title="Your level">1</div></div>
+ <div class="search" id="sbox"><input id="q" placeholder="Search everything  ( / )" aria-label="Search everything" autocomplete="off"><div class="qres" id="qres" role="listbox" aria-label="Search results"></div></div>
+ <span class="saved" id="saved">Saved ✓</span>
+ <button class="iconbtn" id="help" title="Keyboard shortcuts (?)">?</button>
+</div>
+<nav id="tabs" role="tablist" aria-label="Sections"></nav>
+<div class="hbar" id="bar" title=""><i></i></div><div class="plbl"><span id="plA"></span><span id="plB"></span></div>
+</header>
+<main id="main"></main>
+<div id="tip"></div><div class="evpop" id="evpop" role="dialog" aria-label="Evidence source"></div><div class="toast" id="toast"></div>
+<div class="modal" id="kbm"><div class="card"><h2>Keyboard shortcuts</h2><div class="kb">
+<kbd>1 – 7</kbd><span>Home, Build, Leveling, Gear &amp; food, Professions, News, Library</span><kbd>P / W / D / M</kbd><span>Switch character</span><kbd>← →</kbd><span>Level down / up (Shift: 5)</span><kbd>/</kbd><span>Search</span><kbd>Esc</kbd><span>Clear search / close</span><kbd>Space</kbd><span>Build tab: play / pause order</span><kbd>E</kbd><span>Export save</span><kbd>T</kbd><span>Build tab: load target build</span><kbd>?</kbd><span>This help</span></div><p><button class="btn" onclick="kbm.classList.remove('on')">Close</button></p></div></div>
+<input type="file" id="file" accept=".json,application/json" class="hide">
+<script>
+const D=/*DATA*/null;
+for(const k of ["Voice of Truth","Blessing of Salvation","Greater Blessing of Salvation","Blessing of Light","Greater Blessing of Light"])delete D.ABIL[k];
+const KEY="wowfc.save";const SCHEMA=18;const APPV="18.2.0";
+const CH={pal:{l:"Paladin",name:"Human Paladin",e:"✚",col:"#F48CBA",key:"p",cls:"paladin",trees:["Holy","Protection","Retribution"],tfx:"11",route:"PAL",audit:"paladin"},war:{l:"Warrior",name:"Dwarf Warrior",e:"⚒",col:"#C69B6D",key:"w",cls:"warrior",trees:["Arms","Fury","Protection"],tfx:"12",route:"WAR",audit:"warrior"},dru:{l:"Druid",name:"Skyborne Druid",e:"❦",col:"#FF7C0A",key:"d",cls:"druid",trees:["Balance","Feral Combat","Restoration"],tfx:"12",route:"DRU",audit:"druid"},mag:{l:"Mage",name:"Gnome Mage",e:"✦",col:"#3FC7EB",key:"m",cls:"mage",trees:["Arcane","Fire","Frost"],tfx:"12",route:"MAG",audit:"mage"}};const CHS=Object.keys(CH);
+function iconSrc(n){return n&&D.IMG[n]?D.IMG[n]:null}
+function aIcon(name,cls){const s=iconSrc(D.AICON[name]);return s?`<img class="${cls||"ai"}" src="${s}" alt="" loading="eager">`:""}
+function defaults(){return{schemaVersion:SCHEMA,app:APPV,ch:"pal",tab:"home",pm:"class",ui:{newsFilter:"all",newsView:"unread"},chars:{pal:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",pm:"class",build:"retA",wq:[],legacy:{},ui:{collapsed:{}},target:"https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"},war:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"arms",legacy:{},ui:{collapsed:{}}},dru:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"druA",legacy:{},ui:{collapsed:{}}},mag:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"magA",legacy:{},ui:{collapsed:{}}}},town:[],dismissed:[],seenData:0,legacyPts:0,savedAt:null}}
+// migrations: each takes an object at version v and returns version v+1. Unknown fields are always carried through.
+const MIG={
+ 0:o=>({...o,schemaVersion:1}),
+ 1:o=>{ // v1 (share-code era): {ch,pl,wl,palMs,warMs,palQ,warQ,pm} bitmasks -> v2 nested chars
+   const bits=m=>{const a=[];for(let i=0;i<31;i++)if((m>>i)&1)a.push(i);return a};
+   const r={...o,schemaVersion:2,chars:o.chars||{}};
+   if(o.pl!=null)r.chars.pal={...(r.chars.pal||{}),level:o.pl};if(o.wl!=null)r.chars.war={...(r.chars.war||{}),level:o.wl};
+   if(typeof o.palMs==="number")r.chars.pal={...(r.chars.pal||{}),ms:bits(o.palMs)};if(typeof o.warMs==="number")r.chars.war={...(r.chars.war||{}),ms:bits(o.warMs)};
+   if(typeof o.palQ==="number")r.chars.pal={...(r.chars.pal||{}),qs:bits(o.palQ)};if(typeof o.warQ==="number")r.chars.war={...(r.chars.war||{}),qs:bits(o.warQ)};
+   if(o.ch==="P"||o.ch==="W")r.ch=o.ch==="P"?"pal":"war";if(o.pm==="C"||o.pm==="G")r.pm=o.pm==="C"?"class":"gold";
+   return r},
+ 2:o=>{ // v2 (app 1.x): talent keys were bare names in one tree -> "Tree:Name"
+   const r={...o,schemaVersion:3,chars:{...(o.chars||{})}};
+   const pre={pal:"Retribution",war:"Arms"};
+   for(const c of["pal","war"]){const x=r.chars[c];if(!x||!x.talents)continue;const nt={};for(const k in x.talents)nt[k.includes(":")?k:pre[c]+":"+k]=x.talents[k];r.chars[c]={...x,talents:nt}}
+   return r},
+ 3:o=>{ // v3 (app 3.x): one fixed Paladin target -> selectable build. A save whose tree is exactly the original Deflection build keeps that variant; otherwise the recommended build.
+   const r={...o,schemaVersion:4,chars:{...(o.chars||{})}};const p={...(r.chars.pal||{})};
+   const alt={"Holy:Divine Strength":5,"Holy:Improved Seals":5,"Holy:Holy Conduit":2,"Protection:Divine Intellect":5,"Protection:Precision":3,"Retribution:Deflection":5,"Retribution:Benediction":1,"Retribution:Improved Judgement":2,"Retribution:Conviction":3,"Retribution:Sanctified Judgement":3,"Retribution:Seal of Command":1,"Retribution:Pursuit of Justice":2,"Retribution:Sacred Arbiter":1,"Retribution:Two-Handed Weapon Specialization":3,"Retribution:Repentance":1,"Retribution:Vengeance":3,"Retribution:Champion of the Light":5,"Retribution:Unsealed Wrath":1};
+   const t=p.talents||{};const same=Object.keys(alt).length===Object.keys(t).length&&Object.keys(alt).every(k=>t[k]===alt[k]);
+   if(!p.build)p.build=same?"retAlt":"retA";const b={retA:"050050002-503-05233011201301351-11",retAlt:"050050002-503-51233001201301351-11",protB:"050050002-05302102213301431-05003-11"}[p.build];if(b)p.target="https://talentsforever.com/paladin/60/"+b;
+   r.chars.pal=p;return r},
+ 4:o=>({...o,schemaVersion:5}), // v4 -> v5: display-only change (per-character scoping); nothing in the save moves
+ 5:o=>{ // v5 -> v6: the professions path is per character now. Both characters start from the old global choice; the top-level pm is kept.
+   const r={...o,schemaVersion:6,chars:{...(o.chars||{})}};const pm=o.pm==="gold"?"gold":"class";
+   for(const c of["pal","war"])r.chars[c]={...(r.chars[c]||{}),pm:(r.chars[c]&&r.chars[c].pm)||pm};return r},
+ 6:o=>{const r={...o,schemaVersion:7,chars:{...(o.chars||{})}};r.chars.war={...(r.chars.war||{}),build:(r.chars.war&&r.chars.war.build)||"arms"};return r},
+ 7:o=>({...o,schemaVersion:8,dismissed:Array.isArray(o.dismissed)?o.dismissed.filter(x=>typeof x==="string"):[]}), // v8: time-limited banner dismissals; all progress carried through
+ 9:o=>{const r={...o,schemaVersion:10,chars:{...(o.chars||{})}};const p=r.chars.pal||{};r.chars.pal={...p,wq:Array.isArray(p.wq)?p.wq.filter(x=>Number.isInteger(x)):[]};return r}, // v10: Paladin weapon-chain checklist; all progress carried through
+ 10:o=>{const r={...o,schemaVersion:11,chars:{...(o.chars||{})}};const p={...(r.chars.pal||{})};const L=D.LEGACY_ALT,RA=D.BUILDS.find(b=>b.id==="retA");
+   const cnt=a=>{const m={};for(const t of a)m[t]=(m[t]||0)+1;return m},same=(a,b)=>{const ka=Object.keys(a).filter(k=>a[k]),kb=Object.keys(b).filter(k=>b[k]);return ka.length===kb.length&&ka.every(k=>a[k]===b[k])};
+   const tal=p.talents&&typeof p.talents==="object"?p.talents:{};const n=Object.values(tal).reduce((x,y)=>x+(+y||0),0);
+   const altPrefix=n>0&&n<=L.order.length&&same(tal,cnt(L.order.slice(0,n)))&&!same(tal,cnt(RA.order.slice(0,n).map(x=>x.t)));
+   const wasAlt=p.build===L.id||String(p.target||"").includes(L.code)||altPrefix;
+   if(wasAlt){if(altPrefix)p.talents=cnt(RA.order.slice(0,n).map(x=>x.t));p.build="retA";p.target=RA.url;r.altMigration={from:L.id,points:n,converted:altPrefix,seen:false}}
+   r.chars.pal=p;return r}, // v11: Deflection variant removed; its saves move to Ret A (allocation converted only if it exactly followed that variant's order)
+ 11:o=>{const r={...o,schemaVersion:12,chars:{...(o.chars||{})}};const ok=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};for(const c of["pal","war"])if(r.chars[c])r.chars[c]={...r.chars[c],legacy:ok(r.chars[c].legacy)};const n=+o.legacyPts;r.legacyPts=Number.isFinite(n)&&n>=0?Math.floor(n):0;return r}, // v12: Legacy perks per character + account Legacy point total; all progress carried through
+ 12:o=>{ // v13: UI reorganised into 7 tabs. Old tab names map to the new ones; new UI state (news filter/view, folded sections per character) is added; all progress carried through
+   const r={...o,schemaVersion:13,chars:{...(o.chars||{})}};const t=TABMAP[o.tab];r.tab=t||(TABS.some(x=>x[0]===o.tab)?o.tab:"home");
+   const u=o.ui&&typeof o.ui==="object"&&!Array.isArray(o.ui)?o.ui:{};r.ui={newsFilter:"all",newsView:"unread",...u};
+   for(const c of["pal","war"])if(r.chars[c]){const x=r.chars[c];const cu=x.ui&&typeof x.ui==="object"&&!Array.isArray(x.ui)?x.ui:{};r.chars[c]={...x,ui:{...cu,collapsed:cu.collapsed&&typeof cu.collapsed==="object"&&!Array.isArray(cu.collapsed)?cu.collapsed:{}}}}
+   return r},
+ 8:o=>({...o,schemaVersion:9,dismissed:Array.isArray(o.dismissed)?o.dismissed.filter(x=>typeof x==="string"):[],seenData:Number.isFinite(+o.seenData)&&o.seenData!==null&&o.seenData!==""?+o.seenData:8}) // v9: remembers which data version you have read (v8 saves saw v8 data); all progress carried through
+ ,13:o=>{const r={...o,schemaVersion:14,chars:{...(o.chars||{})}};const d=r.chars.dru;if(!d||typeof d!=="object"||Array.isArray(d))r.chars.dru={level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"druA",legacy:{},ui:{collapsed:{}}};return r} // v14: third character (Druid) added empty; Paladin and Warrior untouched
+ ,14:o=>{const r={...o,schemaVersion:15,chars:{...(o.chars||{})}};const d=r.chars.dru;if(!d||typeof d!=="object"||Array.isArray(d)||!d.talents||typeof d.talents!=="object")return r;
+   const t={...d.talents},ren={"Balance:Improved Wrath":"Balance:Starlight Wrath","Balance:Improved Moonfire":"Balance:Moon and Stars"};for(const k in ren)if(k in t){t[ren[k]]=(+t[ren[k]]||0)+(+t[k]||0);delete t[k]}
+   if((+t["Balance:Improved Starfire"]||0)>=3||(+t["Balance:Moonfury"]||0)>0)r.chars.dru={...d,talents:{},talentsBeforeNov25:{...d.talents},resetNov25:true};else r.chars.dru={...d,talents:t};return r} // v15: Blizzard's Nov 25 Balance rework. Renamed talents carry over; a plan with Moonfury or 3+ Improved Starfire is cleared (Blizzard reset those in game) and kept as talentsBeforeNov25. Paladin and Warrior untouched
+ ,15:o=>({...o,schemaVersion:16}) // v16: no save fields changed; all progress (Paladin, Warrior, Druid) carried through
+ ,16:o=>{const r={...o,schemaVersion:17,chars:{...(o.chars||{})}};const m=r.chars.mag;if(!m||typeof m!=="object"||Array.isArray(m))r.chars.mag={level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"magA",legacy:{},ui:{collapsed:{}}};return r}, // v17: fourth character (Gnome Mage) added empty; Paladin, Warrior and Druid untouched
+  17:o=>({...o,schemaVersion:18}) // v18: content-only update (Dec 4-5 news); no save fields change, all four characters carried over as-is
+};
+const BUILDS=c=>({pal:D.BUILDS,war:D.WARBUILDS,dru:D.DRUBUILDS,mag:D.MAGBUILDS})[c||S.ch];
+const BLD=c=>{c=c||S.ch;return BUILDS(c).find(b=>b.id===S.chars[c].build)||BUILDS(c)[0]};
+const ORD=c=>BLD(c).order;
+const TGT=c=>({name:BLD(c).name+" "+BLD(c).split,url:BLD(c).url});
+function deepFill(dst,def){for(const k in def){if(dst[k]===undefined||dst[k]===null&&def[k]!==null)dst[k]=structuredClone(def[k]);else if(def[k]&&typeof def[k]==="object"&&!Array.isArray(def[k])&&typeof dst[k]==="object")deepFill(dst[k],def[k])}return dst}
+function parseShareCode(s){const p=s.trim().toUpperCase().split("-");if(p.length!==9||p[0]!=="FV1")return null;const h=x=>parseInt(x,16);return{schemaVersion:1,ch:p[1],pl:+p[2],wl:+p[3],palMs:h(p[4]),warMs:h(p[5]),palQ:h(p[6]),warQ:h(p[7]),pm:p[8]}}
+const TABMAP={now:"home",rot:"build",tal:"build",route:"level",check:"level",stats:"gear",src:"lib"};
+function migrate(o){if(!o||typeof o!=="object")throw new Error("Not a save object");let v=+o.schemaVersion||0;if(v>SCHEMA)toast("This save is from a newer version; loading what this version understands.");
+ while(v<SCHEMA){o=MIG[v](o);v=o.schemaVersion}deepFill(o,defaults());
+ for(const c of CHS){const x=o.chars[c];x.level=Math.max(1,Math.min(60,Math.round(+x.level)||1));if(!Array.isArray(x.ms))x.ms=[];if(!Array.isArray(x.qs))x.qs=[];if(typeof x.talents!=="object"||!x.talents)x.talents={};const keep={};for(const k in x.talents){const t=D.TREES[c].trees.flatMap(tr=>tr.talents.map(u=>tr.name+":"+u.n));if(t.includes(k))keep[k]=Math.max(0,Math.min(+x.talents[k]||0,99));else (o.droppedTalents=o.droppedTalents||{})[c+":"+k]=x.talents[k]}x.talents=keep}
+ if(!CHS.includes(o.ch))o.ch="pal";if(TABMAP[o.tab])o.tab=TABMAP[o.tab];if(!TABS.some(t=>t[0]===o.tab))o.tab="home";if(!["char","shared","all"].includes(o.ui.newsFilter))o.ui.newsFilter="all";if(!["unread","all","archive"].includes(o.ui.newsView))o.ui.newsView="unread";for(const c of CHS){const u=o.chars[c].ui;if(!u.collapsed||typeof u.collapsed!=="object"||Array.isArray(u.collapsed))u.collapsed={};for(const k in u.collapsed)u.collapsed[k]=!!u.collapsed[k]}if(!["class","gold"].includes(o.pm))o.pm="class";return o}
+const TABS=[["home","Home"],["build","Build"],["level","Leveling"],["gear","Gear & food"],["prof","Professions"],["news","News"],["lib","Library"]];
+let S;try{S=migrate(JSON.parse(localStorage.getItem(KEY))||defaults())}catch(e){S=defaults()}
+function nov25Note(){const d=S.chars&&S.chars.dru;if(d&&d.resetNov25&&!d.resetNov25Seen){d.resetNov25Seen=true;save();toast("Druid talents cleared: Blizzard reset Balance talents on Nov 25. Your old plan is kept in the save (talentsBeforeNov25).");return true}return false}
+setTimeout(nov25Note,600);
+let saveT;function save(){S.savedAt=new Date().toISOString();S.app=APPV;try{localStorage.setItem(KEY,JSON.stringify(S));const el=document.getElementById("saved");el.classList.add("on");clearTimeout(saveT);saveT=setTimeout(()=>el.classList.remove("on"),1400)}catch(e){toast("Couldn't save to this browser: "+e.message)}}
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+const C=()=>S.chars[S.ch];const N=()=>C().level;
+const ABN=Object.keys(D.ABIL).sort((a,b)=>b.length-a.length);const ABRE=new RegExp("\\b("+ABN.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\b","g");
+const inScope=sc=>!sc||D.SCOPE[S.ch].includes(sc);
+function abOk(m){const a=D.ABIL[m];return !!a&&(a.cls===S.ch||(a.cls==="race"&&a.l.startsWith(D.RACE[S.ch])))}
+function rich(s){let h=esc(s);h=h.replace(ABRE,m=>!abOk(m)?m:'<span class="ab" data-ab="'+esc(m)+'">'+aIcon(m)+m+"</span>");return h}
+// ---------- talents (v2: multi-tree, keys "Tree:Talent") ----------
+const TS=()=>D.TREES[S.ch].trees;
+const ALLT=()=>TS().flatMap(tr=>tr.talents.map(t=>({...t,tree:tr.name,key:tr.name+":"+t.n})));
+const findT=k=>ALLT().find(t=>t.key===k);
+const CAP=51;
+const TAL=()=>Math.max(0,Math.min(5,+((C().legacy||{})["Adventure:Talented"])||0));
+function budget(){return C().plan60?CAP:Math.max(0,Math.min(CAP,N()-9+TAL()))}
+function tpts(tal){tal=tal||C().talents;return Object.values(tal).reduce((a,b)=>a+b,0)}
+function treePts(tree,tal){tal=tal||C().talents;let s=0;for(const k in tal)if(k.startsWith(tree+":"))s+=tal[k];return s}
+function rowPts(t,tal){tal=tal||C().talents;let s=0;for(const u of ALLT())if(u.tree===t.tree&&u.r<t.r)s+=tal[u.key]||0;return s}
+function canAdd(t){const cur=C().talents[t.key]||0;if(cur>=t.max)return"Max rank";if(!C().plan60&&N()<10-TAL())return"Talents start at level "+(10-TAL());if(tpts()>=budget())return C().plan60?"All 51 points spent":"No points left at level "+N();if(rowPts(t)<(t.r-1)*5)return"Needs "+(t.r-1)*5+" points in "+t.tree;if(t.req){const p=findT(t.tree+":"+t.req);if((C().talents[p.key]||0)<p.max)return"Needs "+t.req+" "+p.max+"/"+p.max}return""}
+function validBuild(tal){for(const t of ALLT()){const k=tal[t.key]||0;if(!k)continue;if(k>t.max)return t.n+" over max";if(rowPts(t,tal)<(t.r-1)*5)return t.n+": row "+t.r+" not open";if(t.req){const p=findT(t.tree+":"+t.req);if((tal[p.key]||0)<p.max)return t.n+" needs "+t.req}}return""}
+function addPt(k){const t=findT(k);const why=canAdd(t);if(why){toast(why);return false}C().talents[k]=(C().talents[k]||0)+1;save();return true}
+function rmPt(k){const cur=C().talents[k]||0;if(!cur)return;const nt={...C().talents,[k]:cur-1};if(!nt[k])delete nt[k];if(validBuild(nt)){toast("Other talents depend on this point");return}C().talents=nt;save()}
+function rmForce(){const tl=ALLT().filter(t=>C().talents[t.key]).sort((a,b)=>b.r-a.r);const k=tl[0].key;C().talents[k]--;if(!C().talents[k])delete C().talents[k]}
+const ICON={Deflection:"🛡",Benediction:"✨",["Improved Judgement"]:"⚖",Conviction:"🎯",["Sanctified Judgement"]:"💧",Vindication:"🗡",["Unyielding Faith"]:"🙏",["Seal of Command"]:"⚜",["Pursuit of Justice"]:"👢",["Eye for an Eye"]:"👁",["Sacred Arbiter"]:"🔨",["Two-Handed Weapon Specialization"]:"⚔",["Turn Evil"]:"☀",Repentance:"💫",Vengeance:"🔥",["Champion of the Light"]:"🌟",["Unsealed Wrath"]:"⚡",["Improved Heroic Strike"]:"🪓",["Improved Rend"]:"🩸",["Improved Charge"]:"🐂",["Improved Tactical Mastery"]:"♟",["Improved Overpower"]:"💥",["Anger Management"]:"😤",["Deep Wounds"]:"🩹",["Spearing Strike"]:"🔱",Impale:"📌",Bloodthrill:"🫀",["Sweeping Strikes"]:"🌀",Weaponmaster:"🏆",["Improved Slam"]:"🔨",["Improved Hamstring"]:"⛓",["Mortal Strike"]:"☠",
+["Spiritual Focus"]:"🧘",["Divine Strength"]:"💪",["Healing Light"]:"💛",Reverence:"🕯",["Improved Seals"]:"⚜",["Purifying Power"]:"🫧",["Divine Favor"]:"🌞",Illumination:"💡",["Holy Conduit"]:"🔆",["Divine Precision"]:"🎯",["Infusion of Light"]:"🌅",["Oath of Light"]:"📜",["Consecrated Ground"]:"⛪",["Holy Shock"]:"⚡",["Boundless Light"]:"🌈",["Holy Power"]:"✴",["Light's Vigil"]:"🔦",
+["Divine Intellect"]:"🧠",Redoubt:"🧱",Precision:"🎯",["Guardian's Favor"]:"🤲",["Sacred Duty"]:"🎖",["Templar's Bulwark"]:"🏰",["Improved Hammer of Justice"]:"🔨",["Shield Specialization"]:"🛡",Toughness:"🪨",["Swift Judgement"]:"⚖",["Improved Righteous Fury"]:"😠",Anticipation:"👀",Stoicism:"🗿",["Holy Shield"]:"🔰",Reckoning:"⚔",["Iron Creed"]:"⛓",Shieldsworn:"🛡"};
+const STL={new:"N",changed:"C",moved:"M"};
+let play=null;
+function treeHTML(tr){let nodes="";for(const t0 of tr.talents){const t={...t0,tree:tr.name,key:tr.name+":"+t0.n};const k=C().talents[t.key]||0;const cls=k>=t.max?"max":k>0?"some":canAdd(t)?"":"avail";
+ nodes+=`<div class="node ${cls}" data-t="${esc(t.key)}" style="grid-row:${t.r};grid-column:${t.c}" tabindex="0" aria-label="${esc(t.n)} ${k} of ${t.max}">${(()=>{const s=iconSrc(D.TICON[S.ch+"|"+t.key]);return s?`<img class="ico" src="${s}" alt=""◆"}\'}))">`:`<span class="ico">${ICON[t.n]||"◆"}</span>`})()}<span class="rk">${k}/${t.max}</span>${STL[t.st]?`<span class="tag">${STL[t.st]}</span>`:""}</div>`}
+ let arrows="";for(const t of tr.talents)if(t.req){const p=tr.talents.find(x=>x.n===t.req);const ok=(C().talents[tr.name+":"+p.n]||0)>=p.max;const x1=(p.c-.5)*25,y1=(p.r-.5)/7*100,x2=(t.c-.5)*25,y2=(t.r-.5)/7*100;arrows+=`<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="${ok?"#f0c75e":"#5e6b78"}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
+ const tp=treePts(tr.name);const nextRow=Math.min(7,Math.floor(tp/5)+2);
+ return `<div class="tree" data-tree="${esc(tr.name)}" style="--tbg:url(${D.BG[S.ch==="war"&&tr.name==="Protection"?"WarProtection":tr.name]||""})"><div class="treehead"><b>${tr.name}</b><span>${tp} pts${tp<30?` · row ${nextRow} at ${(nextRow-1)*5}`:""} <button class="mini" data-treset="${esc(tr.name)}" title="Reset ${esc(tr.name)}">↺</button></span></div><div class="tgrid"><svg>${arrows}</svg>${nodes}</div></div>`}
+function splitStr(){return TS().map(tr=>treePts(tr.name)).join("/")}
+function orderHTML(){const o=ORD(S.ch);const E=N()+TAL();const lab={tf:"Talents Forever",cons:"guide-backed",mine:"my choice"};
+ const row=x=>`<div class="f ${x.lv<E?"done":x.lv===E?"cur":"fut"}" data-lv="${x.lv}"><span>Lv ${x.lv}</span><span>${esc(x.t.split(":")[1])} <i class="${x.src==="cons"?"tf":x.src}" title="${lab[x.src]}">${lab[x.src]}</i>${TS().length>1?`<small style="color:var(--muted)"> · ${esc(x.t.split(":")[0])}</small>`:""}${x.note?`<small class="why">${esc(x.note)}</small>`:""}</span></div>`;
+ const ce=Math.max(10,Math.min(60,E<10?10:E));return DEC.slice(1).map(([a,b])=>{const g=o.filter(x=>x.lv>=a&&x.lv<=b);if(!g.length)return"";const names=[...new Set(g.map(x=>x.t.split(":")[1]))];return brk(`Levels ${a}–${b}`,ce>=a&&ce<=b,`<div class="og">${g.map(row).join("")}</div>`,esc(names.join(", ")))}).join("")}
+function applyOrder(upTo){const t={};for(const x of ORD(S.ch))if(x.lv<=upTo)t[x.t]=(t[x.t]||0)+1;C().talents=t;C().tfExtra=parseTFUrl(BLD().url).extra;save()}
+function togglePlay(){if(play){clearInterval(play);play=null;render();return}C().talents={};C().tfExtra=parseTFUrl(BLD().url).extra;C().plan60=false;const o=ORD(S.ch);const end=o[o.length-1].lv;if(N()<end)C().level=Math.max(N(),10);let i=0;
+ play=setInterval(()=>{if(i>=o.length){clearInterval(play);play=null;save();render();toast("Order played to level "+end);return}const x=o[i++];if(C().level<x.lv)C().level=x.lv;C().talents[x.t]=(C().talents[x.t]||0)+1;render();const el=document.querySelector(`.node[data-t="${CSS.escape(x.t)}"]`);el&&el.classList.add("pulse")},o.length>40?200:320);render()}
+// Talents Forever URL: https://talentsforever.com/<class>/<level>/<tree1>-<tree2>-<tree3>[-<extra>]
+function parseTFUrl(u){const m=String(u).trim().match(/talentsforever\.com\/([a-z]+)\/(\d+)\/([0-9-]+)/i)||String(u).trim().match(/^\/?([a-z]+)\/(\d+)\/([0-9-]+)$/i);if(!m)throw new Error("Not a Talents Forever build link");
+ const cls=m[1].toLowerCase(),lvl=+m[2],segs=m[3].split("-");const ch=CHS.find(k=>CH[k].cls===cls)||null;if(!ch)throw new Error("Only Paladin, Warrior, Druid and Mage builds are supported, not "+cls);
+ const trees=D.TREES[ch].trees;const tal={};const warn=[];
+ const allNames=CH[ch].trees;
+ segs.slice(0,3).forEach((seg,i)=>{const tr=trees.find(t=>t.urlIndex===i);if(!tr){if(/[1-9]/.test(seg))warn.push(allNames[i]+" points ignored (tree not in this app)");return}
+  [...seg].forEach((d,j)=>{const n=+d;if(!n)return;const t=tr.talents[j];if(!t)throw new Error(tr.name+" has no talent #"+(j+1));if(n>t.max)throw new Error(t.n+" "+n+"/"+t.max+" is over max");tal[tr.name+":"+t.n]=n})});
+ return{ch,level:lvl,talents:tal,extra:segs.slice(3).join("-"),warn}}
+function tfUrl(ch){ch=ch||S.ch;const c=S.chars[ch];const all=CH[ch].trees;const trees=D.TREES[ch].trees;
+ const segs=all.map((nm,i)=>{const tr=trees.find(t=>t.urlIndex===i);if(!tr)return"";return tr.talents.map(t=>c.talents[nm+":"+t.n]||0).join("").replace(/0+$/,"")});
+ const extra=c.tfExtra||CH[ch].tfx;const lv=c.plan60?60:c.level;return`https://talentsforever.com/${D.TREES[ch].cls}/${lv}/${segs.join("-")}${"-"+extra}`}
+function importTF(u){try{const r=parseTFUrl(u);S.ch=r.ch;const c=S.chars[r.ch];c.talents=r.talents;c.plan60=true;c.tfExtra=r.extra||"";const bad=validBuild(c.talents);save();render();toast(bad?"Imported, but: "+bad:`Imported ${splitStr()} build`+(r.warn.length?" ("+r.warn.join("; ")+")":""))}catch(e){toast("Couldn't import: "+e.message)}}
+function selHTML(){const cur=BLD();return`<div class="card hero" id="buildsel"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:14px"><div style="flex:1;min-width:280px"><h2 style="margin:0 0 8px">Target build</h2><div class="seg" role="radiogroup">${BUILDS().map(b=>`<button data-build="${b.id}" aria-pressed="${b.id===cur.id}" role="radio">${b.rank==="variant"?"":b.rank+" "}${esc(b.short)} <small>${b.split}</small></button>`).join("")}</div><p style="margin:0;color:var(--ink2);font-size:14px">${esc(cur.blurb)} <a href="${cur.url}" target="_blank" rel="noopener" id="bldlink">Open ${cur.split} on Talents Forever ↗</a></p></div>
+</div></div>`}
+function whySrcs(s){return s&&s.srcs?`<p class="mu" style="font-size:13px">Sources: ${s.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p>`:""}
+function whyHTML(){const cur=BLD();const war=D.WWHY;const warText=Array.isArray(war)?war:war.text;return cz("why","Why this build",`<div id="whypanel">${S.ch==="pal"?tbl(["Rank","Score (kill speed, downtime, safety, gear dependence, ease)"],D.WHY.rank,cur.id==="protB"?1:0)+ul(D.WHY.text)+whySrcs(D.WHY):S.ch==="dru"?tbl(["Rank","Score (kill speed, downtime, safety, gear dependence, ease)"],D.DWHY.rank,cur.id==="druB"?1:0)+ul(D.DWHY.text)+whySrcs(D.DWHY):S.ch==="mag"?tbl(["Rank","Score (kill speed, downtime, safety, gear dependence, ease)"],D.MWHY.rank,cur.id==="magB"?1:0)+ul(D.MWHY.text)+whySrcs(D.MWHY):ul(warText)+whySrcs(war)}</div>`,false)}
+function setBuild(id){if(play){clearInterval(play);play=null}C().build=id;C().target=BLD().url;save();render();toast("Target: "+BLD().name)}
+function loadTarget(){const tg=TGT(S.ch);if(!tg)return;const r=parseTFUrl(tg.url);C().talents=r.talents;C().plan60=true;C().tfExtra=r.extra;C().target=tg.url;save();render();toast("Loaded "+tg.name)}
+// ---------- views ----------
+function kv(rows){return'<dl class="kv">'+rows.filter(r=>r[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${rich(v)}</dd>`).join("")+"</dl>"}
+function ul(a){return'<ul class="l">'+a.map(x=>`<li class="f">${rich(x)}</li>`).join("")+"</ul>"}
+function steps(a){return'<ol class="steps">'+a.map(x=>`<li class="f"><div><b>${esc(x.t)}</b>${rich(x.d)}</div></li>`).join("")+"</ol>"}
+function tbl(cols,rows,you){return'<div class="tw"><table><thead><tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr></thead><tbody>"+rows.map((r,i)=>`<tr class="f ${you===i?"you":""}">`+r.map(c=>`<td>${typeof c==="string"&&c.startsWith("<")?c:rich(c)}</td>`).join("")+"</tr>").join("")+"</tbody></table></div>"}
+function chk(kind,i,lead,title,sub,on,extra){return`<div class="chk f ${on?"on":""}" role="checkbox" tabindex="0" aria-checked="${on}" data-k="${kind}" data-i="${i}"><span class="box"></span><span class="m">${esc(lead)}</span><span class="t">${rich(title)}${extra||""}${sub?`<small>${rich(sub)}</small>`:""}</span></div>`}
+const tier=()=>N()<20?0:N()<40?1:2;const TL=["Levels 1–19","Levels 20–39","Levels 40–60"];
+function NOW(){return window.__FC_NOW?new Date(window.__FC_NOW):new Date()}
+function pst(d){return d.toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" PST"}
+function left(ms){const h=Math.floor(ms/36e5);return h>=48?Math.floor(h/24)+" days left":h>=1?h+" h "+Math.floor(ms%36e5/6e4)+" min left":Math.max(1,Math.floor(ms/6e4))+" min left"}
+function deadlinesHTML(){const n=NOW(),dl=(D.DEADLINES||[]).filter(x=>inScope(x.scope));const isPast=x=>!x.nodate&&new Date(x.until)<=n;const act=dl.filter(x=>!isPast(x)&&!(S.dismissed||[]).includes(x.id)),past=dl.filter(isPast);
+ return `<div id="deadlines">${act.map(x=>{const ms=new Date(x.until)-n;return`<div class="tl f ${!x.nodate&&ms<864e5?"urgent":""} ${x.kind==="starts"?"starts":""}" data-dl="${x.id}"><div class="evmeta">${x.kind==="starts"?`📅 Coming · ${esc(x.when||"")} · <b class="tleft">${left(ms).replace(" left","")}</b>`:x.nodate?`⏳ Time-limited · <b class="tleft">${esc(x.when)}</b>`:`⏳ Time-limited · until ${pst(new Date(x.until))} · <b class="tleft">${left(ms)}</b>`}</div><h3>${esc(x.title)}</h3><p>${rich(x.text)}</p><a class="srcl" href="${x.url}" target="_blank" rel="noopener">Read source ↗</a> <button class="btn dismiss" data-dismiss="${x.id}">Hide</button></div>`}).join("")}${past.length?`<details class="brk tlpast"><summary><b>Ended or now live (${past.length})</b></summary><div class="brkb">${past.map(x=>`<p class="mu f" data-ended="${x.id}">${x.kind==="starts"?"Now live":(x.expired?"<b class=\"expired\">Expired</b> · Ended":"Ended")}: ${esc(x.title)}${x.ended?" — "+esc(x.ended):""}</p>`).join("")}</div></details>`:""}${(S.dismissed||[]).some(id=>(D.DEADLINES||[]).some(x=>x.id===id))?`<button class="btn" data-undismiss="1">Show hidden time-limited items</button>`:""}</div>`}
+
+// ---- v12: Legacy perks (per character, account point total) and the level 25 guide (Paladin page) ----
+const LG=()=>S.ch==="dru"?{...D.LEGACY,...D.LEGACY_DRU}:S.ch==="mag"?{...D.LEGACY,...D.LEGACY_MAG}:D.LEGACY,lgK=(t,p)=>t.name+":"+p.n,LGC=()=>(C().legacy=C().legacy&&typeof C().legacy==="object"?C().legacy:{});
+const lgCap=()=>Math.max(0,Math.min(LG().cap,+S.legacyPts||0)),lgSpent=a=>Object.values(a||LGC()).reduce((x,y)=>x+(+y||0),0);
+const lgTree=(t,a)=>{a=a||LGC();let s=0;for(const p of t.perks)s+=+a[lgK(t,p)]||0;return s};
+function lgFind(k){for(const t of LG().trees)for(const p of t.perks)if(lgK(t,p)===k)return[t,p];return[]}
+function lgWhy(t,p,a){a=a||LGC();const cur=+a[lgK(t,p)]||0;if(cur>=p.max)return"Max rank";if(lgSpent(a)>=lgCap())return lgCap()<LG().cap?`All ${lgCap()} of your Legacy points are spent`:`Legacy cap: ${LG().cap} points per character`;if(lgTree(t,a)<p.gate)return`Needs ${p.gate} points in ${t.name}`;if(p.req){const q=t.perks.find(x=>x.n===p.req);if((+a[lgK(t,q)]||0)<q.max)return`Needs ${p.req} ${q.max}/${q.max}`}return""}
+function lgValid(a){for(const t of LG().trees)for(const p of t.perks){const k=+a[lgK(t,p)]||0;if(!k)continue;if(k>p.max||lgTree(t,a)<p.gate)return p.n;if(p.req){const q=t.perks.find(x=>x.n===p.req);if((+a[lgK(t,q)]||0)<q.max)return p.n}}return""}
+function talOK(a){const t=Math.min(5,+a["Adventure:Talented"]||0);return C().plan60||tpts()<=Math.max(0,Math.min(CAP,N()-9+t))}
+function lgAdd(k){const[t,p]=lgFind(k);if(!p)return;const w=lgWhy(t,p);if(w){toast(w);return}LGC()[k]=(+LGC()[k]||0)+1;save();render()}
+function lgRm(k){const a={...LGC()};if(!a[k])return;a[k]--;if(!a[k])delete a[k];const v=lgValid(a);if(v){toast(v+" depends on this point");return}if(!talOK(a)){toast("Talented gave you talent points you have spent: unlearn class talents first (the game blocks this too)");return}C().legacy=a;save();render()}
+function lgRec(){const a={};for(const k of LG().rec.slice(0,lgCap()))a[k]=(a[k]||0)+1;if(!talOK(a)){toast("Talented gave you talent points you have spent: unlearn class talents first");return}C().legacy=a;save();render();toast(`Loaded the suggested picks for ${lgCap()} Legacy point${lgCap()===1?"":"s"}`)}
+function lgTreeHTML(t){const a=LGC();return`<div class="lgtree" data-lgt="${esc(t.name)}"><h4>${iconSrc(t.icon)?`<img class="ai" src="${iconSrc(t.icon)}" alt="">`:""}${esc(t.name)} <small>${lgTree(t)} pts</small></h4>${t.perks.slice().sort((x,y)=>x.row-y.row||x.col-y.col).map(p=>{const k=lgK(t,p),r=+a[k]||0,w=lgWhy(t,p);return`<div class="lgp ${r?"on":""} ${r>=p.max?"max":""} ${w&&!r?"locked":""}" data-lgk="${esc(k)}"><img class="ai" src="${iconSrc(p.icon)||""}" alt=""><div class="lgb"><b>${esc(p.n)}</b> <span class="lgr">${r}/${p.max}</span>${p.gate?` <small class="mu">needs ${p.gate} in tree</small>`:""}${p.req?` <small class="mu">+ ${esc(p.req)} max</small>`:""}<div class="mu">${esc(p.ranks[Math.max(0,r-1)])}</div></div><button class="btn lgbtn" data-lgadd="${esc(k)}" ${w?`title="${esc(w)}"`:""}>+</button><button class="btn lgbtn" data-lgrm="${esc(k)}" ${r?"":"disabled"}>−</button></div>`}).join("")}</div>`}
+function skyHTML(){const S2=D.SKY;return`<div class="card f" id="skyrace" data-scope="${S2.scope}" style="margin-bottom:14px"><h2>${aIcon("Wind Blessed","hi")}${esc(S2.title)}</h2><ul class="l">${S2.facts.map(r=>`<li class="f"><b>${esc(r[0])}:</b> ${rich(r[1])} ${evTag(r[2])} <a class="srcl" href="${r[3]}" target="_blank" rel="noopener">source ↗</a></li>`).join("")}</ul><p class="mu" style="font-size:13px">Sources: ${S2.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p></div>`}
+function gnomeHTML(){const S2=D.GNOME;if(!S2)return"";return`<div class="card f" id="gnomerace" data-scope="${S2.scope}" style="margin-bottom:14px"><h2>${aIcon("Eureka!","hi")}${esc(S2.title)}</h2><ul class="l">${S2.facts.map(r=>`<li class="f"><b>${esc(r[0])}:</b> ${rich(r[1])} ${evTag(r[2])} <a class="srcl" href="${r[3]}" target="_blank" rel="noopener">source ↗</a></li>`).join("")}</ul><p class="mu" style="font-size:13px">Sources: ${S2.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p></div>`}
+function lv25HTML(){if(S.ch==="war")return"";const DR=S.ch==="dru",MG=S.ch==="mag",L=LG(),V25=MG?D.LV25_MAG:DR?D.LV25_DRU:D.LV25,n=N(),tag=t=>evTag(t),src=u=>`<a class="srcl" href="${u}" target="_blank" rel="noopener">source ↗</a>`;
+ const RA=MG?D.MAGBUILDS[0]:DR?D.DRUBUILDS[0]:D.BUILDS.find(b=>b.id==="retA"),RN=MG?"Frost":DR?"Feral Cat":"Ret A",want={};for(const x of RA.order)if(x.lv<=25)want[x.t]=(want[x.t]||0)+1;const mx={};for(const x of RA.order)mx[x.t]=(mx[x.t]||0)+1;
+ const rows=Object.keys(want).map(k=>{const have=+C().talents[k]||0;return`<li class="f"><b>${rich(k.split(":")[1])}</b> ${want[k]}/${mx[k]} <small class="mu">(${esc(RA.order.filter(x=>x.t===k&&x.lv<=25).map(x=>x.lv).join(", "))})</small>${have===want[k]?' <span class="pill p-Added">yours</span>':` <span class="pill p-Changed">you have ${have}</span>`}</li>`}).join("");
+ const same=Object.keys(want).every(k=>(+C().talents[k]||0)===want[k])&&tpts()===16;
+ const t=TAL(),ext=[];if(t){const seen={};for(const x of RA.order.filter(y=>y.lv>25&&y.lv<=25+t)){const r=RA.order.filter(y=>y.t===x.t&&y.lv<=25+t).length;seen[x.t]=x.t.split(":")[1]+" "+r+"/"+mx[x.t]}ext.push(...Object.values(seen))}
+ const op=czOpen("lv25",n>=25&&n<30);return`<h2 class="sec" id="legacysec">Legacy</h2><details class="card hero cz" id="lv25" data-cz="lv25" data-czd="${n>=25&&n<30?1:0}" data-scope="${L.scope}" ${op?"open":""}><summary><h2>Level 25: your talent points and the Legacy system${n>=25&&n<30?` <span class="here">You are here · level ${n}</span>`:""}</h2></summary><div class="czb"><p class="mu">Checked ${esc(V25.checked)}. Forever-only facts; every line is tagged.</p>
+ <div class="grid"><div class="card" id="lv25tal"><h3>Your 16 talent points on ${RN} ${tag("Export")}</h3><p class="f">${esc(V25.intro)}</p><ul class="l">${rows}</ul><p class="f">${same?`<span class="pill p-Added">Your tree matches ${RN} at 25</span>`:`Your tree has ${tpts()} points. Talents tab → “Follow order to level 25” sets exactly these.`}</p><h4>Next</h4><ul class="l">${V25.next.map(r=>`<li class="f"><b>${esc(r[0])}:</b> ${rich(r[1])} <span class="mu">${rich(r[2])}</span></li>`).join("")}</ul>${t?`<p class="f">With Talented ${t}/5 you have ${Math.min(CAP,n-9+t)} points now: ${esc(ext.join(", "))} come early.</p>`:""}${BLD().id!==RA.id?`<p class="mu">Shown for your ${RN} build (current planner target: ${esc(BLD().name)}).</p>`:""}</div>
+ <div class="card" id="lgwhat"><h3>What “Legacy points” are</h3><ul class="l">${L.what.map(r=>`<li class="f"><b>${esc(r[0])}:</b> ${rich(r[1])} ${tag(r[2])} ${src(r[3])}</li>`).join("")}</ul></div></div>
+ <div class="card" id="lgpicks" style="margin-top:14px"><h3>Recommended Legacy picks for your ${CH[S.ch].l}, in order</h3><table class="tbl"><thead><tr><th>Points</th><th>Perk</th><th>Why</th></tr></thead><tbody>${L.picks.map(r=>`<tr><td>${esc(r.pts)}</td><td><b>${esc(r.perk)}</b></td><td>${rich(r.why)} ${tag(r.tag)} ${src(r.url)}</td></tr>`).join("")}</tbody></table><p class="f mu">${rich(L.skip)}</p></div>
+ <p style="font-size:13px;color:var(--muted)">Sources: ${L.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p></div></details>
+ <div class="card" id="legacy" style="margin-top:14px" data-scope="${L.scope}"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Legacy planner · ${lgSpent()} / ${lgCap()} spent</h3><div class="row" style="gap:8px"><label class="row" style="gap:6px;font-size:13px;color:var(--ink2)">Account Legacy points <input id="lgpts" type="number" min="0" max="65" value="${+S.legacyPts||0}" style="width:64px;background:#0b0a09;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 6px"></label><button class="btn pri" id="lgrec">Load suggested picks</button><button class="btn" id="lgclr">Clear</button></div></div><p class="mu" style="font-size:13px">Saved for this character only. Up to ${L.cap} per character at launch. Data: ${esc(L.source)} via the Talents Forever export. Talented ranks you set here raise the talent budget in this planner.</p><div class="lgtrees">${L.trees.map(lgTreeHTML).join("")}</div></div>
+</div>`}
+
+// ---- v12: shared Cooking (prof tab) and leveling food (stats tab); both characters ----
+function htbl(cols,rows,you){return'<div class="tw"><table><thead><tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join("")+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="f ${(Array.isArray(you)?you.includes(i):i===you)?"you":""}">${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")+'</tbody></table></div>'}
+function cookTag(t){return evTag(t)}
+function cookSrc(u){return`<a class="srcl" href="${u}" target="_blank" rel="noopener">source ↗</a>`}
+function cookHTML(){const K=D.COOK;return`<div class="card f" id="cooking" data-scope="shared" style="margin-top:14px"><h2>🍳 Cooking past 150</h2><p class="mu">All your characters (Alliance). Community guides, not Blizzard; checked ${esc(K.checked)}. What to eat while leveling: <button class="golink" data-go="gear" data-anchor="levelfood">Gear &amp; food →</button></p>${htbl(["Skill","How"],K.train.map(r=>[esc(r[0]),`${rich(r[1])} ${cookTag(r[2])} ${cookSrc(r[3])}`]),-1)}</div>`}
+function mageFoodHTML(){const K=D.COOK,M=D.FOOD_MAG;if(!M)return foodHTML();
+ return`<div class="card f" id="levelfood" data-scope="${M.scope}" style="margin-top:14px"><h2>🍖 Leveling food</h2><ul class="l">${M.rules.map(r=>`<li class="f">${rich(r[0])} ${cookTag(r[1])} ${cookSrc(r[2])}</li>`).join("")}</ul>${htbl(["Level","Food","Effect"],M.food.map(r=>[esc(r[0]),`<b>${esc(r[1])}</b>`,`${rich(r[2])} ${cookSrc(r[3])}`]),-1)}<p style="font-size:13px;color:var(--muted)">Raising Cooking: <button class="golink" data-go="prof" data-anchor="cooking">Professions → Cooking past 150</button>. Sources: ${M.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p></div>`}
+function foodHTML(){if(S.ch==="mag")return mageFoodHTML();const K=D.COOK,n=N();const t=Math.max(0,...K.food.map(r=>+r[0]&&+r[0]<=n?+r[0]:0));const now=K.food.filter(r=>+r[0]===t||!+r[0]),later=K.food.filter(r=>!(+r[0]===t||!+r[0]));
+ const rows=a=>a.map(r=>[esc(r[0]),`<b>${esc(r[1])}</b>`,`${rich(r[2])} ${cookSrc(r[3])}`]);const you=now.map((r,i)=>+r[0]===t?i:-1).filter(i=>i>=0);
+ return`<div class="card f" id="levelfood" data-scope="shared" style="margin-top:14px"><h2>🍖 Leveling food</h2><ul class="l">${K.rules.map(r=>`<li class="f">${rich(r[0])} ${cookTag(r[1])} ${cookSrc(r[2])}</li>`).join("")}</ul>${htbl(["Level","Food","Effect"],rows(now),you)}${later.length?brk(`Other levels (${later.length})`,false,htbl(["Level","Food","Effect"],rows(later),-1),esc(later.map(r=>r[0]+": "+r[1]).join(" · "))):""}<p style="font-size:13px;color:var(--muted)">Raising Cooking: <button class="golink" data-go="prof" data-anchor="cooking">Professions → Cooking past 150</button>. Sources: ${K.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])}</a> (${esc(r[1])})`).join(" · ")}</p></div>`}
+function statsHTML(){const c=S.ch,st=D.STATS[c],n=N(),cur=BLD(),name=CH[c].name;
+ const tag=t=>evTag(t);
+ const src=u=>`<a class="srcl" href="${u}" target="_blank" rel="noopener">source ↗</a>`;
+ const build=b=>{const x=st.builds[b.id];return`<details class="sbuild" data-sb="${b.id}" ${b.id===cur.id?"open":""}><summary>${esc(b.name)} <small>${esc(b.split)}</small>${b.id===cur.id?' <span class="newpill">Your current target</span>':""}</summary><p class="sdiff">${rich(x.diff)}</p>${n<10?`<p class="mu">Below level 10: take whichever weapon has the higher DPS; other stats barely matter yet.</p>`:""}${x.phases.map((ph,pi)=>{const on=n>=ph.lo&&n<=ph.hi,op=on||(pi===0&&n<ph.lo);return`<details class="sphase brk ${on?"cur":""}" data-lo="${ph.lo}" data-hi="${ph.hi}" ${op?"open":""}><summary><h4>${esc(ph.label)}</h4>${on?` <span class="here">You are here · level ${n}</span>`:""}<small>${ph.order.map(r=>esc(String(r[0]).replace(/<[^>]+>/g,""))).slice(0,3).join(" › ")}</small></summary><ol>${ph.order.map(r=>`<li class="f"><b>${rich(r[0])}</b> ${tag(r[2])}<div class="mu">${rich(r[1])}</div></li>`).join("")}</ol></details>`}).join("")}</details>`};
+ let h=`<div class="launchhead" id="statprio"><h2>📊 Stat priority · ${name}</h2><p>Researched ${esc(st.checked||D.STATS_CHECKED)}. Forever-only facts: Blizzard notes and the Talents Forever export win; guide claims, datamined numbers and my own reasoning are labelled. Leveling order first, with level-60 lists as a provisional note. A better stat lower down can still beat a smaller amount of a higher one, so compare whole items.</p>${BUILDS(c).map(build).join("")}</div>
+ <div class="stack" style="margin-top:14px">
+ ${cz("statrules","Blizzard rules that shape these lists",`<ul>${st.rules.map(r=>`<li class="f">${rich(r[0])} ${tag(r[1])} ${src(r[2])}</li>`).join("")}</ul>`,false)}
+ ${cz("statconv","What each stat gives you",tbl(["Stat","Value","Status"],st.conv.map(r=>[r[0],r[1],`<span>${tag(r[2])} ${src(r[3])}</span>`])),false)}
+ ${cz("statrace","Talents and racials that change stat values",tbl(["Source","Effect","Status"],st.race.map(r=>[r[0],r[1],`<span>${tag(r[2])} ${src(r[3])}</span>`])),false)}
+ ${cz("stat60","Caps at level 60",`<ul>${st.n60.map(r=>`<li class="f">${rich(r[0])} ${tag(r[1])} ${src(r[2])}</li>`).join("")}</ul>`,false)}
+ ${cz("statsrc","Stat sources",`<ul class="srcs">${D.STAT_SRC[c].map(r=>`<li class="f">${esc(r[1])}: <a href="${r[2]}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></li>`).join("")}</ul>`,false,{badge:D.STAT_SRC[c].length})}
+ </div>`;
+ if(c==="pal"){const w=D.WEAPONS.pal,wq=C().wq||[];let you=-1;w.path.forEach((r,i)=>{if(r[0]<=n)you=i});
+  h+=`<div class="launchhead" id="weaponpath" style="margin-top:18px"><h2>🔨 Leveling weapon path (two-handers, 14–31)</h2><p>Checked ${esc(D.STATS_CHECKED)} against Forever item pages and guides. Highlighted row: the best listed option at your level (${n}).</p>${(()=>{const g={};w.path.forEach((r,i)=>{const d=decOf(r[0]);(g[d]=g[d]||[]).push([r,i])});const yd=you>=0?decOf(w.path[you][0]):+Object.keys(g)[0];return Object.keys(g).map(d=>brk(`Levels ${DEC[d][0]===1?1:DEC[d][0]}–${DEC[d][1]}`,+d===yd,tbl(["Req. level","Weapon","Stats","Where"],g[d].map(([r])=>[String(r[0]),`<span><b>${esc(r[1])}</b></span>`,r[2],`<span>${esc(r[3])} <a class="srcl" href="${r[4]}" target="_blank" rel="noopener">↗</a></span>`]),g[d].findIndex(([,i])=>i===you)),esc(g[d].map(([r])=>r[1]).join(" · ")))).join("")})()}<ul>${w.notes.map(r=>`<li class="f">${rich(r[0])} ${tag(r[1])} ${src(r[2])}</li>`).join("")}</ul>
+  ${w.warn&&w.warn.length?cz("chainwarn","⚠️ Don’t abandon anything in this chain",`<p>${esc(w.warnsum)}</p><ul>${w.warn.map(r=>`<li class="f"><b>${esc(r[0])}</b> · ${esc(r[1])} ${src(r[2])}</li>`).join("")}</ul>`,true,{id:"chainwarn",cls:"warnbox"}):""}
+  <div class="card" id="vchain"><h3>Verigan’s Fist chain <span class="cnt" id="wqcnt">${wq.length}/${w.chain.length}</span></h3><p class="mu">Ticks autosave with your Paladin. Steps from ForG and Icy Veins.</p>${w.chain.map((r,i)=>chk("wq",i,String(i+1),r[0],r[1],wq.includes(i))).join("")}</div>
+  <p class="mu">Sources: ${w.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[1])}: ${esc(r[0])}</a>`).join(" · ")}</p></div>`}
+ if(c==="dru"){const w=D.WEAPONS.dru;const hl=a=>{let y=-1;a.forEach((r,i)=>{if(r[0]<=n)y=i});return y};
+  h+=`<div class="launchhead" id="weaponpath" style="margin-top:18px"><h2>🔨 Leveling weapon path</h2><p>Checked ${esc(D.CHECKED)} against guides (no Blizzard list exists). Highlighted row: the best listed option at your level (${n}). ${tag("Guides")}</p>
+  <h3>Feral: two-handers ${BLD().id==="druA"?'<span class="pill p-Added">your build</span>':""}</h3>${tbl(["Req. level","Weapon","Type","Where"],w.path.map(r=>[String(r[0]),`<span><b>${esc(r[1])}</b></span>`,r[2],`<span>${esc(r[3])} <a class="srcl" href="${r[4]}" target="_blank" rel="noopener">↗</a></span>`]),hl(w.path))}
+  <h3>Balance: staves ${BLD().id==="druB"?'<span class="pill p-Added">your build</span>':""}</h3>${tbl(["Req. level","Staff","Where"],w.staves.map(r=>[String(r[0]),`<span><b>${esc(r[1])}</b></span>`,`<span>${esc(r[2])} <a class="srcl" href="${r[3]}" target="_blank" rel="noopener">↗</a></span>`]),hl(w.staves))}
+  <ul>${w.notes.map(x=>`<li class="f">${rich(x)}</li>`).join("")}</ul><p class="mu">Sources: ${w.srcs.map(r=>`<a href="${r[2]}" target="_blank" rel="noopener">${esc(r[1])}: ${esc(r[0])}</a>`).join(" · ")}</p></div>`}
+ return h}
+function evidence(rows){return rows.filter(x=>inScope(x.scope)).map(x=>`<article class="card f evidence" data-scope="${x.scope}"><div class="evmeta">${(x.v||0)>(+S.seenData||0)?`<span class="newpill">${esc((D.NEW_LABELS||{})[x.v]||D.NEW_LABEL||"New")}</span> `:""}${esc(x.date)} · ${esc(x.status)}</div><h3>${esc(x.title)}</h3><p>${rich(x.text)}</p><a class="srcl" href="${x.url}" target="_blank" rel="noopener">Read source ↗</a></article>`).join("")}
+function unreadHTML(){const f=a=>a.filter(x=>!x.arch&&inScope(x.scope)&&(x.v||0)>(+S.seenData||0)).length;const nn=f([...D.NEWS,...D.GOLD]),ne=f(D.RESOLVED),n=nn+ne;return n?`<p class="unread" id="unread">${n} item${n>1?"s":""} marked new on this character: ${nn} here in News${ne?`, ${ne} in the Library’s evidence list`:""}. <button class="btn" data-markread="${D.DATA_V}">Mark as read</button></p>`:`<p class="unread mu" id="unread">No unread updates (you have read data v${+S.seenData||0}).</p>`}
+function newsHTML(){return `<div class="launchhead" id="launchnews"><h2>What’s new since launch</h2><p>Checked ${D.CHECKED} (previous check ${D.CHECKED_PREV}) · Live launched Nov 4 · No automatic updates. Your slow pace is fine: no race-to-60 checklist.</p>${unreadHTML()}${deadlinesHTML()}<details open><summary>${CH[S.ch].name} updates</summary><div class="grid">${evidence(D.NEWS.filter(x=>x.scope!=="shared"))}</div></details><details><summary>Shared world, profession and economy updates</summary><div class="grid">${evidence(D.NEWS.filter(x=>x.scope==="shared"))}</div></details></div>`}
+// ---------- v13: layout helpers ----------
+const CZ=()=>{const u=C().ui=C().ui&&typeof C().ui==="object"?C().ui:{collapsed:{}};if(!u.collapsed||typeof u.collapsed!=="object")u.collapsed={};return u.collapsed};
+function czOpen(key,def){const v=CZ()[key];return v===undefined?!!def:!v}
+// collapsible card: state saved per character in chars.<c>.ui.collapsed (true = folded)
+function cz(key,title,body,def,o){o=o||{};const op=czOpen(key,def);return`<details class="card cz ${o.cls||""}" data-cz="${key}" data-czd="${def?1:0}" ${o.id?`id="${o.id}"`:""} ${o.scope?`data-scope="${o.scope}"`:""} ${op?"open":""}><summary><${o.h||"h3"}>${title}</${o.h||"h3"}>${o.badge!=null?`<span class="cnt">${o.badge}</span>`:""}</summary><div class="czb">${body}</div></details>`}
+// level bracket group: only the bracket holding your level starts open; search opens any group with a match
+function brk(label,cur,body,sum){return`<details class="brk ${cur?"cur":""}" ${cur?"open":""}><summary><b>${label}</b>${cur?' <span class="here">Your level</span>':""}${sum?`<small>${sum}</small>`:""}</summary><div class="brkb">${body}</div></details>`}
+const DEC=[[1,9],[10,19],[20,29],[30,39],[40,49],[50,60]];
+function decOf(l){return DEC.findIndex(([a,b])=>l>=a&&l<=b)}
+function evTag(t){return`<span class="stag ev t-${t}" tabindex="0" role="button" aria-label="Evidence: ${esc(D.STAT_TAGS[t]||t)}"><span class="sr">${esc(D.STAT_TAGS[t]||t)}</span></span>`}
+function legendHTML(){return`<p class="evlegend">Evidence dots: ${["Blizzard","Export","Guides","Community","Datamine","Split"].map(t=>`<span class="evk t-${t}"></span>${esc(D.STAT_TAGS[t]||t)}`).join(" ")}. Hover or tap a dot for its source and link; ↗ opens a source.</p>`}
+// after render: fold "source ↗" links into the dot beside them (link kept in the page for screen readers and search); lone source links become a small ↗
+function evPass(root){root.querySelectorAll(".stag").forEach(sp=>{if(!sp.classList.contains("ev")){sp.classList.add("ev");sp.setAttribute("tabindex","0");sp.setAttribute("role","button");const l=sp.textContent;sp.setAttribute("aria-label","Evidence: "+l);sp.innerHTML=`<span class="sr">${esc(l)}</span>`}let n=sp.nextSibling;while(n&&n.nodeType===3&&!n.data.trim())n=n.nextSibling;if(n&&n.nodeType===1&&n.matches("a.srcl")){sp.dataset.href=n.getAttribute("href");n.classList.add("sr");n.setAttribute("tabindex","-1");sp.appendChild(n)}});
+ root.querySelectorAll("a.srcl:not(.sr)").forEach(a=>{if(a.closest("article.evidence,.tl"))return;a.classList.add("srci");a.title="Open source";a.setAttribute("aria-label","Open source")})}
+function evLabel(sp){return(sp.querySelector(".sr:not(a)")||sp).textContent.trim()}
+function evHost(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}}
+function evOpen(sp){const p=$("#evpop"),u=sp.dataset.href;p.innerHTML=`<b>${esc(evLabel(sp))}</b>${u?`<div class="mu">${esc(evHost(u))}</div><a href="${esc(u)}" target="_blank" rel="noopener">Open source ↗</a>`:`<div class="mu">The section’s source list has the link.</div>`}`;const r=sp.getBoundingClientRect();p.classList.add("on");const w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";p.style.top=(r.bottom+h+12>innerHeight?r.top-h-8:r.bottom+8)+"px";tip.classList.remove("on")}
+function evClose(){$("#evpop").classList.remove("on")}
+function goTab(k,anchor){S.tab=k;save();render();if(anchor){const el=document.getElementById(anchor);if(el){let d=el;while(d){if(d.tagName==="DETAILS")d.open=true;d=d.parentElement&&d.parentElement.closest("details")}el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}}else scrollTo(0,0)}
+function showTab(k){S.tab=k;save();document.querySelectorAll("#main>.view").forEach(v=>v.classList.toggle("on",v.id==="t-"+k));document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k))}
+// ---------- v13: home ----------
+function trainList(c){const all=[],seen={};for(const r of D[CH[c].route])String(r.train).split(/\.\s+(?=\d+:)/).forEach(x=>{const m=x.match(/^(\d+):\s*(.+?)\.?$/);if(m&&!seen[m[1]]){seen[m[1]]=1;all.push([+m[1],m[2]])}});return all.sort((a,b)=>a[0]-b[0])}
+function nextTalent(){const o=ORD(S.ch),E=N()+TAL();if(C().plan60)return null;const x=o.find(y=>y.lv>E);if(!x)return null;const r=o.filter(y=>y.t===x.t&&y.lv<=x.lv).length,mx=o.filter(y=>y.t===x.t).length;return{at:Math.max(x.lv-TAL(),10-TAL()),t:x.t,r,mx}}
+function homeNews(){const seen=+S.seenData||0;const all=[...D.NEWS,...D.GOLD].filter(x=>inScope(x.scope)&&!x.arch);const un=all.filter(x=>(x.v||0)>seen);const pool=(un.length?un:all).filter(x=>!/^Research coverage|^Data check|^Audit/.test(x.status));const pick=pool.slice().sort((a,b)=>(a.scope==="shared")-(b.scope==="shared")||String(b.date).localeCompare(String(a.date))).slice(0,3);return{un:un.length,pick}}
+function homeHTML(c,n,data,b,name,nxt){
+ const RA=BLD(),nt=nextTalent(),tr=trainList(c),tn=tr.find(x=>x[0]>=n),tn2=tn&&tr.find(x=>x[0]>tn[0]);const left=budget()-tpts();
+ const tIcon=k=>{const s=iconSrc(D.TICON[c+"|"+k]);return s?`<img src="${s}" alt="">`:""};
+ const hero=`<div class="card hero f" id="homehero"><div class="homehero"><div><div class="k">${name} · ${esc(RA.name)}</div><h2>Level ${n} <small>· levels ${b.min}–${b.max}</small></h2><p class="mu" style="margin:0">Quest in <b style="color:var(--ink)">${rich(b.zone)}</b>.</p>${left>0&&!C().plan60&&N()>=10-TAL()?`<p style="margin:8px 0 0"><button class="golink" data-go="build" data-anchor="treecard">You have ${left} unspent talent point${left>1?"s":""} → Build</button></p>`:""}</div>
+ <div class="nx"><div class="k">Next talent point</div>${nt?`<div class="big">${tIcon(nt.t)}<span>${rich(nt.t.split(":")[1])} ${nt.r}/${nt.mx}</span></div><p>At level ${nt.at}${TAL()?` (Talented +${TAL()})`:""}</p>`:`<div class="big">${C().plan60?"Planning at 60":"All points placed"}</div>`}</div>
+ <div class="nx"><div class="k">Train next</div>${tn?`<div class="big"><span>Level ${tn[0]}${tn[0]===n?" (now)":""}</span></div><p>${rich(tn[1])}</p>${tn2?`<p>Then ${tn2[0]}: ${rich(tn2[1])}</p>`:""}`:`<div class="big">Nothing new listed</div>`}</div></div>
+ <div class="hbrk">${brk(`Everything for levels ${b.min}–${b.max}`,false,kv([["Zone",b.zone],["Train",b.train],["Talents ("+BLD().short+")",ORD(c).filter(x=>x.lv>=Math.max(10,b.min)&&x.lv<=b.max).map(x=>"Lv "+x.lv+": "+x.t.split(":")[1]).join("; ")||"Talents start at 10"],["Class quest",b.quest],["Quest upgrade",b.upgrade],["Optional dungeon",b.dungeon],["Next milestone",nxt?`Level ${nxt[0]}: ${nxt[1]}`:"All milestones reached"]]),"Zone, training, talents, class quest, upgrade, dungeon, next milestone")}</div></div>`;
+ // Legacy (Paladin page only)
+ let leg="";if(c!=="war"){const sp=lgSpent(),cap=lgCap(),a=LGC(),have=[];for(const t of LG().trees)for(const p of t.perks){const r=+a[lgK(t,p)]||0;if(r)have.push(`${p.n} ${r}/${p.max}`)}const nxp=LG().rec[sp];
+  leg=`<div class="card hcard f" id="homelegacy"><h3><span>Legacy · ${sp}/${cap} spent</span><button class="golink" data-go="build" data-anchor="legacy">Planner →</button></h3>${have.length?`<div class="hrow"><div><b>${esc(have.join(", "))}</b></div></div>`:`<p class="mu" style="margin:6px 0">${n>=25?"No perks set yet. Enter your account Legacy points in the planner.":(c==="pal"?"Your first Legacy point comes at level 25 (Novice Paladin).":c==="mag"?"Your first Legacy point from this character comes at level 25 (Novice Mage).":"Your first Legacy point from this character comes at level 25.")}</p>`}${nxp&&sp<cap?`<div class="hrow">${iconSrc((lgFind(nxp)[1]||{}).icon)?`<img src="${iconSrc(lgFind(nxp)[1].icon)}" alt="">`:""}<div><b>Next point → ${esc(nxp.split(":")[1])}</b><small>From the suggested order</small></div></div>`:nxp&&n>=25?`<p class="mu" style="margin:6px 0">Next suggested: ${esc(nxp.split(":")[1])}</p>`:""}</div>`}
+ // gear goal
+ let gear="";if(c==="pal"){const w=D.WEAPONS.pal,wq=C().wq||[];let you=-1;w.path.forEach((r,i)=>{if(r[0]<=n)you=i});const r=w.path[you];
+  gear=`<div class="card hcard f" id="homegear"><h3><span>Gear goal</span><button class="golink" data-go="gear" data-anchor="weaponpath">Weapon path →</button></h3>${r?`<div class="hrow"><div><b>${esc(r[1])}</b><small>Best listed two-hander at ${n} (req. ${r[0]})</small></div></div>`:`<p class="mu" style="margin:6px 0">Below 14: take the highest-DPS two-hander you find.</p>`}<div class="hrow"><div><b>Verigan’s Fist chain · ${wq.length}/${w.chain.length}</b><small>Don’t abandon any step</small></div></div><div class="minibar"><i style="width:${Math.round(wq.length/w.chain.length*100)}%"></i></div></div>`}
+ else{const st=D.STATS[c].builds[BLD().id];const ph=st&&(st.phases.find(p=>n>=p.lo&&n<=p.hi)||st.phases[0]);gear=`<div class="card hcard f" id="homegear"><h3><span>Gear focus</span><button class="golink" data-go="gear" data-anchor="statprio">Stats →</button></h3>${ph?`<div class="hrow"><div><b>${rich(ph.order[0][0])}</b><small>${esc(ph.label)}, ${esc(BLD().name)}</small></div></div>${ph.order[1]?`<p class="mu" style="margin:6px 0">Then: ${rich(ph.order[1][0])}</p>`:""}`:""}</div>`}
+ // food
+ const K=D.COOK,t=Math.max(0,...K.food.map(r=>+r[0]&&+r[0]<=n?+r[0]:0)),cur=K.food.filter(r=>+r[0]===t),up=K.food.find(r=>+r[0]>n);
+ const mfood=c==="mag"&&D.FOOD_MAG?`<div class="card hcard f" id="homefood"><h3><span>Eat now</span><button class="golink" data-go="gear" data-anchor="levelfood">All food →</button></h3><div class="hrow"><div><b>${esc(D.FOOD_MAG.home)}</b><small>Sit and eat 10 sec for +5% kill XP (15 min)</small></div></div></div>`:"";
+ const food=mfood||`<div class="card hcard f" id="homefood"><h3><span>Eat now</span><button class="golink" data-go="gear" data-anchor="levelfood">All food →</button></h3>${cur.length?`<div class="hrow">${iconSrc("inv_misc_food_64")?`<img src="${iconSrc("inv_misc_food_64")}" alt="">`:""}<div><b>${cur.map(r=>esc(r[1])).join(" or ")}</b><small>Sit and eat 10 sec for +5% kill XP (15 min)</small></div></div>`:`<p class="mu" style="margin:6px 0">Any Well Fed food: +5% kill XP for 15 min after 10 sec of eating.</p>`}${up?`<p class="mu" style="margin:6px 0">Next upgrade at ${esc(up[0])}: ${esc(up[1])}</p>`:""}</div>`;
+ const hn=homeNews();const news=`<div class="card hcard f" id="homenews"><h3><span>${hn.un?`New for your ${CH[c].l} · ${Math.min(3,hn.un)} of ${hn.un} unread`:"Latest news"}</span><button class="golink" data-go="news">All news →</button></h3><ul class="hnews">${hn.pick.map(x=>`<li><span class="dt">${esc(String(x.date).slice(5))}</span><span>${esc(x.title)}</span></li>`).join("")}</ul></div>`;
+ const ms=C().ms,qs=C().qs,todo=[];D.QS[c].forEach((x,i)=>{if(!qs.includes(i)&&x[0]<=n+4&&x[0]>=n-12&&todo.length<2)todo.push(`Class quest (${x[0]}): ${x[1]}`)});D.MS[c].forEach((m,i)=>{if(!ms.includes(i)&&m[0]>n&&todo.length<4)todo.push(`Lv ${m[0]}: ${m[1]}`)});const behind=D.MS[c].filter((m,i)=>m[0]<=n&&!ms.includes(i)).length;if(behind)todo.push(`${behind} reached milestone${behind>1?"s":""} not ticked yet`);
+ const chk=`<div class="card hcard f" id="hometodo"><h3><span>Next up</span><button class="golink" data-go="level" data-anchor="v-check">Checklists →</button></h3>${todo.length?`<ul class="l">${todo.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:`<p class="mu">Nothing due in the next few levels.</p>`}</div>`;
+ const m25=c!=="war"&&n>=25&&n<30&&!(S.dismissed||[]).includes("lv25")?`<div class="card f" id="lv25ptr">⭐ <b>Level 25 milestone:</b> ${c==="pal"?"your first Legacy point (Novice Paladin)":"a Legacy point for your account"} and a talent check. <button class="golink" data-go="build" data-anchor="lv25">Open the level 25 guide →</button> <button class="btn dismiss" data-dismiss="lv25">Hide</button></div>`:"";
+ return`<div id="v-home" class="stack">${m25}${hero}<div class="hgrid">${leg}${gear}${food}</div><div class="hgrid two">${news}${chk}</div>${deadlinesHTML()}${cz("notes",`📝 ${name} notes`,`<textarea id="notes" placeholder="Anything you want to remember: bag space, gear to buy, where you logged out…">${esc(C().notes)}</textarea>`,true)}</div>`}
+// ---------- v13: news tab ----------
+function newsItem(x,src){const seen=+S.seenData||0;const un=(x.v||0)>seen,arch=!!x.arch;const nf=S.ui.newsFilter,nv=S.ui.newsView;
+ const okF=nf==="all"||(nf==="shared"?x.scope==="shared":x.scope!=="shared");const okV=nv==="archive"?arch:!arch&&(nv==="all"||un);
+ return{h:`<article class="card f evidence ${okF&&okV?"":"nf-hide"}" data-scope="${x.scope}" data-src="${src}" ${arch?'data-arch="1"':""} ${un?'data-unread="1"':""}><div class="evmeta">${un?`<span class="newpill">${esc((D.NEW_LABELS||{})[x.v]||D.NEW_LABEL||"New")}</span> `:""}${arch?`<span class="archnote">Archived · ${esc(D.ARCH_WHY)}</span> `:""}${esc(x.date)} · ${esc(x.status)}</div><h3>${esc(x.title)}</h3><p>${rich(x.text)}</p><a class="srcl" href="${x.url}" target="_blank" rel="noopener">Read source ↗</a></article>`,show:okF&&okV}}
+function newsTabHTML(){const c=S.ch,seen=+S.seenData||0,sc=x=>inScope(x.scope);
+ const mine=D.NEWS.filter(x=>sc(x)&&x.scope!=="shared"),shared=D.NEWS.filter(x=>sc(x)&&x.scope==="shared"),gold=D.GOLD.filter(sc);const all=[...mine,...shared,...gold];
+ const cnt={unread:all.filter(x=>!x.arch&&(x.v||0)>seen).length,all:all.filter(x=>!x.arch).length,archive:all.filter(x=>x.arch).length};
+ const sec=(id,title,arr,src)=>{const it=arr.map(x=>newsItem(x,src));const any=it.some(i=>i.show);return`<section class="nsec ${any?"":"nf-hide"}" id="${id}"><h3>${title} <small class="mu">(${it.filter(i=>i.show).length})</small></h3><div class="grid">${it.map(i=>i.h).join("")}</div></section>`};
+ const nf=S.ui.newsFilter,nv=S.ui.newsView;const nm=CH[c].name;
+ const body=sec("newschar",`${nm} updates`,mine,"news")+sec("newsshared","Shared world, profession and economy updates",shared,"news")+`<div id="livegold">`+sec("goldsec","Gold and market (shared)",gold,"gold").replace('<div class="grid">',`<p class="mu" style="font-size:14px;margin:0 0 10px">Launch-week gold: evidence versus plans. Reviewed ${D.CHECKED}. Confirmed mechanics are not confirmed profit. No real-money gold seller or paid boosting offer is used as a recommendation.</p><div class="grid">`)+`</div>`;
+ const vis=[...mine,...shared,...gold].some(x=>newsItem(x,"").show);
+ return`<div id="v-news"><div class="launchhead" id="launchnews"><h2>News</h2><p>Checked ${D.CHECKED} (previous check ${D.CHECKED_PREV}) · Live launched Nov 4 · No automatic updates. Your slow pace is fine: no race-to-60 checklist.</p>${unreadHTML()}
+ <div class="row newsctl"><div class="seg" id="nfilter" role="radiogroup" aria-label="Show news for">${[["char","This character"],["shared","Shared"],["all","All"]].map(([k,l])=>`<button data-nf="${k}" aria-pressed="${nf===k}">${l}</button>`).join("")}</div><div class="seg" id="nview" role="radiogroup" aria-label="News view">${[["unread","Unread"],["all","All current"],["archive","Archive"]].map(([k,l])=>`<button data-nv="${k}" aria-pressed="${nv===k}">${l} <small>${cnt[k]}</small></button>`).join("")}</div></div>
+ ${vis?"":`<p class="mu" id="newsempty">${nv==="unread"?`You’re caught up for this filter. <button class="golink" data-nv="all">Show all current news</button>`:"Nothing here for this filter."}</p>`}
+ ${body}<p class="mu" style="font-size:13px">Time-limited items are on Home. Evidence status is in the Library.</p></div></div>`}
+
+function addonsHTML(){const A=D.ADDONS;if(!A)return"";const row=r=>`<li class="f">${rich(r[1]).replace(/^/,`<b>${esc(r[0])}:</b> `)} ${evTag(r[2])}<a class="srcl" href="${r[3]}" target="_blank" rel="noopener">source ↗</a></li>`;
+ const mine=(A[S.ch]||[]);return cz("addons","🧩 Add-ons: ForeverAuras",`<p class="mu" style="font-size:13px">Checked ${esc(A.checked)}. Community add-on, not a Blizzard product.</p><h3>For all your characters</h3><ul>${A.shared.map(row).join("")}</ul>${mine.length?`<h3>${CH[S.ch].name} aura picks</h3><ul>${mine.map(row).join("")}</ul>`:""}`,false,{h:"h2",id:"addons"})}
+function views(){const c=S.ch,n=N(),data=D[CH[c].route],b=data.find(x=>n>=x.min&&n<=x.max),name=CH[c].name;
+ const nxt=D.MS[c].find(m=>m[0]>n);const ms=C().ms,qs=C().qs;
+ const V={};
+ V.home=homeHTML(c,n,data,b,name,nxt);
+ const R=D.ROT[BLD().rot];const rotH=`<div id="v-rot">${cz("rot",`⚔ Rotation · ${esc(BLD().name)}`,`<p style="color:var(--ink2)">${name} · <b style="color:var(--gold)">${esc(BLD().name)}</b>, ${TL[tier()]}. Confirmed Forever mechanics; the order is a suggestion. Hover gold names for tooltips.</p><div class="grid"><div class="card"><h3>⚔ Single mob</h3>${steps(R.single[tier()])}</div><div class="card"><h3>🌀 Pack (2 or more)</h3>${steps(R.pack[tier()])}</div><div class="card"><h3>🛡 Emergency buttons</h3>${ul(R.emerg)}</div></div>`,true)}</div>`;
+ const tg=TGT(c);const multi=TS().length>1;
+ V.build=`<div id="v-tal">${selHTML()}<div class="card" id="treecard" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${CH[c].l+" talents "+splitStr()} <span style="font:600 13px var(--mono);color:var(--ink2)">· ${tpts()} / ${budget()} points${C().plan60?" · planning at 60":" · level "+n}</span></h2>
+ <div style="font-size:13px;color:var(--warn);margin-top:4px">⚠ Talent text: ${esc(D.TREES[c].source||"WoW Forever beta client")} Snapshot retrieved 7 Nov; generated ${D.TREES[c].generated}. Newer official hotfix clarifications appear beside the exported text; no claim of a live server scrape.</div></div>
+ <div class="row"><label class="row" style="gap:6px;font-size:13px;color:var(--ink2);cursor:pointer"><input type="checkbox" id="plan60" ${C().plan60?"checked":""}> Plan at 60 (ignore my level)</label></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="play">${play?"⏸ Pause":"▶ Play order 10→"+ORD(c)[ORD(c).length-1].lv}</button><button class="btn" id="applyord">Follow order to level ${n}${TAL()?` (+${TAL()} Talented)`:""}</button>${tg?`<button class="btn pri" id="loadtarget">★ Load target build ${esc(tg.name.split(" ").pop())}</button>`:""}<button class="btn" id="treset">Reset all</button>
+ <a class="btn" id="tflink" href="${esc(tfUrl())}" target="_blank" rel="noopener">Open on Talents Forever ↗</a></div>
+ <div class="row" style="margin-top:10px"><input id="tfurl" placeholder="Paste a Talents Forever link in the current export’s talent order" style="flex:1;min-width:260px;background:#0b0a09;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font:13px var(--sans)"><button class="btn" id="tfimport">Import link</button></div>
+ ${tg?`<p style="font-size:13px;color:var(--muted);margin:8px 0 0">Target: <a href="${tg.url}" target="_blank" rel="noopener">${esc(tg.name)}</a>${tpts()===51&&tfUrl()===tg.url?' <span class="pill p-Added">matches your tree</span>':""}</p>`:""}</div>
+ <div class="tt3">${TS().map(treeHTML).join("")}</div>
+ <p style="font-size:13px;color:var(--muted)">Click to add, right-click or Shift-click to remove. N new, C changed, M moved since Classic. Data: talentsforever.com export, ${D.TREES[c].generated}.</p>
+ <div class="stack" style="margin-top:14px">${cz("order",`Leveling order ${multi?"10→60 (ends at the target build)":"10→40"}`,`<div class="ordlist">${orderHTML()}</div><p style="font-size:13px;color:var(--muted)">Launch orders were compared with current exports and dated guides; popularity is prelaunch, not measured live speed. Point notes name sources or explain adaptations; ${multi?'"guide-backed" marks points where at least one source (Talents Forever most-planned order, wowfdb, wowforever.be, topbuilds, the beta video) puts that talent at or near that level; "my choice" marks points no source pins for this build, with the reason. This is guide agreement, not measured live-performance consensus. Each point follows the 5-points-per-row and prerequisite rules from the Talents Forever export.':'"my choice" marks where I changed or extended it.'}</p>`,true)}${rotH}${lv25HTML()}${whyHTML()}</div></div>`;
+ const routeH=`<div class="card" id="routecard"><h2>Full 1–60 route</h2>${[[1,19],[20,39],[40,60]].map(([lo,hi],ti)=>{const g=data.filter(p=>p.min>=lo&&p.min<=hi);return brk(TL[ti],ti===tier(),tbl(["Levels",CH[c].l+" zone","New dungeon"],g.map(p=>[`${p.min}–${p.max}`,p.zone,p.dungeon]),g.indexOf(b)),esc(g.map(p=>p.zone.split(/[,(]/)[0].trim()).filter((z,i,a)=>a.indexOf(z)===i).join(" · ")))}).join("")}<p style="font-size:13px;color:var(--muted)">Zones for levels 31–55 are the Forever zones whose level range covers the bracket (<a class="srcl" href="https://www.wowhead.com/forever/zones" target="_blank" rel="noopener">Wowhead's Forever zone list</a>, Dec 5).</p></div>
+ <div class="stack" style="margin-top:14px">${cz("dung","New Forever dungeons",`${tbl(["Dungeon","Levels","Location"],D.DUNG,-1)}<p style="font-size:13px;color:var(--muted)">Raids Barrow Deeps and Hyjal Summit unlock Dec 9.</p>`,false,{h:"h2"})}${cz("about","About WoW Forever",kv(D.ABOUT),false,{h:"h2"})}</div>`;
+  const PP=D.PATHS[c][C().pm==="gold"?"gold":"class"];const lnk=([t,u])=>`${rich(t)} <a class="srcl" href="${u}" target="_blank" rel="noopener">source</a>`;
+ V.prof=`<div id="v-prof"><div class="seg" id="pmseg" role="radiogroup" aria-label="${CH[c].l} profession path"><button data-pm="class" aria-pressed="${C().pm!=="gold"}">Class benefit</button><button data-pm="gold" aria-pressed="${C().pm==="gold"}">Gold only</button></div>
+ <div class="card hero f" id="ppath"><h2>${esc(PP.pair)} <span class="pill p-Added">Recommended</span></h2><h3>Why</h3>${ul(PP.why)}<h3>Leveling milestones</h3>${tbl(["Skill","What you get"],PP.milestones,-1)}<h3>Confirmed benefits</h3><ul>${PP.benefits.map(b=>`<li class="f">${lnk(b)}</li>`).join("")}</ul><p class="f" style="color:var(--ink2);font-size:14px">${rich(PP.alt)}</p></div>
+ ${cookHTML()}<div class="stack" style="margin-top:14px">${cz("camps","How camps work",`<ul>${D.PCAMP.map(b=>`<li class="f">${lnk(b)}</li>`).join("")}</ul>`,false)}${cz("psec","Secondary professions (take all three)",`<ul>${D.PSEC.map(b=>`<li class="f">${lnk(b)}</li>`).join("")}</ul>`,false)}</div><div class="card linkcard" id="goldlink" style="margin-top:14px"><span>💰 <b>Gold and market updates</b> are in News with the other updates.</span><button class="golink" data-go="news" data-nf="shared">News → Shared</button><span class="mu">Evidence status:</span><button class="golink" data-go="lib" data-anchor="evsnap">Library →</button></div></div>`;
+ const checkH=`<div class="grid" id="v-check"><div class="card"><div class="row" style="justify-content:space-between"><h2>Milestones · ${ms.length}/${D.MS[c].length}</h2><button class="btn" id="tickto">Tick all up to level ${n}</button></div>${D.MS[c].map((m,i)=>chk("ms",i,"Lv "+m[0],m[1],"",ms.includes(i),m[0]<=n&&!ms.includes(i)?'<span class="reached">reached</span>':"")).join("")}</div>
+ <div class="card"><h2>Class quests · ${qs.length}/${D.QS[c].length}</h2>${D.QS[c].map((q,i)=>chk("qs",i,"Lv "+q[0],q[1],q[2],qs.includes(i))).join("")}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2>Town run</h2><button class="btn" id="townclr">Clear</button></div>${D.TOWN.map((t,i)=>chk("town",i,"·",t,"",S.town.includes(i))).join("")}</div></div>`;
+ const soloH=`<h2 class="sec">Solo play</h2><div class="grid" id="v-solo"><div class="card" id="racials"><h3>${aIcon("__class_"+c,"hi")}${D.RACE[c]} racials</h3>${ul(D.RACIALS[D.RACE[c]])}</div><div class="card f" id="bothnote"><h3>All your characters</h3>${rich(D.BOTH)}</div>
+ <div class="card"><h3>Downtime</h3>${ul(D.SOLO[c].down)}</div><div class="card"><h3>Skip or postpone</h3>${ul(D.SOLO[c].skip)}<p class="f" style="color:var(--ink2);font-size:13px">Respawns are faster in starting zones at launch and slow down at higher levels (Blizzard, Nov 2).</p></div>
+ <div class="card f"><h3>💰 Gold</h3>${rich(D.SOLO[c].gold)}</div>
+ </div>`;
+ V.level=`${c==="dru"?skyHTML():c==="mag"?gnomeHTML():""}<div id="v-route">${routeH}</div>${checkH.replace('<div class="grid" id="v-check">','<h2 class="sec">Checklists</h2><div class="grid" id="v-check">')}${soloH}`;
+ V.gear=`<div id="v-stats">${statsHTML()}${foodHTML()}</div>`;
+ V.news=newsTabHTML();
+ V.lib=`<div id="v-src"><div class="card" style="margin-bottom:14px;border-color:var(--line2)"><b style="color:var(--gold)">Rule:</b> only what's true in Forever. Talents Forever and Blizzard win when sources disagree.</div>
+ <div class="launchhead" id="evsnap"><h2>Evidence snapshot</h2><p>Reviewed ${D.CHECKED}. Export generated ${D.AUDIT[CH[c].audit].generated}; retrieved ${D.AUDIT[CH[c].audit].retrieved}. <code style="overflow-wrap:anywhere">SHA-256 ${D.AUDIT[CH[c].audit].sha256}</code></p>${(()=>{const rs=D.RESOLVED.filter(x=>inScope(x.scope)),done=rs;return`${brk(`Resolved (${done.length})`,false,`<div class="grid">${evidence(done)}</div>`,esc(done.map(x=>x.title).slice(0,4).join(" · "))+(done.length>4?" …":""))}`})()}</div>
+ <div class="stack" style="margin-top:14px">${cz("log","Fact-check log",tbl(["Audit through "+D.CHECKED,"Status","Source"],D.LOG.filter(r=>inScope(r[3])).map(r=>[r[0],`<span class="pill p-${/Corrected|Added/.test(r[1])?r[1]:/Conflict/.test(r[1])?"Conflict":"Other"}">${esc(r[1])}</span>`,r[2]]),-1),false,{h:"h2",badge:D.LOG.filter(r=>inScope(r[3])).length})}
+ ${cz("sources","Sources",`<div class="links">${D.SRC.filter(s=>inScope(s[3])).map(s=>`<a class="f" href="${s[2]}" target="_blank" rel="noopener"><small>${esc(s[1])}</small>${esc(s[0])}</a>`).join("")}</div>`,false,{h:"h2",badge:D.SRC.filter(s=>inScope(s[3])).length})}
+ ${addonsHTML()}<div class="card" id="savecard"><h2>💾 Save and backup</h2><p style="color:var(--ink2);font-size:14px">Everything autosaves in this browser (key <code>${KEY}</code>, schema v${SCHEMA}). Browser storage for a file you open from disk belongs to that one browser on that one machine, so use Export to move a save between versions, browsers or computers.</p>
+ <div class="row"><button class="btn pri" id="exp">⬇ Export save (.json)</button><button class="btn" id="imp">⬆ Import from file</button><button class="btn" id="wipe">Reset everything</button></div>
+ <p style="margin:14px 0 6px;font-size:13px;color:var(--muted)">Or paste a save (JSON, or an <code>FV1-…</code> code from the old Page):</p><textarea id="paste" style="min-height:80px" placeholder='{"schemaVersion":2,...}  or  FV1-P-23-15-3f-7-1-0-C'></textarea><div class="row" style="margin-top:8px"><button class="btn" id="pasteload">Load pasted save</button></div>
+ <p style="font-size:13px;color:var(--muted)">Last saved: ${S.savedAt?new Date(S.savedAt).toLocaleString():"not yet"}</p></div></div></div>`;
+  return V}
+function render(){document.body.className=S.ch;const n=N();
+ $("#chars").innerHTML=CHS.map(k=>[k,CH[k].l,CH[k].e,CH[k].col]).map(([k,l,e,c])=>`<button class="char" style="--c:${c}" data-ch="${k}" aria-pressed="${S.ch===k}" aria-label="${l}, level ${S.chars[k].level}"><span class="em">${aIcon("__class_"+k,"emi")||e}</span><span class="nm">${l}</span><span class="lv">${S.chars[k].level}</span></button>`).join("");
+ $("#slider").value=n;$("#lvnum").textContent=n;const pct=(n-1)/59*100;$("#bar i").style.width=pct+"%";$("#bar").title=`Level ${n} of 60 · ${Math.round(pct)}%`;$("#slider").style.setProperty("--p",pct+"%");
+ $("#subt").textContent=CH[S.ch].name;$("#plA").textContent=CH[S.ch].name+" · "+TL[tier()];$("#plB").textContent=`Level ${n} of 60 · ${Math.round(pct)}%`;
+ const cnt=C().ms.length+C().qs.length,un=[...D.NEWS,...D.GOLD].filter(x=>inScope(x.scope)&&!x.arch&&(x.v||0)>(+S.seenData||0)).length;$("#tabs").innerHTML=TABS.map(([k,l],i)=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==="level"&&cnt?`<span class="cnt" title="Checklist ticks">${cnt}</span>`:""}${k==="news"&&un?`<span class="cnt" title="Unread">${un}</span>`:""}<kbd>${i+1}</kbd><span class="hits"></span></button>`).join("");
+ const V=views();window.__rendering=true;$("#main").innerHTML=TABS.map(([k])=>`<section class="view ${S.tab===k?"on":""}" id="t-${k}" role="tabpanel">${V[k]}${legendHTML()}</section>`).join("");evPass($("#main"));setTimeout(()=>{window.__rendering=false},0);
+ applySearch(true);}
+let q="";
+let lastTerm="";
+function applySearch(fromRender){const term=q.trim().toLowerCase();if(!term&&lastTerm&&!fromRender){lastTerm="";render();return}lastTerm=term;document.body.classList.toggle("searching",!!term);$("#sbox").classList.toggle("has",!!term);
+ document.querySelectorAll("mark").forEach(m=>{const pa=m.parentNode;m.replaceWith(m.textContent);pa.normalize()});const res=[];
+ TABS.forEach(([k,lab])=>{const v=$("#t-"+k);let hits=0;v.querySelectorAll(".f").forEach(el=>{const ok=!term||el.textContent.toLowerCase().includes(term);el.classList.toggle("hide",!ok);if(ok&&term)hits++});
+  v.querySelectorAll(".card").forEach(cd=>{if(!term){cd.classList.remove("hide");return}const any=cd.querySelector(".f:not(.hide)")||cd.classList.contains("f")&&!cd.classList.contains("hide");cd.classList.toggle("hide",!any&&!cd.querySelector("textarea,.tree,.btn"))});
+  if(term)v.querySelectorAll("details").forEach(d=>{if(d.querySelector(".f:not(.hide)")&&!d.open){d.dataset.sopen="1";d.open=true}});
+  const tb=document.querySelector(`.tab[data-tab="${k}"] .hits`);tb.innerHTML=term&&hits?`<span class="cnt" style="background:var(--steel)">${hits}</span>`:"";
+  let e=v.querySelector(".empty-search");if(term&&!hits&&k===S.tab){if(!e)v.insertAdjacentHTML("afterbegin",`<div class="empty-search">No matches here. Tabs with matches show a count; the search list jumps to them.</div>`)}else e&&e.remove();
+  if(term){const leaves=[...v.querySelectorAll(".f:not(.hide)")].filter(el=>!el.querySelector(".f:not(.hide)")&&el.textContent.toLowerCase().includes(term));leaves.slice(0,6).forEach(el=>res.push({k,lab,el,more:0}));if(leaves.length>6)res.push({k,lab,more:leaves.length-6})}});
+ if(term){const L=term.length;document.querySelectorAll("#t-"+S.tab+" .f:not(.hide)").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(t=>{const d=t.data,lo=d.toLowerCase();if(!lo.includes(term)||t.parentNode.closest("textarea,.sr"))return;const fr=document.createDocumentFragment();let i=0,j;while((j=lo.indexOf(term,i))>=0){fr.append(d.slice(i,j));const m=document.createElement("mark");m.textContent=d.slice(j,j+L);fr.append(m);i=j+L}fr.append(d.slice(i));t.replaceWith(fr)})})}
+ qresRender(term,res)}
+function qTitle(el){const h=el.closest(".tl,details,.card,.launchhead,article,section");const t=h&&h.querySelector("summary h2,summary h3,summary b,h2,h3");return t?t.textContent.replace(/\s+/g," ").trim().slice(0,70):""}
+function qSnip(el,term){const t=el.textContent.replace(/\s+/g," ").trim(),i=t.toLowerCase().indexOf(term);const a=Math.max(0,i-38);return(a?"…":"")+t.slice(a,a+110)+(a+110<t.length?"…":"")}
+function qresRender(term,res){const box=$("#qres");window.__qres=res;if(!term){box.classList.remove("on");box.innerHTML="";return}
+ const g={};res.forEach((r,i)=>{(g[r.k]=g[r.k]||{lab:r.lab,items:[]}).items.push([r,i])});
+ box.innerHTML=res.length?Object.values(g).map(x=>`<div class="qg"><b>${esc(x.lab)}</b>${x.items.map(([r,i])=>r.more?`<button class="qi" data-qtab="${r.k}"><small>+${r.more} more in ${esc(r.lab)}</small></button>`:`<button class="qi" data-qi="${i}" role="option"><span>${esc(qTitle(r.el)||r.lab)}</span><small>${esc(qSnip(r.el,term))}</small></button>`).join("")}</div>`).join(""):`<div class="qnone">No matches on this character.</div>`;
+ if(document.activeElement&&document.activeElement.id==="q"||box.classList.contains("on"))box.classList.add("on")}
+function qJump(r){$("#qres").classList.remove("on");if(r.k!==S.tab){showTab(r.k);applySearch(true)}$("#qres").classList.remove("on");let d=r.el.closest("details");while(d){if(!d.open){d.dataset.sopen="1";d.open=true}d=d.parentElement&&d.parentElement.closest("details")}const art=r.el.closest(".nf-hide");r.el.scrollIntoView({block:"center"});r.el.classList.add("flash");setTimeout(()=>r.el.classList.remove("flash"),1700)}
+function setLevel(v){C().level=Math.max(1,Math.min(60,v));// drop talent points beyond level budget from the end of the order
+ while(tpts()>budget())rmForce();save();render()}
+function toggleList(kind,i){const arr=kind==="town"?S.town:C()[kind];const at=arr.indexOf(i);at<0?arr.push(i):arr.splice(at,1);arr.sort((a,b)=>a-b);save();render()}
+function exportSave(){save();const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`wowforever-save-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("Save exported")}
+function importText(txt){try{txt=txt.trim();let o=txt.startsWith("FV1")?parseShareCode(txt):JSON.parse(txt);if(!o)throw new Error("Unrecognised code");S=migrate(o);save();render();if(!nov25Note())toast(`Save loaded (level ${S.chars[S.ch].level})`)}catch(e){toast("Couldn't load that save: "+e.message)}}
+// ---------- events ----------
+document.addEventListener("click",e=>{if(e.target.id==="plan60"){C().plan60=e.target.checked;if(!C().plan60)while(tpts()>budget())rmForce();save();render();return}const t=e.target.closest("[data-ch],[data-tab],.chk,.node,[data-pm],button");if(!t)return;
+ if(t.dataset.dismiss){S.dismissed=[...new Set([...(S.dismissed||[]),t.dataset.dismiss])];save();render();return}if(t.dataset.undismiss){S.dismissed=(S.dismissed||[]).filter(id=>!(D.DEADLINES||[]).some(x=>x.id===id));save();render();return}if(t.dataset.markread){S.seenData=+t.dataset.markread;save();render();return}
+ if(t.dataset.qi!=null){qJump(window.__qres[+t.dataset.qi]);return}if(t.dataset.qtab){$("#qres").classList.remove("on");showTab(t.dataset.qtab);applySearch(true);return}
+ if(t.dataset.nf&&!t.dataset.go){S.ui.newsFilter=t.dataset.nf;save();render();return}if(t.dataset.nv){S.ui.newsView=t.dataset.nv;save();render();return}
+ if(t.dataset.go){if(t.dataset.nf)S.ui.newsFilter=t.dataset.nf;goTab(t.dataset.go,t.dataset.anchor);return}
+ if(t.dataset.ch){S.ch=t.dataset.ch;save();render();return}if(t.dataset.tab){S.tab=t.dataset.tab;save();render();scrollTo(0,0);return}
+ if(t.classList.contains("chk")){toggleList(t.dataset.k,+t.dataset.i);return}
+ if(t.id==="tflink")return;if(t.classList.contains("node")){if(play)return;e.shiftKey?rmPt(t.dataset.t):addPt(t.dataset.t);render();return}
+ if(t.dataset.pm){C().pm=t.dataset.pm;save();render();return}
+ if(t.dataset.lgadd){lgAdd(t.dataset.lgadd);return}if(t.dataset.lgrm){lgRm(t.dataset.lgrm);return}if(t.id==="lgrec"){lgRec();return}if(t.id==="lgclr"){if(!talOK({})){toast("Talented gave you talent points you have spent: unlearn class talents first");return}C().legacy={};save();render();return}
+ const id=t.id;if(id==="up")setLevel(N()+1);else if(id==="dn")setLevel(N()-1);else if(id==="help")$("#kbm").classList.add("on");else if(id==="play")togglePlay();else if(id==="applyord"){applyOrder(N()+TAL());render()}else if(id==="treset"){C().talents={};save();render()}else if(id==="loadtarget")loadTarget();else if(t.dataset.build)setBuild(t.dataset.build);else if(id==="tfimport")importTF($("#tfurl").value);else if(t.dataset.treset){for(const k in C().talents)if(k.startsWith(t.dataset.treset+":"))delete C().talents[k];save();render()}
+ else if(id==="tickto"){C().ms=D.MS[S.ch].map((m,i)=>m[0]<=N()?i:-1).filter(i=>i>=0);save();render()}else if(id==="townclr"){S.town=[];save();render()}
+ else if(id==="exp")exportSave();else if(id==="imp")$("#file").click();else if(id==="pasteload")importText($("#paste").value);else if(id==="wipe"){if(confirm("Reset all progress for all characters? Export first if you want a backup.")){S=defaults();save();render()}}});
+document.addEventListener("click",e=>{const sp=e.target.closest(".stag");if(sp&&!e.target.closest("a")){e.preventDefault();evOpen(sp);return}if(!e.target.closest("#evpop"))evClose();if(!e.target.closest("#sbox"))$("#qres").classList.remove("on")},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.dataset.cz)return;if(d.dataset.sopen){delete d.dataset.sopen;return}if(window.__rendering)return;const def=d.dataset.czd==="1",cur=czOpen(d.dataset.cz,def);if(d.open===cur)return;if(d.open===def)delete CZ()[d.dataset.cz];else CZ()[d.dataset.cz]=!d.open;save()},true);
+$("#q").addEventListener("focus",()=>{if(q.trim())$("#qres").classList.add("on")});
+document.addEventListener("contextmenu",e=>{const n=e.target.closest(".node");if(n){e.preventDefault();if(!play){rmPt(n.dataset.t);render()}}});
+$("#slider").addEventListener("input",e=>setLevel(+e.target.value));
+$("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(importText);e.target.value=""});
+document.addEventListener("input",e=>{if(e.target.id==="notes"){C().notes=e.target.value;clearTimeout(window._nt);window._nt=setTimeout(save,400)}if(e.target.id==="q"){q=e.target.value;applySearch()}if(e.target.id==="lgpts"){const v=Math.max(0,Math.min(65,Math.floor(+e.target.value||0)));S.legacyPts=v;save();clearTimeout(window._lg);window._lg=setTimeout(()=>{const el=document.activeElement&&document.activeElement.id;render();if(el==="lgpts"){const x=$("#lgpts");x&&(x.focus(),x.setSelectionRange&&0)}},500)}});
+document.addEventListener("keydown",e=>{const inField=/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=="range";
+ if(e.key==="Escape"){$("#kbm").classList.remove("on");evClose();$("#qres").classList.remove("on");if(q){q="";$("#q").value="";lastTerm="";render()}document.activeElement.blur();return}
+  if(document.activeElement&&document.activeElement.id==="q"&&e.key==="ArrowDown"){const f=$("#qres .qi");if(f){e.preventDefault();f.focus()}return}
+  if(document.activeElement&&document.activeElement.classList.contains("qi")&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();const a=[...document.querySelectorAll("#qres .qi")],i=a.indexOf(document.activeElement);(a[i+(e.key==="ArrowDown"?1:-1)]||$("#q")).focus();return}
+  if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList.contains("stag")){e.preventDefault();evOpen(document.activeElement);return}
+  if(inField)return;
+ if((e.key===" "||e.key==="Enter")&&document.activeElement.classList.contains("chk")){e.preventDefault();document.activeElement.click();return}
+ if(e.key==="Enter"&&document.activeElement.classList.contains("node")){document.activeElement.click();return}
+ const k=e.key.toLowerCase();if(/^[1-7]$/.test(k)){S.tab=TABS[+k-1][0];save();render()}else if(CHS.some(c=>CH[c].key===k)){S.ch=CHS.find(c=>CH[c].key===k);save();render()}
+ else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){if(document.activeElement.type==="range")return;e.preventDefault();setLevel(N()+(e.key==="ArrowRight"?1:-1)*(e.shiftKey?5:1))}
+ else if(k==="/"){e.preventDefault();$("#q").focus()}else if(k==="?"){$("#kbm").classList.add("on")}else if(k==="e")exportSave();else if(k==="t"&&S.tab==="build")loadTarget();else if(k===" "&&S.tab==="build"){e.preventDefault();togglePlay()}});
+// tooltips
+const tip=$("#tip");
+function tTipBase(t){const k=C().talents[t.key]||0;const cur=k?t.desc[k-1]:null,nx=k<t.max?t.desc[k]:null;const why=k<t.max?canAdd(t):"";
+ const ts=iconSrc(D.TICON[S.ch+"|"+t.key]);return`<div class="th">${ts?`<img src="${ts}" alt="">`:""}<b>${esc(t.n)}</b></div><div class="mu">${esc(t.tree)} · rank ${k}/${t.max} · row ${t.r} (${(t.r-1)*5} pts)${t.req?" · needs "+esc(t.req):""}${STL[t.st]?" · "+t.st+" since Classic":""}</div>${cur?`<div class="y" style="margin-top:6px">${esc(cur)}</div>`:""}${nx?`<div class="nx"><span class="mu">Next rank:</span><div class="y">${esc(nx)}</div></div>`:""}${why?`<div style="color:#ff6b6b;margin-top:6px">${esc(why)}</div>`:k<t.max?'<div class="g" style="margin-top:6px">Click to learn</div>':""}`}
+const OWN_NOTE=n=>{const ch=D.NOTE_CH&&D.NOTE_CH[n];return !ch||ch.includes(S.ch)};
+function tTip(t){return tTipBase(t)+(D.OFFICIAL_NOTES[t.n]&&OWN_NOTE(t.n)?`<p class="nx y">${esc(D.OFFICIAL_NOTES[t.n])}</p>`:"")}
+function aTip(n){const a=D.ABIL[n];return`${D.OFFICIAL_NOTES[n]&&OWN_NOTE(n)?`<p class="nx y">${esc(D.OFFICIAL_NOTES[n])}</p>`:""}<div class="th">${aIcon(n,"")}<b>${esc(n)}</b></div>${a.l?`<div class="mu">${esc(a.l)}</div>`:""}<div class="y" style="margin-top:6px">${esc(a.d)}</div><div class="mu" style="margin-top:6px">${a.cls==="race"?"Racial":a.rk?"Rank "+a.rk+" text":"Tooltip"}, Talents Forever beta data</div>`}
+document.addEventListener("mouseover",e=>{const n=e.target.closest(".node"),a=e.target.closest(".ab"),ev=e.target.closest(".stag");if(ev){const u=ev.dataset.href;tip.innerHTML=`<b>${esc(evLabel(ev))}</b>${u?`<div class="mu">Source: ${esc(evHost(u))} · click for the link</div>`:""}`;tip.classList.add("on")}else if(n){tip.innerHTML=tTip(findT(n.dataset.t));tip.classList.add("on")}else if(a&&D.ABIL[a.dataset.ab]){tip.innerHTML=aTip(a.dataset.ab);tip.classList.add("on")}else{tip.classList.remove("on");tip.innerHTML=""}});
+document.addEventListener("mousemove",e=>{if(!tip.classList.contains("on"))return;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-16;tip.style.left=x+"px";tip.style.top=Math.max(8,y)+"px"});
+document.addEventListener("focusin",e=>{const n=e.target.closest&&e.target.closest(".node");if(n){tip.innerHTML=tTip(findT(n.dataset.t));const r=n.getBoundingClientRect();tip.style.left=Math.min(r.right+8,innerWidth-350)+"px";tip.style.top=r.top+"px";tip.classList.add("on")}});
+window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){S=migrate(JSON.parse(e.newValue));render()}});
+render();if(!localStorage.getItem(KEY))save();
+function altNote(){if(S.ch!=="pal"||!S.altMigration||S.altMigration.seen)return;S.altMigration.seen=true;save();const m=(S.altMigration.converted?`Target is now your Ret A build; your ${S.altMigration.points} talent points were moved to Ret A\u2019s order`:"Target is now your Ret A build; your talent points were kept as they were");setTimeout(()=>{const t=$("#toast");toast((t.classList.contains("on")&&t.textContent&&!t.textContent.includes("Ret A")?t.textContent+". ":"")+m)},0)}
+{const _r=render;render=function(){_r.apply(this,arguments);altNote()}}altNote();
+</script></body></html>

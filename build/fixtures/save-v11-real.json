@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 11,
+ "app": "11.0.0",
+ "ch": "pal",
+ "tab": "stats",
+ "pm": "class",
+ "chars": {
+  "pal": {
+   "level": 24,
+   "ms": [
+    0
+   ],
+   "qs": [
+    1
+   ],
+   "talents": {
+    "Retribution:Benediction": 5,
+    "Retribution:Improved Judgement": 2,
+    "Retribution:Sanctified Judgement": 3,
+    "Retribution:Seal of Command": 1,
+    "Retribution:Pursuit of Justice": 2,
+    "Retribution:Conviction": 2
+   },
+   "notes": "v11 note: bank linen",
+   "plan60": false,
+   "tfExtra": "11",
+   "pm": "class",
+   "build": "retA",
+   "wq": [
+    0,
+    3
+   ],
+   "target": "https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"
+  },
+  "war": {
+   "level": 18,
+   "ms": [],
+   "qs": [],
+   "talents": {},
+   "notes": "",
+   "plan60": false,
+   "tfExtra": "",
+   "target": "",
+   "pm": "gold",
+   "build": "arms"
+  }
+ },
+ "town": [
+  2
+ ],
+ "dismissed": [],
+ "seenData": 0,
+ "savedAt": "2026-11-19T18:24:31.086Z"
+}

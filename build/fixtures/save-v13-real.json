@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 13,
+ "app": "13.0.0",
+ "ch": "war",
+ "tab": "home",
+ "pm": "class",
+ "ui": {
+  "newsFilter": "all",
+  "newsView": "unread"
+ },
+ "chars": {
+  "pal": {
+   "level": 25,
+   "ms": [
+    0
+   ],
+   "qs": [
+    0
+   ],
+   "talents": {
+    "Retribution:Benediction": 5,
+    "Retribution:Improved Judgement": 2,
+    "Retribution:Sanctified Judgement": 3,
+    "Retribution:Seal of Command": 1,
+    "Retribution:Pursuit of Justice": 2,
+    "Retribution:Conviction": 2,
+    "Retribution:Sacred Arbiter": 1
+   },
+   "notes": "v13 real: Verigan chain started4",
+   "plan60": false,
+   "tfExtra": "11",
+   "pm": "class",
+   "build": "retA",
+   "wq": [
+    0,
+    1
+   ],
+   "legacy": {
+    "Adventure:Well Rested": 3
+   },
+   "ui": {
+    "collapsed": {}
+   },
+   "target": "https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"
+  },
+  "war": {
+   "level": 18,
+   "ms": [],
+   "qs": [],
+   "talents": {},
+   "notes": "war notes v13",
+   "plan60": false,
+   "tfExtra": "",
+   "target": "",
+   "pm": "gold",
+   "build": "arms",
+   "legacy": {},
+   "ui": {
+    "collapsed": {}
+   }
+  }
+ },
+ "town": [],
+ "dismissed": [],
+ "seenData": 0,
+ "legacyPts": 3,
+ "savedAt": "2026-11-24T19:06:23.185Z"
+}

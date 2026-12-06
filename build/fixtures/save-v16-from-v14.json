@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 16,
+ "app": "16.0.0",
+ "ch": "dru",
+ "tab": "home",
+ "pm": "class",
+ "ui": {
+  "newsFilter": "all",
+  "newsView": "unread"
+ },
+ "chars": {
+  "pal": {
+   "level": 19,
+   "ms": [],
+   "qs": [],
+   "talents": {
+    "Retribution:Benediction": 5,
+    "Retribution:Improved Judgement": 2,
+    "Retribution:Sanctified Judgement": 3
+   },
+   "notes": "v16 note pal",
+   "plan60": false,
+   "tfExtra": "11",
+   "pm": "class",
+   "build": "retA",
+   "wq": [],
+   "legacy": {},
+   "ui": {
+    "collapsed": {}
+   },
+   "target": "https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"
+  },
+  "war": {
+   "level": 1,
+   "ms": [],
+   "qs": [],
+   "talents": {},
+   "notes": "v16 note war",
+   "plan60": false,
+   "tfExtra": "",
+   "target": "",
+   "pm": "class",
+   "build": "arms",
+   "legacy": {},
+   "ui": {
+    "collapsed": {}
+   }
+  },
+  "dru": {
+   "level": 31,
+   "ms": [],
+   "qs": [
+    0
+   ],
+   "talents": {},
+   "notes": "v16 note dru",
+   "plan60": false,
+   "tfExtra": "12",
+   "target": "",
+   "pm": "class",
+   "build": "druB",
+   "legacy": {},
+   "ui": {
+    "collapsed": {}
+   },
+   "talentsBeforeNov25": {
+    "Balance:Improved Wrath": 5,
+    "Balance:Moonglow": 3,
+    "Balance:Improved Moonfire": 2,
+    "Balance:Nature's Majesty": 2,
+    "Balance:Nature's Reach": 2,
+    "Balance:Nature's Splendor": 1,
+    "Balance:Insect Swarm": 1,
+    "Balance:Vengeance": 5,
+    "Balance:Nature's Grace": 1,
+    "Balance:Eclipse": 3,
+    "Balance:Moonfury": 5,
+    "Balance:Improved Starfire": 5,
+    "Balance:Moonkin Form": 1
+   },
+   "resetNov25": true,
+   "resetNov25Seen": true
+  }
+ },
+ "town": [],
+ "dismissed": [],
+ "seenData": 0,
+ "legacyPts": 0,
+ "savedAt": "2026-12-04T15:32:10.701Z"
+}

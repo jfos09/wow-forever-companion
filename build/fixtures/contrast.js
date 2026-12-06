@@ -1,0 +1,10 @@
+(()=>{const P=c=>{const m=c.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};const lum=([r,g,b])=>{const f=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const mix=(fg,bg)=>{const a=fg[3]===undefined?1:fg[3];return[fg[0]*a+bg[0]*(1-a),fg[1]*a+bg[1]*(1-a),fg[2]*a+bg[2]*(1-a)]};
+const bgOf=el=>{const stack=[];let e=el;while(e&&e.nodeType===1){const cs=getComputedStyle(e);const bc=P(cs.backgroundColor);if(cs.backgroundImage!=="none"&&!/url\(/.test(cs.backgroundImage)){const cols=(cs.backgroundImage.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi)||[]).map(P).filter(c=>c.length>=3);if(cols.length){const opaque=cols.filter(c=>c[3]===undefined||c[3]>.6);if(opaque.length){/* lightest stop = worst case for light text */let best=opaque[0];for(const c of opaque)if(lum(c)>lum(best))best=c;stack.push(best.slice(0,3).concat([1]));break}}}
+ if(bc.length>=3&&(bc[3]===undefined||bc[3]>0)){stack.push(bc);if(bc[3]===undefined||bc[3]>=.99)break}e=e.parentElement}
+ let base=[12,11,10];for(let i=stack.length-1;i>=0;i--)base=mix(stack[i],base);return base};
+const out=[];const view=document.querySelector('#main .view.on')||document.body;const els=[...document.querySelectorAll('header *, #main .view.on *')];
+for(const el of els){if(!el.offsetParent&&getComputedStyle(el).position!=='fixed')continue;if(el.closest('.sr,.btn.pri,.here,.newpill,.node,.tree .rk,mark,.cnt,.evk,.stag,svg,.qres:not(.on),#tip,.evpop:not(.on),.toast'))continue;
+ const own=[...el.childNodes].some(n=>n.nodeType===3&&n.data.trim());if(!own)continue;const cs=getComputedStyle(el);if(+cs.opacity<.5||cs.visibility==='hidden'||parseFloat(cs.fontSize)<1)continue;let op=1,e=el;while(e){op*=+getComputedStyle(e).opacity;e=e.parentElement}if(op<.5)continue;
+ const fg=P(cs.color);const bg=bgOf(el);const f=mix(fg,bg);const L1=lum(f),L2=lum(bg);const cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);if(cr<4.5)out.push([cr.toFixed(2),el.tagName+'.'+el.className,cs.color,bg.map(Math.round).join(','),el.textContent.trim().slice(0,30)])}
+return out})()

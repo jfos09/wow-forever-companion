@@ -1,0 +1,4 @@
+{"_why":"Words that legitimately appear for more than one character: plain mechanics words (Rage, Dodge, Block, Parry), item names (Fengus' Ferocity), and name fragments where the page text runs words together (Feral Charge, Rend and Tear, Unsealed Wrath).",
+ "pal":["Ferocity","Wrath"],
+ "war":["Ferocity","Wrath","Block","Dodge","Parry","Precision"],
+ "dru":["Charge","Rend","Rage","Dodge"]}

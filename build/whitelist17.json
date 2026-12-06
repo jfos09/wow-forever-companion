@@ -1,0 +1,30 @@
+{
+ "_why": "Words that legitimately appear for more than one character: plain mechanics words (Rage, Dodge, Block, Parry), item names (Fengus' Ferocity), and name fragments where the page text runs words together (Feral Charge, Rend and Tear, Unsealed Wrath). v17: same idea for the Gnome Mage; shared talent names (Precision) are in each owner set. Mage additions: Block (Ice Block), Ferocity (Fengus’ Ferocity world buff), Rage (the Expansive Mind racial text lists Mana, Rage or Energy), Blizzard (the Blizzard spell name is also the company name on the Pouch banner), Polymorph (a Druid form tooltip says it protects from Polymorph).",
+ "pal": [
+  "Blizzard",
+  "Ferocity",
+  "Wrath"
+ ],
+ "war": [
+  "Blizzard",
+  "Block",
+  "Dodge",
+  "Ferocity",
+  "Parry",
+  "Precision",
+  "Wrath"
+ ],
+ "dru": [
+  "Blizzard",
+  "Charge",
+  "Dodge",
+  "Polymorph",
+  "Rage",
+  "Rend"
+ ],
+ "mag": [
+  "Block",
+  "Ferocity",
+  "Rage"
+ ]
+}

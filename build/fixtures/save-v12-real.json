@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 12,
+ "app": "12.0.0",
+ "ch": "pal",
+ "tab": "tal",
+ "pm": "class",
+ "chars": {
+  "pal": {
+   "level": 25,
+   "ms": [],
+   "qs": [],
+   "talents": {
+    "Retribution:Benediction": 5,
+    "Retribution:Improved Judgement": 2,
+    "Retribution:Sanctified Judgement": 3,
+    "Retribution:Seal of Command": 1,
+    "Retribution:Pursuit of Justice": 2,
+    "Retribution:Conviction": 2,
+    "Retribution:Sacred Arbiter": 1
+   },
+   "notes": "v12 note: hit 25",
+   "plan60": false,
+   "tfExtra": "11",
+   "pm": "class",
+   "build": "retA",
+   "wq": [
+    1
+   ],
+   "legacy": {
+    "Adventure:Well Rested": 1
+   },
+   "target": "https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"
+  },
+  "war": {
+   "level": 20,
+   "ms": [
+    2
+   ],
+   "qs": [],
+   "talents": {},
+   "notes": "",
+   "plan60": false,
+   "tfExtra": "",
+   "target": "",
+   "pm": "class",
+   "build": "arms",
+   "legacy": {}
+  }
+ },
+ "town": [],
+ "dismissed": [
+  "pouch-use-early-dec"
+ ],
+ "seenData": 12,
+ "legacyPts": 1,
+ "savedAt": "2026-11-19T18:24:38.381Z"
+}
