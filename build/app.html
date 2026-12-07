@@ -297,10 +297,23 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 .chk .t{line-height:22px}
 .chk .box{margin-top:0}
 .row>.btn,.row>button.btn{align-self:center}
+/* ===== v19.0: per-character Armory profile ===== */
+.arm h3{margin:0 0 4px}.arm .arow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.arm input,.arm select{background:#0b0a09;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:0 10px;height:36px;font:13px var(--sans);min-width:0;box-sizing:border-box}
+.arm input:focus,.arm select:focus{outline:2px solid var(--cc);outline-offset:1px;border-color:transparent}
+.arm .btn{height:36px;padding:0 14px;display:inline-flex;align-items:center}
+#arname{flex:1 1 230px}#arreg{flex:0 0 auto}
+.arid{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}.arid b{font-size:16px;color:var(--ink)}.arid a{color:var(--gold);font-size:14px}.arid .tag{font:600 11px var(--sans);letter-spacing:.08em;border:1px solid var(--line2);border-radius:6px;padding:2px 6px;color:var(--ink2)}
+.arerr{color:var(--bad);font-size:13px;margin:4px 0 0}.armsub{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:14px 0 2px}
+.arlv{display:flex;align-items:center;gap:6px}.arlv input{width:64px;text-align:center;font:600 16px var(--mono)}.arlv .iconbtn{flex:none}
+.arq{display:flex;flex-wrap:wrap;gap:6px}.arq button{background:var(--panel);border:1px solid var(--line);color:var(--ink2);border-radius:8px;height:30px;min-width:38px;padding:0 8px;cursor:pointer;font:600 12px var(--mono)}.arq button[aria-pressed=true]{background:var(--ccd);color:var(--ink);border-color:var(--cc)}.arq button:hover{border-color:var(--gold)}
+.arp{display:grid;grid-template-columns:minmax(0,1fr) 70px 80px 36px;gap:6px;align-items:center;margin:6px 0}.arp .mini{margin:0;height:36px;width:36px}
+.arlu{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.arm h3{flex-wrap:wrap;gap:2px}.arm h3 .arlu{flex-basis:100%;text-transform:none;letter-spacing:0}#arname{flex-basis:100%}#arreg{flex:1}}
 </style></head>
 <body class="pal">
 <header><div class="hwrap">
- <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v18.3</small><small id="subt" class="sr"></small></div></div>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v19.0</small><small id="subt" class="sr"></small></div></div>
  <div class="chars" id="chars" data-scope-ui></div>
  <div class="lvl"><button class="iconbtn" id="dn" title="Level down (←)" aria-label="Level down">−</button><input type="range" min="1" max="60" id="slider" aria-label="Level"><button class="iconbtn" id="up" title="Level up (→)" aria-label="Level up">+</button><div class="lvnum" id="lvnum" title="Your level">1</div></div>
  <div class="search" id="sbox"><input id="q" placeholder="Search everything  ( / )" aria-label="Search everything" autocomplete="off"><div class="qres" id="qres" role="listbox" aria-label="Search results"></div></div>
@@ -318,11 +331,12 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 <script>
 const D=/*DATA*/null;
 for(const k of ["Voice of Truth","Blessing of Salvation","Greater Blessing of Salvation","Blessing of Light","Greater Blessing of Light"])delete D.ABIL[k];
-const KEY="wowfc.save";const SCHEMA=18;const APPV="18.3.0";
+const KEY="wowfc.save";const SCHEMA=19;const APPV="19.0.0";
 const CH={pal:{l:"Paladin",name:"Human Paladin",e:"✚",col:"#F48CBA",key:"p",cls:"paladin",trees:["Holy","Protection","Retribution"],tfx:"11",route:"PAL",audit:"paladin"},war:{l:"Warrior",name:"Dwarf Warrior",e:"⚒",col:"#C69B6D",key:"w",cls:"warrior",trees:["Arms","Fury","Protection"],tfx:"12",route:"WAR",audit:"warrior"},dru:{l:"Druid",name:"Skyborne Druid",e:"❦",col:"#FF7C0A",key:"d",cls:"druid",trees:["Balance","Feral Combat","Restoration"],tfx:"12",route:"DRU",audit:"druid"},mag:{l:"Mage",name:"Gnome Mage",e:"✦",col:"#3FC7EB",key:"m",cls:"mage",trees:["Arcane","Fire","Frost"],tfx:"12",route:"MAG",audit:"mage"}};const CHS=Object.keys(CH);
 function iconSrc(n){return n&&D.IMG[n]?D.IMG[n]:null}
 function aIcon(name,cls){const s=iconSrc(D.AICON[name]);return s?`<img class="${cls||"ai"}" src="${s}" alt="" loading="eager">`:""}
-function defaults(){return{schemaVersion:SCHEMA,app:APPV,ch:"pal",tab:"home",pm:"class",ui:{newsFilter:"all",newsView:"unread"},chars:{pal:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",pm:"class",build:"retA",wq:[],legacy:{},ui:{collapsed:{}},target:"https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"},war:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"arms",legacy:{},ui:{collapsed:{}}},dru:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"druA",legacy:{},ui:{collapsed:{}}},mag:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"magA",legacy:{},ui:{collapsed:{}}}},town:[],dismissed:[],seenData:0,legacyPts:0,savedAt:null}}
+const ARM0=()=>({region:"us",name:"",lastUpdated:null,profs:[]});
+function defaults(){return{schemaVersion:SCHEMA,app:APPV,ch:"pal",tab:"home",pm:"class",ui:{newsFilter:"all",newsView:"unread"},chars:{pal:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",pm:"class",build:"retA",wq:[],legacy:{},ui:{collapsed:{}},armory:ARM0(),target:"https://talentsforever.com/paladin/60/050050002-503-05233011201301351-11"},war:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"arms",legacy:{},ui:{collapsed:{}},armory:ARM0()},dru:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"druA",legacy:{},ui:{collapsed:{}},armory:ARM0()},mag:{level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"magA",legacy:{},ui:{collapsed:{}},armory:ARM0()}},town:[],dismissed:[],seenData:0,legacyPts:0,savedAt:null}}
 // migrations: each takes an object at version v and returns version v+1. Unknown fields are always carried through.
 const MIG={
  0:o=>({...o,schemaVersion:1}),
@@ -372,18 +386,23 @@ const MIG={
    if((+t["Balance:Improved Starfire"]||0)>=3||(+t["Balance:Moonfury"]||0)>0)r.chars.dru={...d,talents:{},talentsBeforeNov25:{...d.talents},resetNov25:true};else r.chars.dru={...d,talents:t};return r} // v15: Blizzard's Nov 25 Balance rework. Renamed talents carry over; a plan with Moonfury or 3+ Improved Starfire is cleared (Blizzard reset those in game) and kept as talentsBeforeNov25. Paladin and Warrior untouched
  ,15:o=>({...o,schemaVersion:16}) // v16: no save fields changed; all progress (Paladin, Warrior, Druid) carried through
  ,16:o=>{const r={...o,schemaVersion:17,chars:{...(o.chars||{})}};const m=r.chars.mag;if(!m||typeof m!=="object"||Array.isArray(m))r.chars.mag={level:1,ms:[],qs:[],talents:{},notes:"",plan60:false,tfExtra:"",target:"",pm:"class",build:"magA",legacy:{},ui:{collapsed:{}}};return r}, // v17: fourth character (Gnome Mage) added empty; Paladin, Warrior and Druid untouched
-  17:o=>({...o,schemaVersion:18}) // v18: content-only update (Dec 4-5 news); no save fields change, all four characters carried over as-is
+  17:o=>({...o,schemaVersion:18}), // v18: content-only update (Dec 4-5 news); no save fields change, all four characters carried over as-is
+  18:o=>{const r={...o,schemaVersion:19,chars:{...(o.chars||{})}};for(const c of["pal","war","dru","mag"])if(r.chars[c]&&typeof r.chars[c]==="object")r.chars[c]={...r.chars[c],armory:armClean(r.chars[c].armory)};return r} // v19: each character gets its own Armory profile (region, name, last updated, professions); all progress carried through
 };
 const BUILDS=c=>({pal:D.BUILDS,war:D.WARBUILDS,dru:D.DRUBUILDS,mag:D.MAGBUILDS})[c||S.ch];
 const BLD=c=>{c=c||S.ch;return BUILDS(c).find(b=>b.id===S.chars[c].build)||BUILDS(c)[0]};
 const ORD=c=>BLD(c).order;
 const TGT=c=>({name:BLD(c).name+" "+BLD(c).split,url:BLD(c).url});
+const AREG=["us","eu","kr","tw"];const PROF_MAX=[75,150,225,300];
+function armClean(a){a=a&&typeof a==="object"&&!Array.isArray(a)?a:{};const name=typeof a.name==="string"?a.name.replace(/\s+/g," ").trim().slice(0,40):"";
+ const profs=Array.isArray(a.profs)?a.profs.filter(x=>x&&typeof x==="object"&&typeof x.name==="string"&&x.name.trim()).slice(0,6).map(x=>{const max=PROF_MAX.includes(+x.max)?+x.max:300;return{name:x.name.trim().slice(0,30),skill:Math.max(0,Math.min(max,Math.round(+x.skill)||0)),max}}):[];
+ const lu=typeof a.lastUpdated==="string"&&!isNaN(Date.parse(a.lastUpdated))?a.lastUpdated:null;return{region:AREG.includes(a.region)?a.region:"us",name,lastUpdated:lu,profs}}
 function deepFill(dst,def){for(const k in def){if(dst[k]===undefined||dst[k]===null&&def[k]!==null)dst[k]=structuredClone(def[k]);else if(def[k]&&typeof def[k]==="object"&&!Array.isArray(def[k])&&typeof dst[k]==="object")deepFill(dst[k],def[k])}return dst}
 function parseShareCode(s){const p=s.trim().toUpperCase().split("-");if(p.length!==9||p[0]!=="FV1")return null;const h=x=>parseInt(x,16);return{schemaVersion:1,ch:p[1],pl:+p[2],wl:+p[3],palMs:h(p[4]),warMs:h(p[5]),palQ:h(p[6]),warQ:h(p[7]),pm:p[8]}}
 const TABMAP={now:"home",rot:"build",tal:"build",route:"level",check:"level",stats:"gear",src:"lib"};
 function migrate(o){if(!o||typeof o!=="object")throw new Error("Not a save object");let v=+o.schemaVersion||0;if(v>SCHEMA)toast("This save is from a newer version; loading what this version understands.");
  while(v<SCHEMA){o=MIG[v](o);v=o.schemaVersion}deepFill(o,defaults());
- for(const c of CHS){const x=o.chars[c];x.level=Math.max(1,Math.min(60,Math.round(+x.level)||1));if(!Array.isArray(x.ms))x.ms=[];if(!Array.isArray(x.qs))x.qs=[];if(typeof x.talents!=="object"||!x.talents)x.talents={};const keep={};for(const k in x.talents){const t=D.TREES[c].trees.flatMap(tr=>tr.talents.map(u=>tr.name+":"+u.n));if(t.includes(k))keep[k]=Math.max(0,Math.min(+x.talents[k]||0,99));else (o.droppedTalents=o.droppedTalents||{})[c+":"+k]=x.talents[k]}x.talents=keep}
+ for(const c of CHS){const x=o.chars[c];x.armory=armClean(x.armory);x.level=Math.max(1,Math.min(60,Math.round(+x.level)||1));if(!Array.isArray(x.ms))x.ms=[];if(!Array.isArray(x.qs))x.qs=[];if(typeof x.talents!=="object"||!x.talents)x.talents={};const keep={};for(const k in x.talents){const t=D.TREES[c].trees.flatMap(tr=>tr.talents.map(u=>tr.name+":"+u.n));if(t.includes(k))keep[k]=Math.max(0,Math.min(+x.talents[k]||0,99));else (o.droppedTalents=o.droppedTalents||{})[c+":"+k]=x.talents[k]}x.talents=keep}
  if(!CHS.includes(o.ch))o.ch="pal";if(TABMAP[o.tab])o.tab=TABMAP[o.tab];if(!TABS.some(t=>t[0]===o.tab))o.tab="home";if(!["char","shared","all"].includes(o.ui.newsFilter))o.ui.newsFilter="all";if(!["unread","all","archive"].includes(o.ui.newsView))o.ui.newsView="unread";for(const c of CHS){const u=o.chars[c].ui;if(!u.collapsed||typeof u.collapsed!=="object"||Array.isArray(u.collapsed))u.collapsed={};for(const k in u.collapsed)u.collapsed[k]=!!u.collapsed[k]}if(!["class","gold"].includes(o.pm))o.pm="class";return o}
 const TABS=[["home","Home"],["build","Build"],["level","Leveling"],["gear","Gear & food"],["prof","Professions"],["news","News"],["lib","Library"]];
 let S;try{S=migrate(JSON.parse(localStorage.getItem(KEY))||defaults())}catch(e){S=defaults()}
@@ -569,7 +588,7 @@ function homeHTML(c,n,data,b,name,nxt){
  const ms=C().ms,qs=C().qs,todo=[];D.QS[c].forEach((x,i)=>{if(!qs.includes(i)&&x[0]<=n+4&&x[0]>=n-12&&todo.length<2)todo.push(`Class quest (${x[0]}): ${x[1]}`)});D.MS[c].forEach((m,i)=>{if(!ms.includes(i)&&m[0]>n&&todo.length<4)todo.push(`Lv ${m[0]}: ${m[1]}`)});const behind=D.MS[c].filter((m,i)=>m[0]<=n&&!ms.includes(i)).length;if(behind)todo.push(`${behind} reached milestone${behind>1?"s":""} not ticked yet`);
  const chk=`<div class="card hcard f" id="hometodo"><h3><span>Next up</span><button class="golink" data-go="level" data-anchor="v-check">Checklists →</button></h3>${todo.length?`<ul class="l">${todo.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:`<p class="mu">Nothing due in the next few levels.</p>`}</div>`;
  const m25=c!=="war"&&n>=25&&n<30&&!(S.dismissed||[]).includes("lv25")?`<div class="card f" id="lv25ptr">⭐ <b>Level 25 milestone:</b> ${c==="pal"?"your first Legacy point (Novice Paladin)":"a Legacy point for your account"} and a talent check. <button class="golink" data-go="build" data-anchor="lv25">Open the level 25 guide →</button> <button class="btn dismiss" data-dismiss="lv25">Hide</button></div>`:"";
- return`<div id="v-home" class="stack">${m25}${hero}<div class="hgrid">${leg}${gear}${food}</div><div class="hgrid two">${news}${chk}</div>${deadlinesHTML()}${cz("notes",`📝 ${name} notes`,`<textarea id="notes" placeholder="Anything you want to remember: bag space, gear to buy, where you logged out…">${esc(C().notes)}</textarea>`,true)}</div>`}
+ return`<div id="v-home" class="stack">${m25}${hero}${armoryHTML(c,name)}<div class="hgrid">${leg}${gear}${food}</div><div class="hgrid two">${news}${chk}</div>${deadlinesHTML()}${cz("notes",`📝 ${name} notes`,`<textarea id="notes" placeholder="Anything you want to remember: bag space, gear to buy, where you logged out…">${esc(C().notes)}</textarea>`,true)}</div>`}
 // ---------- v13: news tab ----------
 function newsItem(x,src){const seen=+S.seenData||0;const un=(x.v||0)>seen,arch=!!x.arch;const nf=S.ui.newsFilter,nv=S.ui.newsView;
  const okF=nf==="all"||(nf==="shared"?x.scope==="shared":x.scope!=="shared");const okV=nv==="archive"?arch:!arch&&(nv==="all"||un);
@@ -655,7 +674,44 @@ function qresRender(term,res){const box=$("#qres");window.__qres=res;if(!term){b
  box.innerHTML=res.length?Object.values(g).map(x=>`<div class="qg"><b>${esc(x.lab)}</b>${x.items.map(([r,i])=>r.more?`<button class="qi" data-qtab="${r.k}"><small>+${r.more} more in ${esc(r.lab)}</small></button>`:`<button class="qi" data-qi="${i}" role="option"><span>${esc(qTitle(r.el)||r.lab)}</span><small>${esc(qSnip(r.el,term))}</small></button>`).join("")}</div>`).join(""):`<div class="qnone">No matches on this character.</div>`;
  if(document.activeElement&&document.activeElement.id==="q"||box.classList.contains("on"))box.classList.add("on")}
 function qJump(r){$("#qres").classList.remove("on");if(r.k!==S.tab){showTab(r.k);applySearch(true)}$("#qres").classList.remove("on");let d=r.el.closest("details");while(d){if(!d.open){d.dataset.sopen="1";d.open=true}d=d.parentElement&&d.parentElement.closest("details")}const art=r.el.closest(".nf-hide");r.el.scrollIntoView({block:"center"});r.el.classList.add("flash");setTimeout(()=>r.el.classList.remove("flash"),1700)}
-function setLevel(v){C().level=Math.max(1,Math.min(60,v));// drop talent points beyond level budget from the end of the order
+// ---------- v19: per-character Armory profile (entered by hand; nothing is fetched) ----------
+const AR=()=>C().armory;const PROF_LIST=["Alchemy","Blacksmithing","Enchanting","Engineering","Herbalism","Leatherworking","Mining","Skinning","Tailoring","Cooking","First Aid","Fishing"];
+const AR_LOC={us:"en-us",eu:"en-gb",kr:"ko-kr",tw:"zh-tw"};
+function armTitle(w){return w.split(/([ '-])/).map(x=>x&&/[\p{L}]/u.test(x[0])?x[0].toLocaleUpperCase()+x.slice(1).toLocaleLowerCase():x).join("")}
+function armParse(s){s=String(s||"").trim();if(!s)return{err:"Type a character name or paste an Armory link."};let region=null,name;
+ if(/^https?:\/\//i.test(s)||/^[\w.-]*blizzard\.com\//i.test(s)){let u;try{u=new URL(/^https?:/i.test(s)?s:"https://"+s)}catch(e){return{err:"That link couldn't be read."}}
+  if(!/(^|\.)blizzard\.com$/i.test(u.hostname))return{err:"That isn't a Blizzard Armory link."};
+  const m=u.pathname.match(/\/forever\/(us|eu|kr|tw)\/armory(?:\/character\/([^/?#]+))?/i);if(!m)return{err:"That isn't a WoW Forever Armory link."};
+  region=m[1].toLowerCase();try{name=m[2]?decodeURIComponent(m[2]).replace(/-/g," "):(u.searchParams.get("q")||"")}catch(e){return{err:"That link couldn't be read."}}
+  if(!name.trim())return{err:"That Armory link has no character name in it."}}else name=s;
+ name=name.replace(/[+_]/g," ").replace(/\s+/g," ").trim();
+ if(name.length<2||name.length>40||!/^[\p{L}' ]+$/u.test(name))return{err:"Names use letters only, like “Aragon Pugger”."};
+ if(name.split(" ").length>3)return{err:"Use the first name and surname only."};
+ return{name:armTitle(name),region}}
+function armUrls(a){const q=encodeURIComponent(a.name).replace(/%20/g,"+"),base=`https://worldofwarcraft.blizzard.com/${AR_LOC[a.region]||"en-us"}/forever/${a.region}/armory`;
+ return{search:`${base}?q=${q}`,page:a.name.includes(" ")?`${base}/character/${encodeURIComponent(a.name.toLowerCase().replace(/ /g,"-"))}`:null}}
+function armDate(iso){if(!iso)return"not yet";const d=new Date(iso);return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+function armTouch(){AR().lastUpdated=new Date().toISOString()}
+let armErr="",armDraft="";
+function armSave(){const inp=$("#arname"),reg=$("#arreg");const r=armParse(inp&&inp.value);if(r.err){armErr=r.err;armDraft=inp?inp.value:"";render();const x=$("#arname");x&&x.focus();return}
+ armErr="";const a=AR();a.name=r.name;a.region=r.region||(reg&&AREG.includes(reg.value)?reg.value:a.region);armTouch();save();render();toast(`Profile saved: ${a.name} (${a.region.toUpperCase()})`)}
+function armoryHTML(c,name){const a=AR(),n=N(),u=a.name?armUrls(a):null;
+ const quick=[10,20,30,40,50,60].map(v=>`<button data-arq="${v}" aria-pressed="${n===v}" title="Set level ${v}">${v}</button>`).join("");
+ const profs=a.profs.map((p,i)=>`<div class="arp"><input class="arpn" data-ari="${i}" list="arproflist" value="${esc(p.name)}" aria-label="Profession ${i+1} name" maxlength="30"><input class="arps" data-ari="${i}" type="number" min="0" max="${p.max}" value="${p.skill}" aria-label="${esc(p.name)} skill"><select class="arpm" data-ari="${i}" aria-label="${esc(p.name)} skill cap">${PROF_MAX.map(m=>`<option value="${m}" ${p.max===m?"selected":""}>/ ${m}</option>`).join("")}</select><button class="mini" data-arrm="${i}" title="Remove ${esc(p.name)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("");
+ return`<div class="card hcard f arm" id="homearmory"><h3><span>Armory profile · ${name}</span><span class="arlu" id="arlu">Updated ${armDate(a.lastUpdated)}</span></h3>
+ ${a.name?`<div class="arid" id="arid"><b>${esc(a.name)}</b><span class="tag">${a.region.toUpperCase()}</span><a href="${u.search}" target="_blank" rel="noopener" id="aropen">Open on Armory ↗</a>${u.page?`<a href="${u.page}" target="_blank" rel="noopener" id="arpage">Character page ↗</a>`:""}<button class="golink" id="arclear">Clear name</button></div>`:`<p class="mu" style="margin:4px 0">Save this character’s in-game name to keep a link to it on the official Armory. Levels and professions are entered here by hand.</p>`}
+ <div class="arow"><input id="arname" value="${esc(armErr?armDraft:a.name)}" placeholder="Name, or paste an Armory link" aria-label="Character name or Armory link" maxlength="300" autocomplete="off"><select id="arreg" aria-label="Region">${AREG.map(r=>`<option value="${r}" ${a.region===r?"selected":""}>${r.toUpperCase()}</option>`).join("")}</select><button class="btn" id="arsave">Save</button></div>
+ ${armErr?`<p class="arerr" id="arerr" role="alert">${esc(armErr)}</p>`:""}
+ <div class="armsub">Level</div><div class="arow"><div class="arlv"><button class="iconbtn" data-arstep="-1" aria-label="Level down">−</button><input id="arlv" type="number" min="1" max="60" value="${n}" aria-label="${name} level"><button class="iconbtn" data-arstep="1" aria-label="Level up">+</button></div><div class="arq">${quick}</div></div>
+ <p class="arlu" style="margin:0">This is the same level as the slider at the top.</p>
+ <div class="armsub">Professions</div>${profs||`<p class="mu" style="margin:6px 0">No professions saved for this character yet.</p>`}
+ ${a.profs.length<6?`<div class="arow"><button class="btn" id="aradd">+ Add profession</button></div>`:""}<datalist id="arproflist">${PROF_LIST.map(x=>`<option value="${x}">`).join("")}</datalist></div>`}
+function armProfChange(el){const i=+el.dataset.ari,p=AR().profs[i];if(!p)return;
+ if(el.classList.contains("arpn")){const v=el.value.replace(/\s+/g," ").trim().slice(0,30);if(!v){el.value=p.name;return}p.name=v}
+ else if(el.classList.contains("arpm")){p.max=PROF_MAX.includes(+el.value)?+el.value:300;p.skill=Math.min(p.skill,p.max);const s=document.querySelector(`.arps[data-ari="${i}"]`);if(s){s.max=p.max;s.value=p.skill}}
+ else{p.skill=Math.max(0,Math.min(p.max,Math.round(+el.value)||0));el.value=p.skill}
+ armTouch();save();const lu=$("#arlu");if(lu)lu.textContent="Updated "+armDate(AR().lastUpdated)}
+function setLevel(v){const nv=Math.max(1,Math.min(60,Math.round(+v)||1));if(nv!==C().level)armTouch();C().level=nv;// drop talent points beyond level budget from the end of the order
  while(tpts()>budget())rmForce();save();render()}
 function toggleList(kind,i){const arr=kind==="town"?S.town:C()[kind];const at=arr.indexOf(i);at<0?arr.push(i):arr.splice(at,1);arr.sort((a,b)=>a-b);save();render()}
 function exportSave(){save();const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`wowforever-save-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("Save exported")}
@@ -666,11 +722,13 @@ document.addEventListener("click",e=>{if(e.target.id==="plan60"){C().plan60=e.ta
  if(t.dataset.qi!=null){qJump(window.__qres[+t.dataset.qi]);return}if(t.dataset.qtab){$("#qres").classList.remove("on");showTab(t.dataset.qtab);applySearch(true);return}
  if(t.dataset.nf&&!t.dataset.go){S.ui.newsFilter=t.dataset.nf;save();render();return}if(t.dataset.nv){S.ui.newsView=t.dataset.nv;save();render();return}
  if(t.dataset.go){if(t.dataset.nf)S.ui.newsFilter=t.dataset.nf;goTab(t.dataset.go,t.dataset.anchor);return}
- if(t.dataset.ch){S.ch=t.dataset.ch;save();render();return}if(t.dataset.tab){S.tab=t.dataset.tab;save();render();scrollTo(0,0);return}
+ if(t.dataset.ch){armErr="";S.ch=t.dataset.ch;save();render();return}if(t.dataset.tab){S.tab=t.dataset.tab;save();render();scrollTo(0,0);return}
  if(t.classList.contains("chk")){toggleList(t.dataset.k,+t.dataset.i);return}
  if(t.id==="tflink")return;if(t.classList.contains("node")){if(play)return;e.shiftKey?rmPt(t.dataset.t):addPt(t.dataset.t);render();return}
  if(t.dataset.pm){C().pm=t.dataset.pm;save();render();return}
  if(t.dataset.lgadd){lgAdd(t.dataset.lgadd);return}if(t.dataset.lgrm){lgRm(t.dataset.lgrm);return}if(t.id==="lgrec"){lgRec();return}if(t.id==="lgclr"){if(!talOK({})){toast("Talented gave you talent points you have spent: unlearn class talents first");return}C().legacy={};save();render();return}
+ if(t.id==="arsave"){armSave();return}if(t.id==="arclear"){AR().name="";armErr="";armDraft="";armTouch();save();render();return}if(t.dataset.arstep){setLevel(N()+ +t.dataset.arstep);return}if(t.dataset.arq){setLevel(+t.dataset.arq);return}
+ if(t.id==="aradd"){if(AR().profs.length<6){AR().profs.push({name:"New profession",skill:1,max:75});armTouch();save();render();const x=document.querySelector(`.arpn[data-ari="${AR().profs.length-1}"]`);if(x){x.focus();x.select()}}return}if(t.dataset.arrm!=null){AR().profs.splice(+t.dataset.arrm,1);armTouch();save();render();return}
  const id=t.id;if(id==="up")setLevel(N()+1);else if(id==="dn")setLevel(N()-1);else if(id==="help")$("#kbm").classList.add("on");else if(id==="play")togglePlay();else if(id==="applyord"){applyOrder(N()+TAL());render()}else if(id==="treset"){C().talents={};save();render()}else if(id==="loadtarget")loadTarget();else if(t.dataset.build)setBuild(t.dataset.build);else if(id==="tfimport")importTF($("#tfurl").value);else if(t.dataset.treset){for(const k in C().talents)if(k.startsWith(t.dataset.treset+":"))delete C().talents[k];save();render()}
  else if(id==="tickto"){C().ms=D.MS[S.ch].map((m,i)=>m[0]<=N()?i:-1).filter(i=>i>=0);save();render()}else if(id==="townclr"){S.town=[];save();render()}
  else if(id==="exp")exportSave();else if(id==="imp")$("#file").click();else if(id==="pasteload")importText($("#paste").value);else if(id==="wipe"){if(confirm("Reset all progress for all characters? Export first if you want a backup.")){S=defaults();save();render()}}});
@@ -679,13 +737,15 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.datase
 $("#q").addEventListener("focus",()=>{if(q.trim())$("#qres").classList.add("on")});
 document.addEventListener("contextmenu",e=>{const n=e.target.closest(".node");if(n){e.preventDefault();if(!play){rmPt(n.dataset.t);render()}}});
 $("#slider").addEventListener("input",e=>setLevel(+e.target.value));
+document.addEventListener("change",e=>{const el=e.target;if(el.id==="arlv"){setLevel(+el.value);return}if(el.dataset&&el.dataset.ari!=null){armProfChange(el);return}if(el.id==="arreg"&&AR().name){AR().region=AREG.includes(el.value)?el.value:"us";armTouch();save();render()}});
 $("#file").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(importText);e.target.value=""});
 document.addEventListener("input",e=>{if(e.target.id==="notes"){C().notes=e.target.value;clearTimeout(window._nt);window._nt=setTimeout(save,400)}if(e.target.id==="q"){q=e.target.value;applySearch()}if(e.target.id==="lgpts"){const v=Math.max(0,Math.min(65,Math.floor(+e.target.value||0)));S.legacyPts=v;save();clearTimeout(window._lg);window._lg=setTimeout(()=>{const el=document.activeElement&&document.activeElement.id;render();if(el==="lgpts"){const x=$("#lgpts");x&&(x.focus(),x.setSelectionRange&&0)}},500)}});
-document.addEventListener("keydown",e=>{const inField=/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!=="range";
+document.addEventListener("keydown",e=>{const inField=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.type!=="range";
  if(e.key==="Escape"){$("#kbm").classList.remove("on");evClose();$("#qres").classList.remove("on");if(q){q="";$("#q").value="";lastTerm="";render()}document.activeElement.blur();return}
   if(document.activeElement&&document.activeElement.id==="q"&&e.key==="ArrowDown"){const f=$("#qres .qi");if(f){e.preventDefault();f.focus()}return}
   if(document.activeElement&&document.activeElement.classList.contains("qi")&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();const a=[...document.querySelectorAll("#qres .qi")],i=a.indexOf(document.activeElement);(a[i+(e.key==="ArrowDown"?1:-1)]||$("#q")).focus();return}
   if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList.contains("stag")){e.preventDefault();evOpen(document.activeElement);return}
+  if(inField&&e.key==="Enter"&&document.activeElement.id==="arname"){e.preventDefault();armSave();return}
   if(inField)return;
  if((e.key===" "||e.key==="Enter")&&document.activeElement.classList.contains("chk")){e.preventDefault();document.activeElement.click();return}
  if(e.key==="Enter"&&document.activeElement.classList.contains("node")){document.activeElement.click();return}

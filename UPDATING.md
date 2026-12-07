@@ -18,8 +18,8 @@ Future updates follow this path. Never merge a pull request without Jordan’s g
    python3 build/leak.py build/whitelist17.json
    python3 build/fit.py
    ```
-   Expected: smoke 47/47 (or the current count), leak 0 hits across all four characters, fit 84/84 (or the current count).
-6. Bump the schema and add a migration only if the save shape changes. Schema 18 is current.
+   Expected: smoke 63/63 (or the current count), leak 0 hits across all four characters, fit 84/84 (or the current count).
+6. Bump the schema and add a migration only if the save shape changes. Schema 19 is current.
 
 ## Open a pull request — do not merge yet
 
