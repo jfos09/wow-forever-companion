@@ -256,10 +256,51 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 .ordlist details.brk,.ordlist .brkb{display:block}
 .ordlist .og{display:block;columns:2 300px}
 .ordlist .og>div{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;padding:4px 8px;border-radius:6px;break-inside:avoid}
+
+/* ===== v18.3: header and control alignment polish ===== */
+:root{--ctl:34px}
+.hwrap{align-items:center}
+.brand{min-width:0}
+.char{min-height:40px;box-sizing:border-box}
+.char .lv{min-width:1ch;text-align:center;line-height:1}
+.char .nm{line-height:1}
+.iconbtn{display:inline-grid;place-items:center;width:var(--ctl);height:var(--ctl);padding:0;line-height:1;flex:none;box-sizing:border-box}
+.iconbtn:focus-visible,.char:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lvl{align-items:center;min-width:0}
+.lvl input[type=range]{flex:1 1 0;min-width:60px;width:100%;margin:0}
+.lvnum{line-height:1;display:grid;place-items:center;height:var(--ctl);flex:none}
+.search{align-self:center;flex:none}
+.search input{height:var(--ctl);box-sizing:border-box;padding-top:0;padding-bottom:0;line-height:normal}
+.search:before{top:50%;transform:translateY(-50%);line-height:1;font-size:16px;left:11px}
+.saved{min-width:52px;text-align:center}
+#help{flex:none}
+.tab{display:inline-flex;align-items:center;gap:6px;padding-left:12px;padding-right:12px;line-height:1.2;min-height:34px;box-sizing:border-box}
+.tab kbd,.tab .cnt{margin-left:0}
+.tab kbd{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;line-height:1;border-radius:4px;background:#ffffff0d}
+.tab .cnt,details.cz>summary .cnt{display:inline-grid;place-items:center;min-width:20px;height:17px;padding:0 6px;box-sizing:border-box;line-height:1}
+@media(min-width:1200px){
+ .hwrap{position:relative;flex-wrap:nowrap;gap:12px}
+ .hwrap>.lvl{position:absolute;right:18px;top:calc(100% + 3px);width:min(420px,calc(100% - 36px - 860px));min-width:250px;max-width:none;flex:none;z-index:2}
+ .search{margin-left:auto}
+ .search input{width:220px}.search input:focus{width:280px}
+ nav#tabs{min-height:40px;align-items:center;padding-bottom:6px}
+}
+@media(max-width:640px){.char{min-height:36px}.tab{padding-left:10px;padding-right:10px}}
+@media(min-width:641px) and (max-width:1199px){
+ .hwrap{row-gap:8px}
+ .lvl{align-self:center}
+ .search input{width:200px}.search input:focus{width:200px}
+}
+.launchhead h2{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.04em;color:var(--gold);line-height:1.3}
+.launchhead>p{line-height:1.5}
+.chk .m{line-height:22px;padding-top:1px;text-align:left}
+.chk .t{line-height:22px}
+.chk .box{margin-top:0}
+.row>.btn,.row>button.btn{align-self:center}
 </style></head>
 <body class="pal">
 <header><div class="hwrap">
- <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v18.2</small><small id="subt" class="sr"></small></div></div>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v18.3</small><small id="subt" class="sr"></small></div></div>
  <div class="chars" id="chars" data-scope-ui></div>
  <div class="lvl"><button class="iconbtn" id="dn" title="Level down (←)" aria-label="Level down">−</button><input type="range" min="1" max="60" id="slider" aria-label="Level"><button class="iconbtn" id="up" title="Level up (→)" aria-label="Level up">+</button><div class="lvnum" id="lvnum" title="Your level">1</div></div>
  <div class="search" id="sbox"><input id="q" placeholder="Search everything  ( / )" aria-label="Search everything" autocomplete="off"><div class="qres" id="qres" role="listbox" aria-label="Search results"></div></div>
@@ -277,7 +318,7 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 <script>
 const D=/*DATA*/null;
 for(const k of ["Voice of Truth","Blessing of Salvation","Greater Blessing of Salvation","Blessing of Light","Greater Blessing of Light"])delete D.ABIL[k];
-const KEY="wowfc.save";const SCHEMA=18;const APPV="18.2.0";
+const KEY="wowfc.save";const SCHEMA=18;const APPV="18.3.0";
 const CH={pal:{l:"Paladin",name:"Human Paladin",e:"✚",col:"#F48CBA",key:"p",cls:"paladin",trees:["Holy","Protection","Retribution"],tfx:"11",route:"PAL",audit:"paladin"},war:{l:"Warrior",name:"Dwarf Warrior",e:"⚒",col:"#C69B6D",key:"w",cls:"warrior",trees:["Arms","Fury","Protection"],tfx:"12",route:"WAR",audit:"warrior"},dru:{l:"Druid",name:"Skyborne Druid",e:"❦",col:"#FF7C0A",key:"d",cls:"druid",trees:["Balance","Feral Combat","Restoration"],tfx:"12",route:"DRU",audit:"druid"},mag:{l:"Mage",name:"Gnome Mage",e:"✦",col:"#3FC7EB",key:"m",cls:"mage",trees:["Arcane","Fire","Frost"],tfx:"12",route:"MAG",audit:"mage"}};const CHS=Object.keys(CH);
 function iconSrc(n){return n&&D.IMG[n]?D.IMG[n]:null}
 function aIcon(name,cls){const s=iconSrc(D.AICON[name]);return s?`<img class="${cls||"ai"}" src="${s}" alt="" loading="eager">`:""}

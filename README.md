@@ -2,7 +2,7 @@
 
 A local companion for leveling four characters in [World of Warcraft: Forever](https://worldofwarcraft.blizzard.com/en-us/forever): a Human Paladin, a Dwarf Warrior, a Skyborne Druid, and a Gnome Mage.
 
-Current version: **v18.2**. Save schema 18.
+Current version: **v18.3**. Save schema 18.
 
 ## Open the latest version
 
