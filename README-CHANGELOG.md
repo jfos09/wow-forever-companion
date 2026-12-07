@@ -1,4 +1,4 @@
-# WoW Forever Leveling Companion v18.2.0
+# WoW Forever Leveling Companion v18.3.0
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
@@ -323,3 +323,12 @@ Jordan asked for sources newer than Talents Forever’s Nov 5 leveling counts (t
 - Layout and styling are unchanged from v17.1. Save schema stays 18. Data: `build/data182.py` reads frozen `build/data181.json` and writes `build/data.json`.
 - Weekly refresh sources to re-check: Talents Forever `/builds` (and whether any `/leveling` page gets a new count date), Wowhead Forever leveling guides, Mobalytics Forever leveling guides, and new Warcraft Logs / Archon dungeon snapshots (endgame only).
 - Testing: basic only (smoke.py, leak.py with whitelist17.json, fit.py).
+
+## v18.3: header and layout alignment polish (Dec 6, 2026, PST)
+Layout only; no content, data or save-schema change (schema stays 18).
+- Header: the level “+” and number no longer sit under the search box at 1200 px and wider. The level control now has its own slot on the tab row (right side), so nothing overlaps at any width. Narrower widths keep the two-row layout; phones keep the compact row.
+- All header controls share one height and one vertical center line; the search magnifier is centered in its box.
+- Tab shortcut numbers and the News count badge are centered in their pills with even spacing.
+- Section titles that used a different font (Stat priority, Leveling weapon path, News, Evidence snapshot) now match the other card titles.
+- Checklist rows: level labels line up with the first line of text.
+- Keyboard focus outlines on header buttons, character pills and tabs.

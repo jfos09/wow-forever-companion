@@ -7,7 +7,7 @@ with sync_playwright() as p:
   b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]);pg=b.new_page(viewport={"width":1360,"height":900})
   errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
   pg.goto(U);pg.wait_for_timeout(400)
-  ok('app loads (header + v18.2)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==18 and 'v18.2' in pg.locator('.ver').inner_text().lower())
+  ok('app loads (header + v18.3)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==18 and 'v18.3' in pg.locator('.ver').inner_text().lower())
   ok('character switcher shows 4 characters',pg.locator('#chars button').count()==4)
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
     pg.keyboard.press(key);pg.wait_for_timeout(150)
