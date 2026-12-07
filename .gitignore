@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 .cache/
-screens/
+/screens/
 build/screens/
 build/test-results*.txt
