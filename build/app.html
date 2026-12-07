@@ -84,6 +84,15 @@ textarea{width:100%;min-height:160px;background:#0b0a09;border:1px solid var(--l
 .node .rk{position:absolute;right:-8px;bottom:-8px;background:#0c0b0a;border:1px solid var(--line2);border-radius:6px;font:700 11px var(--mono);padding:1px 5px;color:#4fbf3a}
 .node.max .rk{color:var(--gold)}.node .tag{position:absolute;left:-7px;top:-7px;font:800 9px var(--sans);background:#5a4a1e;color:#ffd75e;border-radius:4px;padding:1px 4px}
 .node.pulse{animation:pulse .5s var(--ease)}@keyframes pulse{0%{box-shadow:0 0 0 0 var(--gold)}100%{box-shadow:0 0 0 14px transparent}}
+#treecard{position:relative;overflow:visible}
+#playring{position:absolute;left:0;top:0;z-index:5;pointer-events:none;box-sizing:border-box;border-radius:16px;border:2px solid var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 40%,transparent),0 0 16px var(--cc);opacity:0;transform:translate(-999px,-999px);transition:transform .18s var(--ease),width .18s var(--ease),height .18s var(--ease),opacity .15s}
+#playring.on{opacity:1}#playring.snap{transition:none}
+#playring .playrk{position:absolute;right:-7px;bottom:-8px;background:#0c0b0a;border:1px solid var(--cc);color:var(--cc);border-radius:6px;font:700 11px var(--mono);padding:1px 5px;min-width:1.6em;text-align:center}
+.node.playon{z-index:4}
+.ordlist .og>div.playcur,.ordlist>div.playcur{box-shadow:inset 0 0 0 1px var(--cc);background:var(--ccd);transition:background .18s,box-shadow .18s}
+@media (prefers-reduced-motion:reduce){
+ #playring{transition:none}.node{transition:none!important}.ordlist .og>div.playcur,.ordlist>div.playcur{transition:none}
+}
 .treehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--serif)}.treehead b{color:var(--gold);font-size:17px}
 .treehead span{font:600 12px var(--mono);color:var(--ink2)}
 .ordlist{max-height:520px;overflow:auto;font-size:13px}.ordlist div{display:grid;grid-template-columns:42px 1fr;gap:6px;padding:4px 8px;border-radius:6px}
@@ -313,7 +322,7 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 </style></head>
 <body class="pal">
 <header><div class="hwrap">
- <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v19.0</small><small id="subt" class="sr"></small></div></div>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v19.0.1</small><small id="subt" class="sr"></small></div></div>
  <div class="chars" id="chars" data-scope-ui></div>
  <div class="lvl"><button class="iconbtn" id="dn" title="Level down (←)" aria-label="Level down">−</button><input type="range" min="1" max="60" id="slider" aria-label="Level"><button class="iconbtn" id="up" title="Level up (→)" aria-label="Level up">+</button><div class="lvnum" id="lvnum" title="Your level">1</div></div>
  <div class="search" id="sbox"><input id="q" placeholder="Search everything  ( / )" aria-label="Search everything" autocomplete="off"><div class="qres" id="qres" role="listbox" aria-label="Search results"></div></div>
@@ -331,7 +340,7 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 <script>
 const D=/*DATA*/null;
 for(const k of ["Voice of Truth","Blessing of Salvation","Greater Blessing of Salvation","Blessing of Light","Greater Blessing of Light"])delete D.ABIL[k];
-const KEY="wowfc.save";const SCHEMA=19;const APPV="19.0.0";
+const KEY="wowfc.save";const SCHEMA=19;const APPV="19.0.1";
 const CH={pal:{l:"Paladin",name:"Human Paladin",e:"✚",col:"#F48CBA",key:"p",cls:"paladin",trees:["Holy","Protection","Retribution"],tfx:"11",route:"PAL",audit:"paladin"},war:{l:"Warrior",name:"Dwarf Warrior",e:"⚒",col:"#C69B6D",key:"w",cls:"warrior",trees:["Arms","Fury","Protection"],tfx:"12",route:"WAR",audit:"warrior"},dru:{l:"Druid",name:"Skyborne Druid",e:"❦",col:"#FF7C0A",key:"d",cls:"druid",trees:["Balance","Feral Combat","Restoration"],tfx:"12",route:"DRU",audit:"druid"},mag:{l:"Mage",name:"Gnome Mage",e:"✦",col:"#3FC7EB",key:"m",cls:"mage",trees:["Arcane","Fire","Frost"],tfx:"12",route:"MAG",audit:"mage"}};const CHS=Object.keys(CH);
 function iconSrc(n){return n&&D.IMG[n]?D.IMG[n]:null}
 function aIcon(name,cls){const s=iconSrc(D.AICON[name]);return s?`<img class="${cls||"ai"}" src="${s}" alt="" loading="eager">`:""}
@@ -437,17 +446,43 @@ const ICON={Deflection:"🛡",Benediction:"✨",["Improved Judgement"]:"⚖",Con
 const STL={new:"N",changed:"C",moved:"M"};
 let play=null;
 function treeHTML(tr){let nodes="";for(const t0 of tr.talents){const t={...t0,tree:tr.name,key:tr.name+":"+t0.n};const k=C().talents[t.key]||0;const cls=k>=t.max?"max":k>0?"some":canAdd(t)?"":"avail";
- nodes+=`<div class="node ${cls}" data-t="${esc(t.key)}" style="grid-row:${t.r};grid-column:${t.c}" tabindex="0" aria-label="${esc(t.n)} ${k} of ${t.max}">${(()=>{const s=iconSrc(D.TICON[S.ch+"|"+t.key]);return s?`<img class="ico" src="${s}" alt=""◆"}\'}))">`:`<span class="ico">${ICON[t.n]||"◆"}</span>`})()}<span class="rk">${k}/${t.max}</span>${STL[t.st]?`<span class="tag">${STL[t.st]}</span>`:""}</div>`}
+ nodes+=`<div class="node ${cls}" data-t="${esc(t.key)}" data-max="${t.max}" style="grid-row:${t.r};grid-column:${t.c}" tabindex="0" aria-label="${esc(t.n)} ${k} of ${t.max}">${(()=>{const s=iconSrc(D.TICON[S.ch+"|"+t.key]);return s?`<img class="ico" src="${s}" alt=""◆"}\'}))">`:`<span class="ico">${ICON[t.n]||"◆"}</span>`})()}<span class="rk">${k}/${t.max}</span>${STL[t.st]?`<span class="tag">${STL[t.st]}</span>`:""}</div>`}
  let arrows="";for(const t of tr.talents)if(t.req){const p=tr.talents.find(x=>x.n===t.req);const ok=(C().talents[tr.name+":"+p.n]||0)>=p.max;const x1=(p.c-.5)*25,y1=(p.r-.5)/7*100,x2=(t.c-.5)*25,y2=(t.r-.5)/7*100;arrows+=`<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="${ok?"#f0c75e":"#5e6b78"}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
  const tp=treePts(tr.name);const nextRow=Math.min(7,Math.floor(tp/5)+2);
  return `<div class="tree" data-tree="${esc(tr.name)}" style="--tbg:url(${D.BG[S.ch==="war"&&tr.name==="Protection"?"WarProtection":tr.name]||""})"><div class="treehead"><b>${tr.name}</b><span>${tp} pts${tp<30?` · row ${nextRow} at ${(nextRow-1)*5}`:""} <button class="mini" data-treset="${esc(tr.name)}" title="Reset ${esc(tr.name)}">↺</button></span></div><div class="tgrid"><svg>${arrows}</svg>${nodes}</div></div>`}
 function splitStr(){return TS().map(tr=>treePts(tr.name)).join("/")}
 function orderHTML(){const o=ORD(S.ch);const E=N()+TAL();const lab={tf:"Talents Forever",cons:"guide-backed",mine:"my choice"};
- const row=x=>`<div class="f ${x.lv<E?"done":x.lv===E?"cur":"fut"}" data-lv="${x.lv}"><span>Lv ${x.lv}</span><span>${esc(x.t.split(":")[1])} <i class="${x.src==="cons"?"tf":x.src}" title="${lab[x.src]}">${lab[x.src]}</i>${TS().length>1?`<small style="color:var(--muted)"> · ${esc(x.t.split(":")[0])}</small>`:""}${x.note?`<small class="why">${esc(x.note)}</small>`:""}</span></div>`;
+ const row=x=>`<div class="f ${x.lv<E?"done":x.lv===E?"cur":"fut"}" data-lv="${x.lv}" data-t="${esc(x.t)}"><span>Lv ${x.lv}</span><span>${esc(x.t.split(":")[1])} <i class="${x.src==="cons"?"tf":x.src}" title="${lab[x.src]}">${lab[x.src]}</i>${TS().length>1?`<small style="color:var(--muted)"> · ${esc(x.t.split(":")[0])}</small>`:""}${x.note?`<small class="why">${esc(x.note)}</small>`:""}</span></div>`;
  const ce=Math.max(10,Math.min(60,E<10?10:E));return DEC.slice(1).map(([a,b])=>{const g=o.filter(x=>x.lv>=a&&x.lv<=b);if(!g.length)return"";const names=[...new Set(g.map(x=>x.t.split(":")[1]))];return brk(`Levels ${a}–${b}`,ce>=a&&ce<=b,`<div class="og">${g.map(row).join("")}</div>`,esc(names.join(", ")))}).join("")}
 function applyOrder(upTo){const t={};for(const x of ORD(S.ch))if(x.lv<=upTo)t[x.t]=(t[x.t]||0)+1;C().talents=t;C().tfExtra=parseTFUrl(BLD().url).extra;save()}
-function togglePlay(){if(play){clearInterval(play);play=null;render();return}C().talents={};C().tfExtra=parseTFUrl(BLD().url).extra;C().plan60=false;const o=ORD(S.ch);const end=o[o.length-1].lv;if(N()<end)C().level=Math.max(N(),10);let i=0;
- play=setInterval(()=>{if(i>=o.length){clearInterval(play);play=null;save();render();toast("Order played to level "+end);return}const x=o[i++];if(C().level<x.lv)C().level=x.lv;C().talents[x.t]=(C().talents[x.t]||0)+1;render();const el=document.querySelector(`.node[data-t="${CSS.escape(x.t)}"]`);el&&el.classList.add("pulse")},o.length>40?200:320);render()}
+let playCur=null;
+function reducedMotion(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+function syncHeaderLevel(){const n=N(),pct=(n-1)/59*100;const sl=$("#slider"),num=$("#lvnum"),bar=$("#bar"),plB=$("#plB");
+ if(sl){sl.value=n;sl.style.setProperty("--p",pct+"%")}if(num)num.textContent=n;if(bar){bar.title=`Level ${n} of 60 · ${Math.round(pct)}%`;const i=bar.querySelector("i");if(i)i.style.width=pct+"%"}if(plB)plB.textContent=`Level ${n} of 60 · ${Math.round(pct)}%`;
+ const badge=document.querySelector(`#chars .char[aria-pressed="true"] .lv`);if(badge)badge.textContent=n;const lab=$("#talbudget");if(lab)lab.textContent=`· ${tpts()} / ${budget()} points${C().plan60?" · planning at 60":" · level "+n}`;const sp=$("#talsplit");if(sp)sp.textContent=splitStr()}
+function syncTreeNodes(){for(const tr of TS()){for(const t0 of tr.talents){const key=tr.name+":"+t0.n,k=C().talents[key]||0,t={...t0,tree:tr.name,key},cls=k>=t0.max?"max":k>0?"some":canAdd(t)?"":"avail";
+  const el=document.querySelector(`.node[data-t="${CSS.escape(key)}"]`);if(!el)continue;el.classList.remove("max","some","avail");if(cls)el.classList.add(cls);el.setAttribute("aria-label",`${t0.n} ${k} of ${t0.max}`);const rk=el.querySelector(".rk");if(rk)rk.textContent=k+"/"+t0.max}
+  const svg=document.querySelector(`.tree[data-tree="${CSS.escape(tr.name)}"] svg`);if(svg){let arrows="";for(const t of tr.talents)if(t.req){const p=tr.talents.find(x=>x.n===t.req);const ok=(C().talents[tr.name+":"+p.n]||0)>=p.max;const x1=(p.c-.5)*25,y1=(p.r-.5)/7*100,x2=(t.c-.5)*25,y2=(t.r-.5)/7*100;arrows+=`<line x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%" stroke="${ok?"#f0c75e":"#5e6b78"}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}svg.innerHTML=arrows}
+  const tp=treePts(tr.name),nextRow=Math.min(7,Math.floor(tp/5)+2),head=document.querySelector(`.tree[data-tree="${CSS.escape(tr.name)}"] .treehead span`);
+  if(head){const pts=head.childNodes[0];const label=`${tp} pts${tp<30?` · row ${nextRow} at ${(nextRow-1)*5}`:""} `;if(pts&&pts.nodeType===3)pts.textContent=label;else{const b=head.querySelector("button");head.textContent=label;if(b)head.appendChild(b)}}}
+}
+function placePlayRing(key,instant){const card=$("#treecard"),r=$("#playring");if(!card||!r)return;document.querySelectorAll(".node.playon").forEach(n=>n.classList.remove("playon"));
+ if(!key){r.classList.remove("on");return}const el=document.querySelector(`.node[data-t="${CSS.escape(key)}"]`);if(!el){r.classList.remove("on");return}
+ const reduce=reducedMotion(),snap=instant||reduce||!r.classList.contains("on");if(snap)r.classList.add("snap");
+ const c=card.getBoundingClientRect(),b=el.getBoundingClientRect(),pad=7;
+ r.style.width=(b.width+pad*2)+"px";r.style.height=(b.height+pad*2)+"px";r.style.transform=`translate(${Math.round(b.left-c.left-pad)}px,${Math.round(b.top-c.top-pad)}px)`;
+ const k=C().talents[key]||0,mx=+(el.dataset.max||0)||k;const badge=r.querySelector(".playrk");if(badge)badge.textContent=k+"/"+mx;
+ el.classList.add("playon");r.classList.add("on");if(snap)requestAnimationFrame(()=>r.classList.remove("snap"))}
+function syncOrderRows(x){const E=N()+TAL();document.querySelectorAll(".ordlist [data-lv]").forEach(row=>{const lv=+row.dataset.lv;row.classList.remove("done","cur","fut","playcur");row.classList.add(lv<E?"done":lv===E?"cur":"fut")});
+ if(!x)return;const cur=document.querySelector(`.ordlist [data-t="${CSS.escape(x.t)}"]`)||document.querySelector(`.ordlist [data-lv="${x.lv}"]`);if(!cur)return;cur.classList.add("playcur");
+ const d=cur.closest("details");if(d&&!d.open)d.open=true;
+ const p=cur.closest(".ordlist");if(p&&p.scrollHeight>p.clientHeight+1){const pr=p.getBoundingClientRect(),er=cur.getBoundingClientRect();if(er.top<pr.top)p.scrollTop-=pr.top-er.top;else if(er.bottom>pr.bottom)p.scrollTop+=er.bottom-pr.bottom}}
+function syncPlayView(x,instant){playCur=x||null;syncHeaderLevel();syncTreeNodes();syncOrderRows(x);placePlayRing(x&&x.t,instant)}
+function togglePlay(){if(play){clearInterval(play);play=null;save();const btn=$("#play"),ord=ORD(S.ch);if(btn)btn.textContent="▶ Play order 10→"+ord[ord.length-1].lv;return}C().talents={};C().tfExtra=parseTFUrl(BLD().url).extra;C().plan60=false;playCur=null;const o=ORD(S.ch),end=o[o.length-1].lv,ch=S.ch;if(N()<end)C().level=Math.max(N(),10);let i=0;
+ render();syncPlayView(null,true);
+ play=setInterval(()=>{if(S.ch!==ch||S.tab!=="build"){clearInterval(play);play=null;save();playCur=null;placePlayRing(null,true);return}
+  if(i>=o.length){clearInterval(play);play=null;save();syncPlayView(o[o.length-1],true);const btn=$("#play");if(btn)btn.textContent="▶ Play order 10→"+end;toast("Order played to level "+end);return}
+  const x=o[i++];if(C().level<x.lv)C().level=x.lv;C().talents[x.t]=(C().talents[x.t]||0)+1;syncPlayView(x,i===1)},o.length>40?220:320)}
 // Talents Forever URL: https://talentsforever.com/<class>/<level>/<tree1>-<tree2>-<tree3>[-<extra>]
 function parseTFUrl(u){const m=String(u).trim().match(/talentsforever\.com\/([a-z]+)\/(\d+)\/([0-9-]+)/i)||String(u).trim().match(/^\/?([a-z]+)\/(\d+)\/([0-9-]+)$/i);if(!m)throw new Error("Not a Talents Forever build link");
  const cls=m[1].toLowerCase(),lvl=+m[2],segs=m[3].split("-");const ch=CHS.find(k=>CH[k].cls===cls)||null;if(!ch)throw new Error("Only Paladin, Warrior, Druid and Mage builds are supported, not "+cls);
@@ -613,15 +648,15 @@ function views(){const c=S.ch,n=N(),data=D[CH[c].route],b=data.find(x=>n>=x.min&
  V.home=homeHTML(c,n,data,b,name,nxt);
  const R=D.ROT[BLD().rot];const rotH=`<div id="v-rot">${cz("rot",`⚔ Rotation · ${esc(BLD().name)}`,`<p style="color:var(--ink2)">${name} · <b style="color:var(--gold)">${esc(BLD().name)}</b>, ${TL[tier()]}. Confirmed Forever mechanics; the order is a suggestion. Hover gold names for tooltips.</p><div class="grid"><div class="card"><h3>⚔ Single mob</h3>${steps(R.single[tier()])}</div><div class="card"><h3>🌀 Pack (2 or more)</h3>${steps(R.pack[tier()])}</div><div class="card"><h3>🛡 Emergency buttons</h3>${ul(R.emerg)}</div></div>`,true)}</div>`;
  const tg=TGT(c);const multi=TS().length>1;
- V.build=`<div id="v-tal">${selHTML()}<div class="card" id="treecard" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${CH[c].l+" talents "+splitStr()} <span style="font:600 13px var(--mono);color:var(--ink2)">· ${tpts()} / ${budget()} points${C().plan60?" · planning at 60":" · level "+n}</span></h2>
- <div style="font-size:13px;color:var(--warn);margin-top:4px">⚠ Talent text: ${esc(D.TREES[c].source||"WoW Forever beta client")} Snapshot retrieved 7 Nov; generated ${D.TREES[c].generated}. Newer official hotfix clarifications appear beside the exported text; no claim of a live server scrape.</div></div>
+ V.build=`<div id="v-tal">${selHTML()}<div class="card" id="treecard" style="margin-top:14px"><div id="playring" aria-hidden="true"><span class="playrk"></span></div><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${CH[c].l} talents <span id="talsplit">${splitStr()}</span> <span id="talbudget" style="font:600 13px var(--mono);color:var(--ink2)">· ${tpts()} / ${budget()} points${C().plan60?" · planning at 60":" · level "+n}</span></h2>
+</div>
  <div class="row"><label class="row" style="gap:6px;font-size:13px;color:var(--ink2);cursor:pointer"><input type="checkbox" id="plan60" ${C().plan60?"checked":""}> Plan at 60 (ignore my level)</label></div></div>
  <div class="row" style="margin-top:12px"><button class="btn pri" id="play">${play?"⏸ Pause":"▶ Play order 10→"+ORD(c)[ORD(c).length-1].lv}</button><button class="btn" id="applyord">Follow order to level ${n}${TAL()?` (+${TAL()} Talented)`:""}</button>${tg?`<button class="btn pri" id="loadtarget">★ Load target build ${esc(tg.name.split(" ").pop())}</button>`:""}<button class="btn" id="treset">Reset all</button>
  <a class="btn" id="tflink" href="${esc(tfUrl())}" target="_blank" rel="noopener">Open on Talents Forever ↗</a></div>
  <div class="row" style="margin-top:10px"><input id="tfurl" placeholder="Paste a Talents Forever link in the current export’s talent order" style="flex:1;min-width:260px;background:#0b0a09;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font:13px var(--sans)"><button class="btn" id="tfimport">Import link</button></div>
  ${tg?`<p style="font-size:13px;color:var(--muted);margin:8px 0 0">Target: <a href="${tg.url}" target="_blank" rel="noopener">${esc(tg.name)}</a>${tpts()===51&&tfUrl()===tg.url?' <span class="pill p-Added">matches your tree</span>':""}</p>`:""}</div>
  <div class="tt3">${TS().map(treeHTML).join("")}</div>
- <p style="font-size:13px;color:var(--muted)">Click to add, right-click or Shift-click to remove. N new, C changed, M moved since Classic. Data: talentsforever.com export, ${D.TREES[c].generated}.</p>
+ <p style="font-size:13px;color:var(--muted)">Click to add, right-click or Shift-click to remove. N new, C changed, M moved since Classic.</p>
  <div class="stack" style="margin-top:14px">${cz("order",`Leveling order ${multi?"10→60 (ends at the target build)":"10→40"}`,`<div class="ordlist">${orderHTML()}</div><p style="font-size:13px;color:var(--muted)">Launch orders were compared with current exports and dated guides; popularity is prelaunch, not measured live speed. Point notes name sources or explain adaptations; ${multi?'"guide-backed" marks points where at least one source (Talents Forever most-planned order, wowfdb, wowforever.be, topbuilds, the beta video) puts that talent at or near that level; "my choice" marks points no source pins for this build, with the reason. This is guide agreement, not measured live-performance consensus. Each point follows the 5-points-per-row and prerequisite rules from the Talents Forever export.':'"my choice" marks where I changed or extended it.'}</p>`,true)}${rotH}${lv25HTML()}${whyHTML()}</div></div>`;
  const routeH=`<div class="card" id="routecard"><h2>Full 1–60 route</h2>${[[1,19],[20,39],[40,60]].map(([lo,hi],ti)=>{const g=data.filter(p=>p.min>=lo&&p.min<=hi);return brk(TL[ti],ti===tier(),tbl(["Levels",CH[c].l+" zone","New dungeon"],g.map(p=>[`${p.min}–${p.max}`,p.zone,p.dungeon]),g.indexOf(b)),esc(g.map(p=>p.zone.split(/[,(]/)[0].trim()).filter((z,i,a)=>a.indexOf(z)===i).join(" · ")))}).join("")}<p style="font-size:13px;color:var(--muted)">Zones for levels 31–55 are the Forever zones whose level range covers the bracket (<a class="srcl" href="https://www.wowhead.com/forever/zones" target="_blank" rel="noopener">Wowhead's Forever zone list</a>, Dec 5).</p></div>
  <div class="stack" style="margin-top:14px">${cz("dung","New Forever dungeons",`${tbl(["Dungeon","Levels","Location"],D.DUNG,-1)}<p style="font-size:13px;color:var(--muted)">Raids Barrow Deeps and Hyjal Summit unlock Dec 9.</p>`,false,{h:"h2"})}${cz("about","About WoW Forever",kv(D.ABOUT),false,{h:"h2"})}</div>`;
@@ -640,7 +675,7 @@ function views(){const c=S.ch,n=N(),data=D[CH[c].route],b=data.find(x=>n>=x.min&
  V.gear=`<div id="v-stats">${statsHTML()}${foodHTML()}</div>`;
  V.news=newsTabHTML();
  V.lib=`<div id="v-src"><div class="card" style="margin-bottom:14px;border-color:var(--line2)"><b style="color:var(--gold)">Rule:</b> only what's true in Forever. Talents Forever and Blizzard win when sources disagree.</div>
- <div class="launchhead" id="evsnap"><h2>Evidence snapshot</h2><p>Reviewed ${D.CHECKED}. Export generated ${D.AUDIT[CH[c].audit].generated}; retrieved ${D.AUDIT[CH[c].audit].retrieved}. <code style="overflow-wrap:anywhere">SHA-256 ${D.AUDIT[CH[c].audit].sha256}</code></p>${(()=>{const rs=D.RESOLVED.filter(x=>inScope(x.scope)),done=rs;return`${brk(`Resolved (${done.length})`,false,`<div class="grid">${evidence(done)}</div>`,esc(done.map(x=>x.title).slice(0,4).join(" · "))+(done.length>4?" …":""))}`})()}</div>
+ <div class="launchhead" id="evsnap"><h2>Evidence snapshot</h2><p>Reviewed ${D.CHECKED}.</p>${(()=>{const rs=D.RESOLVED.filter(x=>inScope(x.scope)),done=rs;return`${brk(`Resolved (${done.length})`,false,`<div class="grid">${evidence(done)}</div>`,esc(done.map(x=>x.title).slice(0,4).join(" · "))+(done.length>4?" …":""))}`})()}</div>
  <div class="stack" style="margin-top:14px">${cz("log","Fact-check log",tbl(["Audit through "+D.CHECKED,"Status","Source"],D.LOG.filter(r=>inScope(r[3])).map(r=>[r[0],`<span class="pill p-${/Corrected|Added/.test(r[1])?r[1]:/Conflict/.test(r[1])?"Conflict":"Other"}">${esc(r[1])}</span>`,r[2]]),-1),false,{h:"h2",badge:D.LOG.filter(r=>inScope(r[3])).length})}
  ${cz("sources","Sources",`<div class="links">${D.SRC.filter(s=>inScope(s[3])).map(s=>`<a class="f" href="${s[2]}" target="_blank" rel="noopener"><small>${esc(s[1])}</small>${esc(s[0])}</a>`).join("")}</div>`,false,{h:"h2",badge:D.SRC.filter(s=>inScope(s[3])).length})}
  ${addonsHTML()}<div class="card" id="savecard"><h2>💾 Save and backup</h2><p style="color:var(--ink2);font-size:14px">Everything autosaves in this browser (key <code>${KEY}</code>, schema v${SCHEMA}). Browser storage for a file you open from disk belongs to that one browser on that one machine, so use Export to move a save between versions, browsers or computers.</p>
@@ -654,7 +689,7 @@ function render(){document.body.className=S.ch;const n=N();
  $("#subt").textContent=CH[S.ch].name;$("#plA").textContent=CH[S.ch].name+" · "+TL[tier()];$("#plB").textContent=`Level ${n} of 60 · ${Math.round(pct)}%`;
  const cnt=C().ms.length+C().qs.length,un=[...D.NEWS,...D.GOLD].filter(x=>inScope(x.scope)&&!x.arch&&(x.v||0)>(+S.seenData||0)).length;$("#tabs").innerHTML=TABS.map(([k,l],i)=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${k==="level"&&cnt?`<span class="cnt" title="Checklist ticks">${cnt}</span>`:""}${k==="news"&&un?`<span class="cnt" title="Unread">${un}</span>`:""}<kbd>${i+1}</kbd><span class="hits"></span></button>`).join("");
  const V=views();window.__rendering=true;$("#main").innerHTML=TABS.map(([k])=>`<section class="view ${S.tab===k?"on":""}" id="t-${k}" role="tabpanel">${V[k]}${legendHTML()}</section>`).join("");evPass($("#main"));setTimeout(()=>{window.__rendering=false},0);
- applySearch(true);}
+ applySearch(true);if(playCur)requestAnimationFrame(()=>placePlayRing(playCur.t,true));}
 let q="";
 let lastTerm="";
 function applySearch(fromRender){const term=q.trim().toLowerCase();if(!term&&lastTerm&&!fromRender){lastTerm="";render();return}lastTerm=term;document.body.classList.toggle("searching",!!term);$("#sbox").classList.toggle("has",!!term);

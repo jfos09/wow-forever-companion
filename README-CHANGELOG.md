@@ -1,4 +1,4 @@
-# WoW Forever Leveling Companion v19.0.0
+# WoW Forever Leveling Companion v19.0.1
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
@@ -340,3 +340,9 @@ Layout only; no content, data or save-schema change (schema stays 18).
 - **Level:** −/+ buttons, a number box and quick picks (10–60). It is the same level as the slider at the top, so every level change updates the profile's "last updated" date.
 - **Professions:** up to six per character, with skill and cap (75/150/225/300). Saved per character only.
 - **Save:** schema 19. Schema 18 saves migrate with nothing lost; each character gets an empty US profile. Profiles are in `wowfc.save` and in Export/Import.
+
+## v19.0.1 changes
+- **Removed the talent-source notice** on the Build tab (the growing “⚠ Talent text: … Snapshot retrieved … no claim of a live server scrape.” banner), for all four characters.
+- Also removed the “Data: talentsforever.com export, <date>” line under the talent trees, and the export generated/retrieved/SHA-256 line from the Library’s Evidence snapshot. The talent data itself is unchanged. Provenance stays in the research notes only.
+- The build no longer copies Talents Forever’s `source` text into the app data, so the banner cannot come back. Save schema stays 19.
+- **Play order highlight:** stepping through the 10–60 order no longer rebuilds the page on each point (that was the full-screen flash). A glowing ring in the class color slides to the talent just picked, about 180 ms, and the matching row in the leveling order is highlighted. Earlier talents stay lit; later ones stay dim. The ring does not animate if you have “reduce motion” on.

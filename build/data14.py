@@ -38,7 +38,7 @@ WEEKLY='https://news.blizzard.com/en-us/article/24317681/wow-forever-class-desig
 # ---------- talent trees, abilities, icons ----------
 names=['Balance','Feral Combat','Restoration']
 allt=[x['name'] for x in X['talents']['trees']]
-DATA['TREES']['dru']={'cls':'druid','generated':X['generated'],'source':X['talents'].get('source',''),'trees':[]}
+DATA['TREES']['dru']={'cls':'druid','generated':X['generated'],'trees':[]}
 for tn in names:
   t=[x for x in X['talents']['trees'] if x['name']==tn][0]
   DATA['TREES']['dru']['trees'].append({'name':tn,'urlIndex':allt.index(tn),'talents':[{'n':x['name'],'r':x['row'],'c':x['col'],'max':x['max'],'req':x.get('req'),'desc':x['desc'],'st':(x.get('classic') or {}).get('status','')} for x in t['talents']]})

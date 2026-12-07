@@ -36,7 +36,7 @@ ARC30='https://talentsforever.com/mage/30/0500052031003101---BFGJIMNP-12'
 # ---------- talent trees, abilities, icons ----------
 names=['Arcane','Fire','Frost']
 allt=[x['name'] for x in X['talents']['trees']]
-DATA['TREES']['mag']={'cls':'mage','generated':X['generated'],'source':S(X['talents'].get('source','')),'trees':[]}
+DATA['TREES']['mag']={'cls':'mage','generated':X['generated'],'trees':[]}
 for tn in names:
   t=[x for x in X['talents']['trees'] if x['name']==tn][0]
   DATA['TREES']['mag']['trees'].append({'name':tn,'urlIndex':allt.index(tn),'talents':[{'n':x['name'],'r':x['row'],'c':x['col'],'max':x['max'],'req':x.get('req') if isinstance(x.get('req'),str) else None,'desc':x['desc'] if isinstance(x['desc'],list) else [x['desc']],'st':(x.get('classic') or {}).get('status','') if isinstance(x.get('classic'),dict) else ''} for x in t['talents']]})

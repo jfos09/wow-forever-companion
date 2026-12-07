@@ -6,7 +6,7 @@ Future updates follow this path. Never merge a pull request without Jordan’s g
 
 1. Start from the latest `main`.
 2. Create a branch named `update/<version>` (for example `update/v18.3`).
-3. Add or edit the data layer (`build/data*.py`), `build/app.html`, and research notes as needed. Keep race- and class-specific info on its own character. Only include facts confirmed by Blizzard, Talents Forever, ForeverDB, or Wowhead Forever; otherwise drop them. Do not change the layout or styling unless the change is about that.
+3. Add or edit the data layer (`build/data*.py`), `build/app.html`, and research notes as needed. Keep race- and class-specific info on its own character. Only include facts confirmed by Blizzard, Talents Forever, ForeverDB, or Wowhead Forever; otherwise drop them. Do not change the layout or styling unless the change is about that. Never add provenance/disclaimer banners to the app.
 4. Rebuild:
    ```bash
    python3 build/data.py
@@ -18,7 +18,7 @@ Future updates follow this path. Never merge a pull request without Jordan’s g
    python3 build/leak.py build/whitelist17.json
    python3 build/fit.py
    ```
-   Expected: smoke 63/63 (or the current count), leak 0 hits across all four characters, fit 84/84 (or the current count).
+   Expected: smoke 67/67 (or the current count), leak 0 hits across all four characters, fit 84/84 (or the current count).
 6. Bump the schema and add a migration only if the save shape changes. Schema 19 is current.
 
 ## Open a pull request — do not merge yet

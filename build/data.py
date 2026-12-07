@@ -66,7 +66,7 @@ TREES={};ABIL={}
 for c,cls,names in [("pal","paladin",["Holy","Protection","Retribution"]),("war","warrior",["Arms","Fury","Protection"])]:
   d=json.load(open(ROOT+f"/build/exports/{cls}.json"))
   allt=[x["name"] for x in d["talents"]["trees"]]
-  TREES[c]={"cls":cls,"generated":d["generated"],"source":d["talents"].get("source",""),"trees":[]}
+  TREES[c]={"cls":cls,"generated":d["generated"],"trees":[]}  # do not copy talents.source into the app (no provenance banners)
   for tn in names:
     t=[x for x in d["talents"]["trees"] if x["name"]==tn][0]
     TREES[c]["trees"].append({"name":tn,"urlIndex":allt.index(tn),"talents":[{"n":x["name"],"r":x["row"],"c":x["col"],"max":x["max"],"req":x.get("req"),"desc":x["desc"],"st":(x.get("classic") or {}).get("status","")} for x in t["talents"]]})
