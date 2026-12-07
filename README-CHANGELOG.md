@@ -1,8 +1,8 @@
-# WoW Forever Leveling Companion v18.3.0
+# WoW Forever Leveling Companion v19.0.0
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
-- Everything autosaves in your browser under the `wowfc.save` key (schemaVersion 18; v1–v17 saves migrate automatically).
+- Everything autosaves in your browser under the `wowfc.save` key (schemaVersion 19; v1–v18 saves migrate automatically).
 - Browser storage for a file opened from disk belongs to that one browser on that one machine. To move progress to a new version, another browser or another PC, go to Library → Save and backup → Export save, then use Import on the other side (from a file, or paste the text).
 - Saves from older versions are migrated automatically, including the old Page's `FV1-…` codes. Fields the app doesn't recognize are kept.
 
@@ -332,3 +332,11 @@ Layout only; no content, data or save-schema change (schema stays 18).
 - Section titles that used a different font (Stat priority, Leveling weapon path, News, Evidence snapshot) now match the other card titles.
 - Checklist rows: level labels line up with the first line of text.
 - Keyboard focus outlines on header buttons, character pills and tabs.
+
+## v19.0 changes
+- **Armory profile per character** (Home tab, under the hero card). Each of the four characters keeps its own profile: region (US by default; EU, KR, TW), the in-game name, a "last updated" date, and professions with skill levels.
+- **Name or Armory link:** type a name like "Aragon Pugger", or paste an Armory link such as `https://worldofwarcraft.blizzard.com/en-us/forever/us/armory?q=Aragon+Pugger` or a character page link (`…/forever/us/armory/character/aragon-pugger`). The app reads the name and region from the link. Forever names have no realm.
+- **Open on Armory ↗** opens the official Armory search in a new tab; **Character page ↗** opens the character page directly. Nothing is fetched from Blizzard; levels and professions are entered by hand.
+- **Level:** −/+ buttons, a number box and quick picks (10–60). It is the same level as the slider at the top, so every level change updates the profile's "last updated" date.
+- **Professions:** up to six per character, with skill and cap (75/150/225/300). Saved per character only.
+- **Save:** schema 19. Schema 18 saves migrate with nothing lost; each character gets an empty US profile. Profiles are in `wowfc.save` and in Export/Import.

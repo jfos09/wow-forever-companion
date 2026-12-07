@@ -2,13 +2,13 @@
 
 A local companion for leveling four characters in [World of Warcraft: Forever](https://worldofwarcraft.blizzard.com/en-us/forever): a Human Paladin, a Dwarf Warrior, a Skyborne Druid, and a Gnome Mage.
 
-Current version: **v18.3**. Save schema 18.
+Current version: **v19.0**. Save schema 19.
 
 ## Open the latest version
 
 After GitHub Pages is on, the app lives at a fixed link (see the Pages settings on this repo, or the latest successful “Deploy to GitHub Pages” run). Bookmark that link. It updates about a minute after a change is merged to `main`. You do not need to download a zip.
 
-This repo is private. On most GitHub plans, a private repo’s Pages site is still **public**: anyone with the link can open the app. They cannot see the source in this repo. The published site is only the built `index.html`.
+Live app: https://jfos09.github.io/wow-forever-companion/. This repo is public, and so is the site: anyone with the link can open the app. Your saves stay in your own browser.
 
 ## Move your saves
 
@@ -20,7 +20,11 @@ The app autosaves in your browser under the key `wowfc.save`. A new web link is 
 4. Open the Pages link.
 5. Go to **Library** → **Save and backup**, then click **⬆ Import from file** and choose that JSON file.
 
-You can also paste the file’s text into the box and click **Load pasted save**. Press `E` anywhere to export. Schema 18 saves load as they are.
+You can also paste the file’s text into the box and click **Load pasted save**. Press `E` anywhere to export. Schema 18 and older saves migrate automatically. Export includes each character’s Armory profile.
+
+## Armory profiles
+
+On the Home tab, each character has an Armory profile: type the character’s name (or paste an Armory link), pick the region, and use **Open on Armory ↗** to view it on Blizzard’s site. Level and professions are entered by hand and stay with that character only.
 
 ## Updates
 
