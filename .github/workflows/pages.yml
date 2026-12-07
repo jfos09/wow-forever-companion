@@ -21,14 +21,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - name: Stage the built app only
+      # This repo uses Git's SHA-256 object format. actions/checkout inits a
+      # SHA-1 repo and then fails with "mismatched algorithms: client sha1; server sha256".
+      - name: Clone (SHA-256) and stage index.html
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
+          git init --object-format=sha256 src
+          cd src
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git fetch --depth 1 origin "${GITHUB_REF_NAME}"
+          git checkout --force FETCH_HEAD
+          cd ..
           mkdir -p _site
-          cp index.html _site/index.html
+          cp src/index.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
