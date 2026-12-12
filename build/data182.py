@@ -243,3 +243,6 @@ D['NEW_LABELS']=dict(D.get('NEW_LABELS') or {}, **{'20':'New since Dec 6'})
 
 json.dump(D,open(ROOT+'/build/data.json','w'),ensure_ascii=False)
 print('v18.2 data ready')
+
+# ---- v19.1: weekly refresh (Dec 12) lives in data191.py ----
+import runpy as _rp191;_rp191.run_path(ROOT+"/build/data191.py")

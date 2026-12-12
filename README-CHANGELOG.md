@@ -1,4 +1,4 @@
-# WoW Forever Leveling Companion v19.0.1
+# WoW Forever Leveling Companion v19.1
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
@@ -9,6 +9,17 @@ Double-click `index.html`. It needs no server, no internet and no install.
 **Shortcuts:** 1–7 tabs (Home, Build, Leveling, Gear & food, Professions, News, Library) · P/W/D/M character · ←/→ level (Shift: ±5) · / search · Space play talent order · E export · ? help
 
 `build/` holds the generator (`data.py`, `app.html`) and the headless test (`test.py`). To rebuild after editing content, run `python3 build/data.py` and then `python3 build/make.py`. Talent data comes from the talentsforever.com exports generated 2026-11-27 for all three classes (snapshots bundled under `build/exports/`, fetched Nov 28; client 1.60.1.71139; they include Blizzard's Nov 25 Balance rework). `data.py` runs `data14.py` and then `data15.py` automatically. Build scripts use paths relative to the app folder (override with the `WF_ROOT` environment variable); run `python3 build/test.py` from the app folder.
+
+## v19.1: weekly refresh (Dec 12, 2026, PST)
+Research notes and fact-check log: `RESEARCH-v19.1.md`. Checked Dec 12.
+- **Coming up (banners):** Tue Dec 15 class tuning (Warrior; Paladin Holy only), Mon Dec 14 raid loot rework (level 60), and events from the client calendar: Stranglethorn Fishing Extravaganza Sun Dec 13, Darkmoon Faire until Dec 14, Feast of Winter Veil Dec 15 – Jan 2, Arathi Basin Call to Arms Dec 15 – 22.
+- **Paladin:** Dec 7 tuning marked live; Holy Shield, Seal of Fury and Oath of Light tooltips updated to Talents Forever’s Dec 8 export; Dec 8 mount riding and quest-item fixes; Dec 15 Holy-only tuning listed as coming. Ret A 12/8/31 stays #1.
+- **Warrior:** no live changes this week; Dec 15 Arms buffs, Enrage rework and Iron Will listed as coming. Arms stays the recommended two-hander spec; two-handed Fury stays your option.
+- **Druid:** Dec 7 Bear tuning marked live; Thick Hide tooltip updated; ForeverAuras 1.4.53/1.4.55 Druid fixes. Feral Cat 9/32/10 stays the default.
+- **Mage:** Dec 11 low-rank absorb buffs. Frost 5/0/46 stays the default.
+- **Gold:** Dec 11 Alchemy changes and Dec 12 prices (Warrior), Blacksmithing unchanged and Arcanite Bar down (Paladin), Dec 8 Craftsman’s Writs (shared).
+- Talents Forever builds counts refreshed to Dec 12. Save schema stays 19.
+- Testing: basic only (smoke.py, leak.py with whitelist17.json, fit.py).
 
 ## v2 changes
 - **Paladin calculator:** all three trees (Holy, Protection, Retribution) with a 51-point cap at 60. "Plan at 60" ignores your current level.

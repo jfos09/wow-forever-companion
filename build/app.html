@@ -322,7 +322,7 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 </style></head>
 <body class="pal">
 <header><div class="hwrap">
- <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v19.0.1</small><small id="subt" class="sr"></small></div></div>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 2l11 5v8c0 7-5 12-11 15C10 27 5 22 5 15V7z" fill="#1a1610" stroke="#f0c75e" stroke-width="1.5"/><path d="M16 8v16M10 14h12" stroke="var(--cc)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Forever Companion</b><small class="ver">v19.1</small><small id="subt" class="sr"></small></div></div>
  <div class="chars" id="chars" data-scope-ui></div>
  <div class="lvl"><button class="iconbtn" id="dn" title="Level down (←)" aria-label="Level down">−</button><input type="range" min="1" max="60" id="slider" aria-label="Level"><button class="iconbtn" id="up" title="Level up (→)" aria-label="Level up">+</button><div class="lvnum" id="lvnum" title="Your level">1</div></div>
  <div class="search" id="sbox"><input id="q" placeholder="Search everything  ( / )" aria-label="Search everything" autocomplete="off"><div class="qres" id="qres" role="listbox" aria-label="Search results"></div></div>
@@ -340,7 +340,7 @@ a.srci{font-size:0;text-decoration:none;margin-left:3px}a.srci:after{content:"�
 <script>
 const D=/*DATA*/null;
 for(const k of ["Voice of Truth","Blessing of Salvation","Greater Blessing of Salvation","Blessing of Light","Greater Blessing of Light"])delete D.ABIL[k];
-const KEY="wowfc.save";const SCHEMA=19;const APPV="19.0.1";
+const KEY="wowfc.save";const SCHEMA=19;const APPV="19.1";
 const CH={pal:{l:"Paladin",name:"Human Paladin",e:"✚",col:"#F48CBA",key:"p",cls:"paladin",trees:["Holy","Protection","Retribution"],tfx:"11",route:"PAL",audit:"paladin"},war:{l:"Warrior",name:"Dwarf Warrior",e:"⚒",col:"#C69B6D",key:"w",cls:"warrior",trees:["Arms","Fury","Protection"],tfx:"12",route:"WAR",audit:"warrior"},dru:{l:"Druid",name:"Skyborne Druid",e:"❦",col:"#FF7C0A",key:"d",cls:"druid",trees:["Balance","Feral Combat","Restoration"],tfx:"12",route:"DRU",audit:"druid"},mag:{l:"Mage",name:"Gnome Mage",e:"✦",col:"#3FC7EB",key:"m",cls:"mage",trees:["Arcane","Fire","Frost"],tfx:"12",route:"MAG",audit:"mage"}};const CHS=Object.keys(CH);
 function iconSrc(n){return n&&D.IMG[n]?D.IMG[n]:null}
 function aIcon(name,cls){const s=iconSrc(D.AICON[name]);return s?`<img class="${cls||"ai"}" src="${s}" alt="" loading="eager">`:""}

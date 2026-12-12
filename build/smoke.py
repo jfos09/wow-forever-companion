@@ -1,4 +1,4 @@
-import json,os
+import json,os,re
 from playwright.sync_api import sync_playwright
 ROOT=os.environ.get('WF_ROOT',os.path.dirname(os.path.dirname(os.path.abspath(__file__))));U='file://'+os.path.abspath(ROOT)+'/index.html'
 R=[]
@@ -9,7 +9,7 @@ with sync_playwright() as p:
   b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]);pg=b.new_page(viewport={"width":1360,"height":900})
   errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
   pg.goto(U);pg.wait_for_timeout(400)
-  ok('app loads (header + v19.0.1)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==19 and 'v19.0.1' in pg.locator('.ver').inner_text().lower())
+  ok('app loads (header + v19.1)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==19 and 'v19.1' in pg.locator('.ver').inner_text().lower())
   ok('no talent-source disclaimer in the app','Talent text:' not in pg.content() and 'no claim of a live server scrape' not in pg.content() and 'Snapshot retrieved' not in pg.content() and 'Export generated' not in pg.locator('#evsnap').inner_text())
   ok('character switcher shows 4 characters',pg.locator('#chars button').count()==4)
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
@@ -94,7 +94,14 @@ with sync_playwright() as p:
   seen={}
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
     pg.keyboard.press(key);pg.keyboard.press('1');pg.wait_for_timeout(200);seen[ch]=pg.locator('#deadlines').inner_text()
-  ok('Dec 7 tuning banner: Paladin and Druid only, each its own',('Paladin tuning expected Mon Dec 7' in seen['pal']) and ('Bear tuning expected Mon Dec 7' in seen['dru']) and all('tuning expected Mon Dec 7' not in seen[c] for c in ['war','mag']) and 'Bear tuning' not in seen['pal'] and 'Paladin tuning' not in seen['dru'])
+  pg.evaluate("window.__FC_NOW='2026-12-12T17:00:00Z'");pg.reload();pg.wait_for_timeout(300)
+  seen={}
+  for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
+    pg.keyboard.press(key);pg.keyboard.press('1');pg.wait_for_timeout(200);seen[ch]=pg.locator('#deadlines').inner_text()
+  ok('Dec 15 tuning banners: Warrior and Paladin only, each its own',('Warrior tuning coming Tue Dec 15' in seen['war']) and ('Paladin tuning coming Tue Dec 15' in seen['pal']) and all('tuning coming Tue Dec 15' not in seen[c] for c in ['dru','mag']) and 'Paladin tuning coming' not in seen['war'] and 'Warrior tuning coming' not in seen['pal'])
+  ok('event banners show for all characters',all('Stranglethorn Fishing Extravaganza' in seen[c] and 'Feast of Winter Veil' in seen[c] for c in seen))
+  ok('Dec 7 tuning banners gone',all('tuning expected Mon Dec 7' not in seen[c] for c in seen))
+  pg.evaluate("delete window.__FC_NOW")
   # Mage autosave
   pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(300)
   pg.keyboard.press('m');pg.locator('#slider').fill('12');pg.wait_for_timeout(700);pg.reload();pg.wait_for_timeout(400)
@@ -102,7 +109,7 @@ with sync_playwright() as p:
   # Pouch banner
   pg.keyboard.press('1');pg.wait_for_timeout(200)
   dl=pg.locator('#deadlines').inner_text()
-  ok('Pouch banner active with no-date label', 'removed in early December' in dl and 'no exact date' not in dl and 'Dec 1' not in dl.split('Ended or now live')[0])
+  ok('Pouch banner active with no-date label', 'removed in early December' in dl and 'no exact date' not in dl and not re.search(r'Dec 1\b',dl.split('Ended or now live')[0]))
   # play-order highlight: no full re-render, ring exists and moves
   pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(400)
   pg.keyboard.press('p');pg.keyboard.press('2');pg.wait_for_timeout(250)
