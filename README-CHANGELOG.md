@@ -1,4 +1,4 @@
-# WoW Forever Leveling Companion v19.2
+# WoW Forever Leveling Companion v19.3
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
@@ -9,6 +9,18 @@ Double-click `index.html`. It needs no server, no internet and no install.
 **Shortcuts:** 1–7 tabs (Home, Build, Leveling, Gear & food, Professions, News, Library) · P/W/D/M character · ←/→ level (Shift: ±5) · / search · Space play talent order · E export · ? help
 
 `build/` holds the generator (`data.py`, `app.html`) and the headless test (`test.py`). To rebuild after editing content, run `python3 build/data.py` and then `python3 build/make.py`. Talent data comes from the talentsforever.com exports generated 2026-11-27 for all three classes (snapshots bundled under `build/exports/`, fetched Nov 28; client 1.60.1.71139; they include Blizzard's Nov 25 Balance rework). `data.py` runs `data14.py` and then `data15.py` automatically. Build scripts use paths relative to the app folder (override with the `WF_ROOT` environment variable); run `python3 build/test.py` from the app folder.
+
+## v19.3: weekly refresh (Dec 26, 2026, PST)
+Research notes and fact-check log: `RESEARCH-v19.3.md`. Checked Dec 26. Includes v19.1 and v19.2 (PR #5).
+- **Events:** Stranglethorn Fishing Extravaganza Sun Dec 27; Warsong Gulch Call to Arms until Dec 29; Darkspear Islands Dec 29 – Jan 5; Feast of Winter Veil until Jan 2; next Darkmoon Faire Jan 4 – 11; next Arathi Basin Call to Arms Jan 5 – 12. Expired Dec 20 fishing and Dec 15–22 Arathi Basin banners removed.
+- **Paladin:** Dragonbreath Chili, Shadow Oil and Frost Oil no longer scale with spell power (Dec 22); Reliquary of Tyr is Rare now (Dec 24). Ret A 12/8/31 stays #1; Prot B stays the alternative.
+- **Warrior:** Bastion now increases Physical damage only (Dec 21); Reckless Swings uses a 1.5 sec global cooldown (Dec 24). Arms stays the two-hander path; two-handed Fury stays your option.
+- **Druid:** no new Druid class tuning or Skyborne racial changes Dec 19–26. Feral Cat 9/32/10 stays the default.
+- **Mage:** Dec 22 Fire and Arcane damage buffs; Shaper’s Terrace Lashers now cast Poison Bolt. Frost 5/0/46 stays the default.
+- **Shared:** biscuits, rations and drinks restore 25% more mana (Dec 24); Arcanum of Rapidity adds 1% spell haste (Dec 22); ForeverAuras 1.4.78 (Dec 23); more class changes expected in January.
+- **Gold:** Dec 26 prices and the weekly gold quest In Demand - Plague Records.
+- Talents Forever Dec 21 exports applied and builds counts refreshed to Dec 26. Save schema stays 19.
+- Testing: basic only (smoke.py, leak.py with whitelist17.json, fit.py).
 
 ## v19.2: weekly refresh (Dec 19, 2026, PST)
 Research notes and fact-check log: `RESEARCH-v19.2.md`. Checked Dec 19. Includes v19.1 (PR #4).

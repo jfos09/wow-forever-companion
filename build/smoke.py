@@ -9,7 +9,7 @@ with sync_playwright() as p:
   b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"]);pg=b.new_page(viewport={"width":1360,"height":900})
   errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
   pg.goto(U);pg.wait_for_timeout(400)
-  ok('app loads (header + v19.2)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==19 and 'v19.2' in pg.locator('.ver').inner_text().lower())
+  ok('app loads (header + v19.3)',pg.locator('.brand b').inner_text()=='Forever Companion' and pg.evaluate("SCHEMA")==19 and 'v19.3' in pg.locator('.ver').inner_text().lower())
   ok('no talent-source disclaimer in the app','Talent text:' not in pg.content() and 'no claim of a live server scrape' not in pg.content() and 'Snapshot retrieved' not in pg.content() and 'Export generated' not in pg.locator('#evsnap').inner_text())
   ok('character switcher shows 4 characters',pg.locator('#chars button').count()==4)
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
@@ -94,13 +94,14 @@ with sync_playwright() as p:
   seen={}
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
     pg.keyboard.press(key);pg.keyboard.press('1');pg.wait_for_timeout(200);seen[ch]=pg.locator('#deadlines').inner_text()
-  pg.evaluate("window.__FC_NOW='2026-12-19T17:00:00Z'");pg.reload();pg.wait_for_timeout(300)
+  pg.evaluate("window.__FC_NOW='2026-12-26T17:00:00Z'");pg.reload();pg.wait_for_timeout(300)
   seen={}
   for ch,key in [('pal','p'),('war','w'),('dru','d'),('mag','m')]:
     pg.keyboard.press(key);pg.keyboard.press('1');pg.wait_for_timeout(200);seen[ch]=pg.locator('#deadlines').inner_text()
   ok('Dec 15 tuning banners gone after going live',all('tuning coming Tue Dec 15' not in seen[c] for c in seen))
-  ok('this week\'s event banners show for all characters',all('Sun Dec 20' in seen[c] and 'Warsong Gulch Call to Arms' in seen[c] for c in seen))
-  ok('expired Dec 13 fishing banner gone',all('Sun Dec 13' not in seen[c].split('Ended or now live')[0] for c in seen))
+  ok('this week\'s event banners show for all characters',all('Sun Dec 27' in seen[c] and 'Warsong Gulch Call to Arms' in seen[c] and 'Next Arathi Basin Call to Arms' in seen[c] for c in seen))
+  ok('expired Dec 13 and Dec 20 fishing banners gone',all('Sun Dec 13' not in seen[c].split('Ended or now live')[0] and 'Sun Dec 20' not in seen[c].split('Ended or now live')[0] for c in seen))
+  ok('expired Dec 15–22 Arathi Basin banner gone',all('Arathi Basin Call to Arms: Dec 15' not in seen[c].split('Ended or now live')[0] for c in seen))
   ok('event banners show for all characters',all('Stranglethorn Fishing Extravaganza' in seen[c] and 'Feast of Winter Veil' in seen[c] for c in seen))
   ok('Dec 7 tuning banners gone',all('tuning expected Mon Dec 7' not in seen[c] for c in seen))
   pg.evaluate("delete window.__FC_NOW")
