@@ -152,3 +152,6 @@ D['NEW_LABEL']='New since Dec 26'
 D['NEW_LABELS']=dict(D.get('NEW_LABELS') or {}, **{'23':'New since Dec 26'})
 json.dump(D,open(ROOT+'/build/data.json','w'),ensure_ascii=False)
 print('v19.3 data ready',changed)
+
+# ---- v19.4: biweekly refresh (Jan 1, 2027) lives in data194.py ----
+import runpy as _rp194;_rp194.run_path(ROOT+"/build/data194.py")
