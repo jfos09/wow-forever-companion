@@ -1,4 +1,4 @@
-# WoW Forever Leveling Companion v19.3
+# WoW Forever Leveling Companion v19.4
 Double-click `index.html`. It needs no server, no internet and no install.
 
 **Saving**
@@ -9,6 +9,15 @@ Double-click `index.html`. It needs no server, no internet and no install.
 **Shortcuts:** 1–7 tabs (Home, Build, Leveling, Gear & food, Professions, News, Library) · P/W/D/M character · ←/→ level (Shift: ±5) · / search · Space play talent order · E export · ? help
 
 `build/` holds the generator (`data.py`, `app.html`) and the headless test (`test.py`). To rebuild after editing content, run `python3 build/data.py` and then `python3 build/make.py`. Talent data comes from the talentsforever.com exports generated 2026-11-27 for all three classes (snapshots bundled under `build/exports/`, fetched Nov 28; client 1.60.1.71139; they include Blizzard's Nov 25 Balance rework). `data.py` runs `data14.py` and then `data15.py` automatically. Build scripts use paths relative to the app folder (override with the `WF_ROOT` environment variable); run `python3 build/test.py` from the app folder.
+
+## v19.4: biweekly refresh (Jan 1, 2027, PST)
+Research notes and fact-check log: `RESEARCH-v19.4.md`. Checked Jan 1, 2027.
+- **Paladin:** corrected Seal of Fury ranks 4–7 Judgement damage; Sense Undead from The Tome of Valor; level 60 book ranks. Ret A 12/8/31 stays the default; Prot B stays the alternative.
+- **Warrior:** marked abilities learned from quests and books. Arms stays the two-hander path; two-handed Fury stays your option.
+- **Druid:** marked Gift of the Wild and level 60 ranks learned from books. Feral Cat 9/32/10 stays the default.
+- **Mage:** tooltips now show the Dec 22 Fire and Arcane damage; Cone of Cold rank 5 added at level 58. Frost 5/0/46 stays the default.
+- Builds counts refreshed to Jan 1; expired Dec 27 fishing and Dec 22–29 Warsong Gulch banners removed. Save schema stays 19.
+- Testing: basic only (smoke.py, leak.py with whitelist17.json, fit.py).
 
 ## v19.3: weekly refresh (Dec 26, 2026, PST)
 Research notes and fact-check log: `RESEARCH-v19.3.md`. Checked Dec 26. Includes v19.1 and v19.2 (PR #5).
